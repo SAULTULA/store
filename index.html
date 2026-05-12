@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KSM APK Site | Tu Portal de Aplicaciones</title>
+    <meta name="description" content="KSM APK Site - La plataforma definitiva para descubrir e instalar aplicaciones exclusivas.">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="ksm-store">
+    
+    <header class="header">
+        <div class="header__container">
+            <div class="header__brand">
+                <div class="header__logo">K</div>
+                <h1 class="header__title">KSM <span>APK Site</span></h1>
+            </div>
+            <div class="header__search">
+                <input type="text" class="header__input" placeholder="Buscar aplicaciones..." id="appSearch">
+                <button class="header__search-btn" aria-label="Buscar">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Home View -->
+        <div id="homeView">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero__content">
+                    <h2 class="hero__title">Experimenta la libertad de las Apps Nativas</h2>
+                    <p class="hero__subtitle">Descarga aplicaciones premium seleccionadas exclusivamente para ti. Rápido, seguro y sin complicaciones.</p>
+                    <div class="hero__actions">
+                        <button id="installStoreBtn" class="btn btn--primary btn--large">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Instalar APK Site Pro
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filters & Navigation -->
+            <nav class="filters">
+                <div class="filters__container">
+                    <button class="filter-chip filter-chip--active">Todo</button>
+                    <button class="filter-chip">Aplicaciones</button>
+                    <button class="filter-chip">Juegos</button>
+                    <button class="filter-chip">Herramientas</button>
+                    <button class="filter-chip">Productividad</button>
+                </div>
+                
+                <div class="sorters">
+                    <button class="sorter-btn" data-sort="rating">Mejor Valoradas</button>
+                    <button class="sorter-btn" data-sort="date">Nuevas</button>
+                    <button class="sorter-btn" data-sort="name">A-Z</button>
+                </div>
+            </nav>
+
+            <!-- Apps Grid -->
+            <section class="app-section">
+                <div class="app-grid" id="appsGrid">
+                    <!-- Apps loaded via JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Detail View (Hidden by default) -->
+        <div id="detailView" class="detail-view" style="display: none;">
+            <div class="detail-view__container">
+                <button id="backBtn" class="detail-view__back">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Volver a la tienda
+                </button>
+                
+                <div class="detail-view__header">
+                    <img id="detailIcon" src="" alt="" class="detail-view__icon">
+                    <div class="detail-view__main-info">
+                        <h2 id="detailName" class="detail-view__title"></h2>
+                        <p id="detailDev" class="detail-view__dev"></p>
+                        <div class="detail-view__meta">
+                            <span id="detailRating" class="detail-view__rating"></span>
+                            <span id="detailCategory" class="detail-view__category"></span>
+                        </div>
+                    </div>
+                    <div class="detail-view__actions">
+                        <button id="mainInstallBtn" class="btn btn--primary btn--large w-full">Instalar</button>
+                        <p id="installStatus" class="detail-view__status"></p>
+                    </div>
+                </div>
+
+                <div class="detail-view__gallery">
+                    <div class="detail-view__screenshot"></div>
+                    <div class="detail-view__screenshot"></div>
+                    <div class="detail-view__screenshot"></div>
+                </div>
+
+                <div class="detail-view__description">
+                    <h3>Sobre esta aplicación</h3>
+                    <p id="detailDesc"></p>
+                </div>
+
+                <div class="detail-view__specs">
+                    <div class="spec-item">
+                        <span class="spec-item__label">Versión</span>
+                        <span id="specVersion" class="spec-item__value">1.0.0</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-item__label">Tamaño</span>
+                        <span id="specSize" class="spec-item__value">-- MB</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-item__label">Actualizado</span>
+                        <span id="specDate" class="spec-item__value">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__copy">&copy; 2026 KSM APK Site. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js" defer></script>
+</body>
+</html>

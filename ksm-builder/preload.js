@@ -1,0 +1,10 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('electronAPI', {
+    selectDirectory: () => ipcRenderer.invoke('select-directory'),
+    getProjects: () => ipcRenderer.invoke('get-projects'),
+    runBuild: (data) => ipcRenderer.send('run-build', data),
+    onBuildLog: (callback) => ipcRenderer.on('build-log', (_event, value) => callback(value)),
+    onBuildFinished: (callback) => ipcRenderer.on('build-finished', (event, result) => callback(result)),
+    addCustomProject: () => ipcRenderer.invoke('add-custom-project')
+});

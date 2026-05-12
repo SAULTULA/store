@@ -1,0 +1,191 @@
+/* 
+  KSM Admin - Styles (Dark Mode Premium)
+  Architecture: BEM
+*/
+
+body.admin-panel {
+    background-color: #0f172a;
+    color: #f1f5f9;
+    display: flex;
+    min-height: 100vh;
+    font-family: var(--font-main);
+    margin: 0;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 260px;
+    background-color: #1e293b;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-md);
+    position: fixed;
+    height: 100vh;
+}
+
+.sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: var(--space-xl);
+    color: var(--color-primary);
+}
+
+.sidebar__logo {
+    width: 32px;
+    height: 32px;
+    background: var(--color-primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.sidebar__menu {
+    list-style: none;
+    flex: 1;
+}
+
+.sidebar__item {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.sidebar__item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.sidebar__item--active {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.sidebar__footer {
+    padding-top: var(--space-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar__link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+/* --- Main Content --- */
+.admin-main {
+    flex: 1;
+    margin-left: 260px;
+    padding: var(--space-lg);
+}
+
+.admin-header {
+    margin-bottom: var(--space-xl);
+}
+
+.admin-header__title {
+    font-size: var(--text-2xl);
+    margin-bottom: 4px;
+}
+
+.admin-header__subtitle {
+    color: #94a3b8;
+}
+
+/* --- Editor Cards & Forms --- */
+.card {
+    background-color: #1e293b;
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-lg);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    margin-bottom: var(--space-md);
+}
+
+.card--info {
+    border-left: 4px solid var(--color-primary);
+}
+
+.editor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+@media (max-width: 900px) {
+    .editor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.form-input, .form-select, .form-textarea {
+    background-color: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: white;
+    font-family: inherit;
+    font-size: var(--text-sm);
+    transition: border-color 0.2s;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.form-textarea {
+    resize: vertical;
+}
+
+.editor-actions {
+    margin-top: var(--space-lg);
+    display: flex;
+    gap: var(--space-sm);
+    padding-top: var(--space-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- Shared Buttons Overrides --- */
+.btn--outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.btn--outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.btn--sm {
+    padding: 0.5rem 1rem;
+    font-size: var(--text-xs);
+    margin-top: var(--space-sm);
+}

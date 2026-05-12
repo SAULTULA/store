@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KSM App Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="builder">
+    <header class="builder__header">
+        <h1 class="builder__title">KSM App Builder</h1>
+        <p class="builder__subtitle">Panel de Compilación Android Professional</p>
+    </header>
+
+    <main class="builder__content">
+        <div class="builder__grid">
+            <!-- Form Section -->
+            <section class="builder__section card">
+                <h2 class="card__title">Configuración</h2>
+                
+                <div class="form-group">
+                    <label class="form-group__label" for="project">Aplicación</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <select id="project" class="form-group__select" style="flex: 1;">
+                            <option value="">Cargando proyectos...</option>
+                        </select>
+                        <button id="btnAddProject" class="btn btn--secondary" title="Añadir proyecto desde otra carpeta">+</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-group__label">Tipo de Build</label>
+                    <div class="build-types">
+                        <label class="radio-btn">
+                            <input type="radio" name="buildType" value="debug" checked>
+                            <span class="radio-btn__label">Debug</span>
+                        </label>
+                        <label class="radio-btn">
+                            <input type="radio" name="buildType" value="release">
+                            <span class="radio-btn__label">Release</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="apkName" class="form-group__label">Nombre del APK</label>
+                    <input type="text" id="apkName" class="form-group__input" placeholder="ej: snake_v1.0">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-group__label">Carpeta de Destino</label>
+                    <div class="path-selector">
+                        <input type="text" id="destinationPath" class="path-selector__input" readonly placeholder="Selecciona carpeta...">
+                        <button id="btnSelectDir" class="btn btn--secondary">Explorar</button>
+                    </div>
+                </div>
+
+                <button id="btnBuild" class="btn btn--primary btn--large">Iniciar Build</button>
+            </section>
+
+            <!-- Log Section -->
+            <section class="builder__section builder__section--log card">
+                <div class="card__header">
+                    <h2 class="card__title">Salida de Consola</h2>
+                    <button id="btnClearLog" class="btn btn--text">Limpiar</button>
+                </div>
+                <div id="logOutput" class="terminal">
+                    <div class="terminal__line">Esperando instrucciones...</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="builder__footer">
+        <span id="statusText" class="builder__status">Listo</span>
+    </footer >
+
+    <script src="renderer.js"></script>
+</body>
+</html>

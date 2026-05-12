@@ -1,0 +1,15 @@
+{
+  "name": "ksm-builder",
+  "version": "1.0.0",
+  "description": "Android Build Panel for KSM Store",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "Antigravity",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A">
+
+    <!-- Imagen del Dino / Portada -->
+    <ImageView
+        android:id="@+id/dino_logo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/dino"
+        android:scaleType="centerCrop"
+        android:alpha="0.8" />
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="50dp"
+        android:text="KSM DINO 2.0"
+        android:textColor="#2DD4BF"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        android:shadowColor="#2DD4BF"
+        android:shadowDx="0"
+        android:shadowDy="0"
+        android:shadowRadius="20" />
+
+    <!-- Botón PLAY Estilo Neón -->
+    <Button
+        android:id="@+id/btn_play_dino"
+        android:layout_width="250dp"
+        android:layout_height="80dp"
+        android:layout_centerInParent="true"
+        android:text="START JUMPING"
+        android:textSize="20sp"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#FB7185"
+        android:elevation="15dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="20dp"
+        android:text="¡SALTA LOS CACTUS Y SOBREVIVE!"
+        android:textColor="#FFFFFF"
+        android:alpha="0.8"
+        android:letterSpacing="0.2" />
+
+</RelativeLayout>

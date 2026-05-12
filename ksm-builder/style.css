@@ -1,0 +1,302 @@
+/* 
+  KSM App Builder - Style System
+  BEM Methodology - Premium UI
+*/
+
+body.builder {
+    margin: 0;
+    font-family: var(--font-main);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.builder__header {
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-surface-dark);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    -webkit-app-region: drag;
+}
+
+.builder__title {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+}
+
+.builder__subtitle {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+}
+
+.builder__content {
+    flex: 1;
+    padding: var(--space-md);
+    overflow: hidden;
+}
+
+.builder__grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: var(--space-md);
+    height: 100%;
+}
+
+/* Cards */
+.card {
+    background: var(--color-surface-dark);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    box-shadow: var(--shadow-lg);
+}
+
+.card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card__title {
+    margin: 0;
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+}
+
+/* Form Controls */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.form-group__label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.form-group__select,
+.form-group__input,
+.path-selector__input {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius-sm);
+    padding: var(--space-sm);
+    color: white;
+    font-family: inherit;
+    font-size: var(--text-sm);
+    transition: var(--transition-fast);
+}
+
+.form-group__select:focus,
+.form-group__input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Path Selector */
+.path-selector {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.path-selector__input {
+    flex: 1;
+}
+
+/* Buttons */
+.btn {
+    border: none;
+    border-radius: var(--border-radius-sm);
+    padding: 0.75rem 1.25rem;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-base);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn--primary:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn--primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn--secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn--large {
+    width: 100%;
+    padding: 1rem;
+    font-size: var(--text-base);
+}
+
+.btn--text {
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+}
+
+.btn--text:hover {
+    color: white;
+}
+
+/* Build Types (Radio buttons as pills) */
+.build-types {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.radio-btn {
+    flex: 1;
+    cursor: pointer;
+}
+
+.radio-btn input {
+    display: none;
+}
+
+.radio-btn__label {
+    display: block;
+    padding: 0.5rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--text-sm);
+    transition: var(--transition-fast);
+}
+
+.radio-btn input:checked + .radio-btn__label {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.form-group__select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem;
+}
+
+/* Terminal Output */
+.terminal {
+    background: #020617;
+    flex: 1;
+    height: 100%;
+    max-height: 480px; 
+    border-radius: var(--border-radius-sm);
+    padding: var(--space-md);
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-y: scroll;
+    color: #bef264;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.terminal__line {
+    margin-bottom: 2px;
+    white-space: pre-wrap;
+}
+
+/* Footer Status */
+.builder__footer {
+    padding: var(--space-xs) var(--space-lg);
+    background: var(--color-surface-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+}
+
+.builder__status {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.builder__status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--color-success);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--color-success);
+}
+
+.builder__status--busy {
+    color: var(--color-warning);
+}
+
+.builder__status--busy::before {
+    background: var(--color-warning);
+    box-shadow: 0 0 10px var(--color-warning);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}

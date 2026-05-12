@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KSM Admin | Dashboard de Gestión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-panel">
+    
+    <nav class="sidebar">
+        <div class="sidebar__brand">
+            <div class="sidebar__logo">A</div>
+            <span>KSM Admin</span>
+        </div>
+        <ul class="sidebar__menu">
+            <li class="sidebar__item sidebar__item--active">Gestión de Apps</li>
+            <li class="sidebar__item">Estadísticas</li>
+            <li class="sidebar__item">Configuración</li>
+        </ul>
+        <div class="sidebar__footer">
+            <a href="index.html" class="sidebar__link">Ver Tienda</a>
+        </div>
+    </nav>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <h1 class="admin-header__title">Editor de Aplicaciones</h1>
+            <p class="admin-header__subtitle">Modifica los datos de la tienda en tiempo real.</p>
+        </header>
+
+        <section class="editor-section">
+            <div class="card">
+                <div class="form-group">
+                    <label for="appSelector" class="form-label">Seleccionar Aplicación</label>
+                    <div class="field-row" style="display: flex; gap: 10px;">
+                        <select id="appSelector" class="form-select" style="flex: 1;">
+                            <!-- Options loaded via JS -->
+                        </select>
+                        <button id="newAppBtn" class="btn btn--secondary">Nueva App</button>
+                        <button id="deleteAppBtn" class="btn btn--danger" style="background: #ef4444; color: white; border: none; border-radius: 8px; padding: 0 15px;">Borrar</button>
+                    </div>
+                </div>
+
+                <div class="editor-grid">
+                    <div class="form-group">
+                        <label for="appName" class="form-label">Nombre de la App</label>
+                        <input type="text" id="appName" class="form-input" placeholder="Nombre visible">
+                    </div>
+                    <div class="form-group">
+                        <label for="appDev" class="form-label">Desarrollador</label>
+                        <input type="text" id="appDev" class="form-input" placeholder="Ej: KSM Labs">
+                    </div>
+                    <div class="form-group">
+                        <label for="appCategory" class="form-label">Categoría</label>
+                        <select id="appCategory" class="form-select">
+                            <option value="Juegos">Juegos</option>
+                            <option value="Productividad">Productividad</option>
+                            <option value="Herramientas">Herramientas</option>
+                            <option value="Aplicaciones">Aplicaciones</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appRating" class="form-label">Rating (0-5)</label>
+                        <input type="number" id="appRating" class="form-input" step="0.1" min="0" max="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="appSize" class="form-label">Tamaño del APK</label>
+                        <input type="text" id="appSize" class="form-input" placeholder="Ej: 15 MB">
+                    </div>
+                    <div class="form-group">
+                        <label for="appVersion" class="form-label">Versión</label>
+                        <input type="text" id="appVersion" class="form-input" placeholder="Ej: 1.0.0">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="appIcon" class="form-label">URL del Icono</label>
+                        <input type="url" id="appIcon" class="form-input" placeholder="https://ejemplo.com/icono.png">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="appScreenshots" class="form-label">URLs de Capturas (separadas por comas)</label>
+                        <input type="text" id="appScreenshots" class="form-input" placeholder="url1, url2, url3...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="appMediafire" class="form-label">Link de Mediafire (APK)</label>
+                        <input type="url" id="appMediafire" class="form-input" placeholder="https://www.mediafire.com/file/...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="appDesc" class="form-label">Descripción Detallada</label>
+                        <textarea id="appDesc" class="form-textarea" rows="5" placeholder="Escribe aquí toda la info de la app..."></textarea>
+                    </div>
+                </div>
+
+                <div class="editor-actions">
+                    <button id="saveBtn" class="btn btn--primary">Guardar Cambios</button>
+                    <button id="resetBtn" class="btn btn--outline">Restaurar Valores</button>
+                </div>
+            </div>
+            
+            <div class="admin-info">
+                <div class="card card--info">
+                    <h3>💡 Tip Pro</h3>
+                    <p>Los cambios realizados aquí se guardan en tu navegador. Puedes usarlos para previsualizar cómo quedará la tienda antes de publicar los archivos definitivos.</p>
+                    <button id="exportBtn" class="btn btn--sm">Exportar JSON para Producción</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

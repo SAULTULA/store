@@ -1,0 +1,32 @@
+{
+  "name": "KSM Store",
+  "short_name": "KSM Store",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait-primary",
+  "description": "Tu tienda oficial de aplicaciones KSM Labs.",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "tools", "games"],
+  "shortcuts": [
+    {
+      "name": "Ver Juegos",
+      "url": "index.html?cat=Juegos",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

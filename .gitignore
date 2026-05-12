@@ -1,0 +1,11 @@
+node_modules/
+.gradle/
+build/
+app/build/
+*.apk
+*.exe
+.vscode/
+data/
+ksm-builder/data/
+dist/
+temp_build/

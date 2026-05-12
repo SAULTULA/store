@@ -1,0 +1,2 @@
+rootProject.name = "KSM Snake"
+include ':app'
