@@ -27,11 +27,13 @@ let speakerEnabled = true;
 let rogerBeepEnabled = true;
 let audioCtx = null;
 let analyser = null;
+let vuLoopStarted = false;
 
 function playBeep(freq, duration = 0.09) {
     if (!rogerBeepEnabled) return;
     try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
@@ -77,22 +79,28 @@ function setupVuMeter(stream) {
         src.connect(analyser);
         const data = new Uint8Array(analyser.frequencyBinCount);
 
-        function tick() {
-            if (isTransmitting && analyser) {
-                analyser.getByteFrequencyData(data);
-                const avg = data.reduce((a, b) => a + b, 0) / data.length;
-                vuBar.style.width = `${Math.min(100, Math.round(avg * 1.4))}%`;
-            } else {
-                vuBar.style.width = '0%';
+        if (!vuLoopStarted) {
+            vuLoopStarted = true;
+            function tick() {
+                if (isTransmitting && analyser) {
+                    analyser.getByteFrequencyData(data);
+                    const avg = data.reduce((a, b) => a + b, 0) / data.length;
+                    vuBar.style.width = `${Math.min(100, Math.round(avg * 1.4))}%`;
+                } else {
+                    vuBar.style.width = '0%';
+                }
+                requestAnimationFrame(tick);
             }
-            requestAnimationFrame(tick);
+            tick();
         }
-        tick();
     } catch (e) {}
 }
 
 async function ensureMic() {
-    if (localStream) return localStream;
+    if (localStream) {
+        const hasLiveTrack = localStream.getAudioTracks().some(t => t.readyState === 'live');
+        if (hasLiveTrack) return localStream;
+    }
     localStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
         video: false
@@ -102,9 +110,17 @@ async function ensureMic() {
     return localStream;
 }
 
+function releaseMic() {
+    if (localStream) {
+        localStream.getTracks().forEach(t => t.stop());
+        localStream = null;
+    }
+    analyser = null;
+}
+
 function attachCall(call) {
     if (activeCall && activeCall !== call) {
-        activeCall.close();
+        try { activeCall.close(); } catch (e) {}
     }
     activeCall = call;
 
@@ -118,36 +134,72 @@ function attachCall(call) {
         setMicEnabled(mode === 'duplex');
     });
 
+    if (call.peerConnection) {
+        call.peerConnection.oniceconnectionstatechange = () => {
+            const state = call.peerConnection.iceConnectionState;
+            if (state === 'disconnected' || state === 'failed' || state === 'closed') {
+                if (activeCall === call) endCallUI();
+            }
+        };
+    }
+
     call.on('close', () => {
-        endCallUI();
+        if (activeCall === call) endCallUI();
     });
 
     call.on('error', () => {
-        endCallUI();
+        if (activeCall === call) endCallUI();
     });
 }
 
-function endCallUI() {
+function endCallUI(keepStatusText = false) {
     activeCall = null;
     remoteAudio.srcObject = null;
     setMicEnabled(false);
+    releaseMic();
     pttButton.disabled = true;
     pttLabel.textContent = 'ESPERANDO';
     pttSub.textContent = 'Conecta a un ID para hablar';
     statusLed.className = 'topbar__led';
-    statusBadge.textContent = 'En línea';
+    if (!keepStatusText) {
+        statusBadge.textContent = peer && !peer.disconnected ? 'En línea' : 'Reconectando...';
+    }
     connectBtn.textContent = 'Conectar';
     connectBtn.classList.remove('btn-connect--hangup');
+
+    if (peer && peer.disconnected && !peer.destroyed) {
+        try { peer.reconnect(); } catch (e) {}
+    }
 }
 
 function initPeer() {
+    if (peer && !peer.destroyed) {
+        try { peer.destroy(); } catch (e) {}
+    }
+
     peer = new Peer(savedId, {
-        debug: 1
+        debug: 1,
+        pingInterval: 5000,
+        config: {
+            iceServers: [
+                { urls: 'stun:stun.l.google.com:19302' },
+                { urls: 'stun:stun1.l.google.com:19302' }
+            ]
+        }
     });
 
     peer.on('open', (id) => {
         myPeerIdEl.textContent = id;
-        statusBadge.textContent = 'En línea';
+        if (!activeCall) statusBadge.textContent = 'En línea';
+    });
+
+    peer.on('disconnected', () => {
+        statusBadge.textContent = 'Reconectando...';
+        setTimeout(() => {
+            if (peer && !peer.destroyed && peer.disconnected) {
+                try { peer.reconnect(); } catch (e) { initPeer(); }
+            }
+        }, 1200);
     });
 
     peer.on('call', async (incomingCall) => {
@@ -162,15 +214,27 @@ function initPeer() {
     });
 
     peer.on('error', (err) => {
+        if (err.type === 'peer-unavailable') {
+            statusBadge.textContent = 'ID no disponible / desconectado';
+            endCallUI(true);
+            return;
+        }
         statusBadge.textContent = `Error: ${err.type || 'red'}`;
-        endCallUI();
+        endCallUI(true);
     });
 }
 
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && peer && peer.disconnected && !peer.destroyed) {
+        try { peer.reconnect(); } catch (e) { initPeer(); }
+    }
+});
+
 connectBtn.addEventListener('click', async () => {
     if (activeCall) {
-        activeCall.close();
+        const callToClose = activeCall;
         endCallUI();
+        try { callToClose.close(); } catch (e) {}
         return;
     }
 
@@ -181,10 +245,23 @@ connectBtn.addEventListener('click', async () => {
         return;
     }
 
+    if (!peer || peer.destroyed) {
+        initPeer();
+        statusBadge.textContent = 'Reiniciando radio...';
+        return;
+    }
+    if (peer.disconnected) {
+        try { peer.reconnect(); } catch (e) {}
+    }
+
     try {
         statusBadge.textContent = 'Conectando...';
         const stream = await ensureMic();
         const call = peer.call(target, stream);
+        if (!call) {
+            statusBadge.textContent = 'No se pudo iniciar llamada';
+            return;
+        }
         attachCall(call);
     } catch (err) {
         statusBadge.textContent = 'Permite el micrófono';
@@ -253,4 +330,3 @@ initPeer();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
 }
-
