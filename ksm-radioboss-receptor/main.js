@@ -50,18 +50,29 @@ ipcMain.handle('save-config', (_e, cfg) => {
 ipcMain.handle('rb-request', async (_e, { host, port, user, pass, params }) => {
     const cleanHost = (host || '127.0.0.1').trim();
     const cleanPort = (port || '9000').trim();
-    const headers = {};
-    let authQuery = '';
+    const cleanUser = (user || '').trim();
+    const cleanPass = pass || '';
 
-    if (user) {
-        headers['Authorization'] = 'Basic ' + Buffer.from(`${user}:${pass || ''}`).toString('base64');
-    } else if (pass) {
-        authQuery = `pass=${encodeURIComponent(pass)}&`;
+    const attempts = [];
+    if (cleanUser) {
+        const basic = 'Basic ' + Buffer.from(`${cleanUser}:${cleanPass}`).toString('base64');
+        attempts.push({ url: `http://${cleanHost}:${cleanPort}/?pass=${encodeURIComponent(cleanPass)}&${params}`, headers: { Authorization: basic } });
+        attempts.push({ url: `http://${cleanHost}:${cleanPort}/?${params}`, headers: { Authorization: basic } });
     }
+    if (cleanPass) {
+        attempts.push({ url: `http://${cleanHost}:${cleanPort}/?pass=${encodeURIComponent(cleanPass)}&${params}`, headers: {} });
+    }
+    attempts.push({ url: `http://${cleanHost}:${cleanPort}/?${params}`, headers: {} });
 
-    const url = `http://${cleanHost}:${cleanPort}/?${authQuery}${params}`;
-    const res = await fetch(url, { headers });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.text();
+    let lastStatus = 0;
+    for (const att of attempts) {
+        const res = await fetch(att.url, { headers: att.headers });
+        if (res.ok) return res.text();
+        lastStatus = res.status;
+        if (res.status !== 401 && res.status !== 403) {
+            throw new Error(`HTTP ${res.status}`);
+        }
+    }
+    throw new Error(`HTTP ${lastStatus} (Verifica usuario/contraseña API en RadioBOSS)`);
 });
 

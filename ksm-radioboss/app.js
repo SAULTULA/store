@@ -64,8 +64,12 @@ async function rbRequest(params) {
     const headers = {};
     let authQuery = '';
 
-    if (user) headers['Authorization'] = 'Basic ' + btoa(`${user}:${pass}`);
-    else if (pass) authQuery = `pass=${encodeURIComponent(pass)}&`;
+    if (user) {
+        headers['Authorization'] = 'Basic ' + btoa(`${user}:${pass}`);
+        if (pass) authQuery = `pass=${encodeURIComponent(pass)}&`;
+    } else if (pass) {
+        authQuery = `pass=${encodeURIComponent(pass)}&`;
+    }
 
     const res = await fetch(`${baseUrl}?${authQuery}${params}`, { headers });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
