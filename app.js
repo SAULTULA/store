@@ -139,20 +139,22 @@ async function loadCatalog() {
         }
     }
 
-    // Auto-discover any APK/EXE assets published directly in GitHub Releases
+    // Auto-discover any APK/EXE assets & real download_count from GitHub Releases
     try {
         const ghRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases`);
         if (ghRes.ok) {
             const releases = await ghRes.json();
-            const existingLinks = new Set(catalog.map(a => a.link));
+            const existingByLink = new Map(catalog.map(a => [a.link, a]));
+            const downloadsByLink = new Map();
 
             releases.forEach(rel => {
                 if (!Array.isArray(rel.assets)) return;
                 rel.assets.forEach(asset => {
+                    downloadsByLink.set(asset.browser_download_url, asset.download_count || 0);
                     const isApk = asset.name.toLowerCase().endsWith('.apk');
                     const isExe = asset.name.toLowerCase().endsWith('.exe');
                     if (!isApk && !isExe) return;
-                    if (existingLinks.has(asset.browser_download_url)) return;
+                    if (existingByLink.has(asset.browser_download_url)) return;
 
                     const sizeMB = (asset.size / (1024 * 1024)).toFixed(1) + ' MB';
                     catalog.push({
@@ -166,10 +168,19 @@ async function loadCatalog() {
                         date: (rel.published_at || new Date().toISOString()).split('T')[0],
                         size: sizeMB,
                         version: rel.tag_name || '1.0.0',
+                        downloads: asset.download_count || 0,
                         link: asset.browser_download_url,
                         description: rel.body || 'Aplicación oficial publicada en GitHub Releases.'
                     });
                 });
+            });
+
+            catalog.forEach(app => {
+                if (downloadsByLink.has(app.link)) {
+                    app.downloads = downloadsByLink.get(app.link);
+                } else if (typeof app.downloads !== 'number') {
+                    app.downloads = 0;
+                }
             });
         }
     } catch (e) {
@@ -238,6 +249,7 @@ function showDetail(appId) {
     document.getElementById('specVersion').textContent = app.version || '1.0.0';
     document.getElementById('specSize').textContent = app.size || 'N/A';
     document.getElementById('specDate').textContent = app.date || '--';
+    document.getElementById('specDownloads').textContent = new Intl.NumberFormat('es-AR').format(app.downloads || 0);
 
     const badgeMap = {
         android: 'Android APK',
@@ -291,8 +303,18 @@ async function handleDownloadFlow(app, btn, status) {
         return;
     }
 
+    const trackDownload = () => {
+        app.downloads = (app.downloads || 0) + 1;
+        const specDl = document.getElementById('specDownloads');
+        if (specDl) specDl.textContent = new Intl.NumberFormat('es-AR').format(app.downloads);
+        const slug = (app.name || 'app').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        fetch(`https://api.counterapi.dev/v1/ksmstore-saultula/dl-${slug}/up`).catch(() => {});
+        applyFiltersAndSort();
+    };
+
     if (app.platform === 'web') {
         status.textContent = 'Abriendo aplicación web...';
+        trackDownload();
         window.open(app.link, '_blank', 'noopener,noreferrer');
         return;
     }
@@ -307,7 +329,7 @@ async function handleDownloadFlow(app, btn, status) {
     btn.className = 'btn btn--success btn--large btn--full';
     status.textContent = 'Descarga iniciada desde GitHub Releases.';
     saveInstalledVersion(app);
-    applyFiltersAndSort();
+    trackDownload();
 
     const a = document.createElement('a');
     a.href = app.link;
@@ -365,6 +387,7 @@ function renderApps(apps) {
                         <span class="app-card__star">★</span>
                         <span>${app.rating ?? '5.0'}</span>
                         <span>&middot; ${app.category || 'Aplicaciones'}</span>
+                        <span>&middot; ↓ ${new Intl.NumberFormat('es-AR').format(app.downloads || 0)}</span>
                         ${hasAppUpdate(app) ? `<span class="update-badge">Actualizar v${app.version}</span>` : ''}
                     </div>
                 </div>
