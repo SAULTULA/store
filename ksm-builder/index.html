@@ -23,12 +23,10 @@
                 <h2 class="card__title">Configuración</h2>
                 
                 <div class="form-group">
-                    <label class="form-group__label" for="project">Aplicación</label>
-                    <div style="display: flex; gap: 0.5rem;">
-                        <select id="project" class="form-group__select" style="flex: 1;">
-                            <option value="">Cargando proyectos...</option>
-                        </select>
-                        <button id="btnAddProject" class="btn btn--secondary" title="Añadir proyecto desde otra carpeta">+</button>
+                    <label class="form-group__label">Carpeta del Proyecto (Origen)</label>
+                    <div class="path-selector">
+                        <input type="text" id="projectPath" class="path-selector__input" readonly placeholder="Selecciona la carpeta de tu app...">
+                        <button id="btnSelectProject" class="btn btn--secondary">Explorar</button>
                     </div>
                 </div>
 
@@ -60,6 +58,33 @@
                 </div>
 
                 <button id="btnBuild" class="btn btn--primary btn--large">Iniciar Build</button>
+
+                <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 4px 0;">
+                <h3 class="card__title">Publicar en GitHub Releases</h3>
+
+                <div class="form-group">
+                    <label for="ghRepo" class="form-group__label">Repositorio (owner/repo)</label>
+                    <input type="text" id="ghRepo" class="form-group__input" value="SAULTULA/store" placeholder="SAULTULA/store">
+                </div>
+
+                <div class="form-group">
+                    <label for="ghToken" class="form-group__label">GitHub Token (permiso repo)</label>
+                    <input type="password" id="ghToken" class="form-group__input" placeholder="ghp_...">
+                </div>
+
+                <div class="form-group">
+                    <label for="relTag" class="form-group__label">Tag / Categoría / Descripción</label>
+                    <input type="text" id="relTag" class="form-group__input" placeholder="ej: mi-app-v1.0.0">
+                    <select id="relCategory" class="form-group__select" style="margin-top: 6px;">
+                        <option value="Aplicaciones">Aplicaciones</option>
+                        <option value="Juegos">Juegos</option>
+                        <option value="Herramientas">Herramientas</option>
+                        <option value="Productividad">Productividad</option>
+                    </select>
+                    <input type="text" id="relDesc" class="form-group__input" style="margin-top: 6px;" placeholder="Descripción corta para la tienda...">
+                </div>
+
+                <button id="btnPublish" class="btn btn--secondary" disabled>Subir último build a GitHub Release</button>
             </section>
 
             <!-- Log Section -->

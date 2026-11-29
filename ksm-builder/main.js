@@ -64,7 +64,8 @@ ipcMain.handle('select-directory', async () => {
 ipcMain.handle('get-projects', async () => {
     const searchPaths = [
         path.join(__dirname, '..'),
-        'D:\\Poyectos'
+        'D:\\Poyectos',
+        'E:\\ksm-grigory'
     ];
     let projects = [];
 
@@ -145,6 +146,10 @@ function identifyProject(itemPath) {
             else if (fs.existsSync(path.join(itemPath, 'index.html'))) {
                 return { name: `${name} (Web)`, path: itemPath, type: 'web' };
             }
+            // Fallback para permitir seleccionar cualquier carpeta como proyecto
+            else {
+                return { name: `${name} (Web/Otro)`, path: itemPath, type: 'web' };
+            }
         }
     } catch (e) {}
     return null;
@@ -163,10 +168,9 @@ function ensureGradleWrapper(projectPath) {
 
     mainWindow.webContents.send('build-log', `[INFO] Motor Gradle incompleto o faltante. Iniciando reparación automática...\n`);
     
-    // Buscar una plantilla válida: Primero nuestra plantilla maestra, luego otros proyectos como respaldo
+    // Buscar una plantilla válida: Nuestra plantilla maestra
     const possibleTemplates = [
-        TEMPLATE_PATH,
-        path.join(__dirname, '..', 'ksm-snake')
+        TEMPLATE_PATH
     ];
 
     let source = null;
@@ -384,16 +388,16 @@ function prepareWebProject(projectPath, apkName) {
     fs.writeFileSync(path.join(tempDir, 'gradle.properties'), props);
 
     // 4b. Copy local.properties (SDK Path)
-    const localPropsPath = path.join(__dirname, '..', 'ksm-snake', 'local.properties');
+    const localPropsPath = path.join(__dirname, 'local.properties');
     const destLocalProps = path.join(tempDir, 'local.properties');
     
     if (fs.existsSync(localPropsPath)) {
         fs.copyFileSync(localPropsPath, destLocalProps);
-        mainWindow.webContents.send('build-log', `[INFO] SDK detectado desde ksm-snake.\n`);
+        mainWindow.webContents.send('build-log', `[INFO] SDK detectado desde ksm-builder/local.properties.\n`);
     } else {
-        // Hardcoded fallback for this specific user environment
-        fs.writeFileSync(destLocalProps, 'sdk.dir=C:/Users/PRODUCER/AppData/Local/Android/Sdk');
-        mainWindow.webContents.send('build-log', `[INFO] SDK configurado manualmente.\n`);
+        const sdkEnv = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT || 'C:/Users/PRODUCER/AppData/Local/Android/Sdk';
+        fs.writeFileSync(destLocalProps, `sdk.dir=${sdkEnv.replace(/\\/g, '/')}`);
+        mainWindow.webContents.send('build-log', `[INFO] SDK configurado automáticamente.\n`);
     }
 
     // 5. Handle App Icon (logo.png or icon.png)
@@ -421,8 +425,8 @@ function prepareWebProject(projectPath, apkName) {
             fs.writeFileSync(manifestPath, manifest);
         }
     } else {
-        // Fallback to snake logo if exists
-        const fallbackIcon = path.join(__dirname, '..', 'ksm-snake', 'logo.png');
+        // Fallback to default builder icon if exists
+        const fallbackIcon = path.join(__dirname, 'default-icon.png');
         if (fs.existsSync(fallbackIcon)) {
             fs.copyFileSync(fallbackIcon, path.join(resDir, 'ic_launcher.png'));
         }
@@ -442,3 +446,135 @@ function prepareWebProject(projectPath, apkName) {
 
     return tempDir;
 }
+
+// --- GitHub Releases & Store Catalog Integration ---
+const GITHUB_CONFIG_FILE = path.join(userDataPath, 'github-config.json');
+const STORE_CATALOG_FILE = path.join(__dirname, '..', 'apps.json');
+
+ipcMain.handle('get-github-config', () => {
+    try {
+        if (fs.existsSync(GITHUB_CONFIG_FILE)) {
+            return JSON.parse(fs.readFileSync(GITHUB_CONFIG_FILE, 'utf8'));
+        }
+    } catch (e) {}
+    return { repo: 'SAULTULA/store', token: '' };
+});
+
+ipcMain.handle('save-github-config', (_event, config) => {
+    fs.writeFileSync(GITHUB_CONFIG_FILE, JSON.stringify(config, null, 2));
+    return true;
+});
+
+ipcMain.handle('publish-release', async (_event, payload) => {
+    const { repo, token, tag, appName, version, category, platform, developer, description, iconUrl, artifactPath } = payload;
+
+    if (!token) throw new Error('Se requiere un GitHub Personal Access Token (con permiso repo) para subir Releases.');
+    if (!fs.existsSync(artifactPath)) throw new Error(`No se encontró el archivo compilado: ${artifactPath}`);
+
+    const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'KSM-App-Builder'
+    };
+
+    mainWindow.webContents.send('build-log', `\n[RELEASE] Creando o buscando release '${tag}' en ${repo}...\n`);
+
+    // 1. Check if release tag already exists, else create it
+    let release;
+    const getRes = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`, { headers });
+    if (getRes.ok) {
+        release = await getRes.json();
+        mainWindow.webContents.send('build-log', `[RELEASE] Release existente encontrado (ID: ${release.id}).\n`);
+    } else {
+        const createRes = await fetch(`https://api.github.com/repos/${repo}/releases`, {
+            method: 'POST',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                tag_name: tag,
+                name: `${appName} v${version}`,
+                body: description || `Release oficial de ${appName} v${version}`,
+                draft: false,
+                prerelease: false
+            })
+        });
+        if (!createRes.ok) {
+            const errText = await createRes.text();
+            throw new Error(`Error al crear Release (${createRes.status}): ${errText}`);
+        }
+        release = await createRes.json();
+        mainWindow.webContents.send('build-log', `[RELEASE] Release creado con éxito.\n`);
+    }
+
+    // 2. Upload artifact asset
+    const fileName = path.basename(artifactPath);
+    const fileBuffer = fs.readFileSync(artifactPath);
+    const sizeMB = (fileBuffer.length / (1024 * 1024)).toFixed(1) + ' MB';
+
+    // Delete existing asset with same name if present
+    if (Array.isArray(release.assets)) {
+        const existingAsset = release.assets.find(a => a.name === fileName);
+        if (existingAsset) {
+            await fetch(`https://api.github.com/repos/${repo}/releases/assets/${existingAsset.id}`, {
+                method: 'DELETE',
+                headers
+            });
+        }
+    }
+
+    const uploadUrlBase = release.upload_url.split('{')[0];
+    mainWindow.webContents.send('build-log', `[RELEASE] Subiendo ${fileName} (${sizeMB})...\n`);
+
+    const uploadRes = await fetch(`${uploadUrlBase}?name=${encodeURIComponent(fileName)}`, {
+        method: 'POST',
+        headers: {
+            ...headers,
+            'Content-Type': 'application/octet-stream'
+        },
+        body: fileBuffer
+    });
+
+    if (!uploadRes.ok) {
+        const errText = await uploadRes.text();
+        throw new Error(`Error al subir archivo (${uploadRes.status}): ${errText}`);
+    }
+
+    const assetData = await uploadRes.json();
+    const downloadUrl = assetData.browser_download_url;
+    mainWindow.webContents.send('build-log', `[RELEASE] Archivo publicado en: ${downloadUrl}\n`);
+
+    // 3. Update apps.json in store root
+    let catalog = [];
+    if (fs.existsSync(STORE_CATALOG_FILE)) {
+        try {
+            catalog = JSON.parse(fs.readFileSync(STORE_CATALOG_FILE, 'utf8'));
+        } catch (e) {
+            catalog = [];
+        }
+    }
+
+    const today = new Date().toISOString().split('T')[0];
+    const existingIdx = catalog.findIndex(a => a.name.toLowerCase() === appName.toLowerCase());
+    const entry = {
+        id: existingIdx >= 0 ? catalog[existingIdx].id : Date.now(),
+        name: appName,
+        developer: developer || 'KSM Labs',
+        category: category || 'Aplicaciones',
+        platform: platform || 'android',
+        rating: existingIdx >= 0 ? catalog[existingIdx].rating : 5.0,
+        icon: iconUrl || 'assets/icon-192.png',
+        date: today,
+        size: sizeMB,
+        version: version || '1.0.0',
+        releaseTag: tag,
+        link: downloadUrl,
+        description: description || `${appName} disponible para descarga directa.`
+    };
+
+    if (existingIdx >= 0) catalog[existingIdx] = entry;
+    else catalog.unshift(entry);
+
+    fs.writeFileSync(STORE_CATALOG_FILE, JSON.stringify(catalog, null, 2));
+    mainWindow.webContents.send('build-log', `[STORE] Catálogo apps.json actualizado.\n`);
+
+    return { downloadUrl, entry };
+});

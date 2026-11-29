@@ -4,72 +4,80 @@
 
 let apps = [];
 
-// Load data on start
 document.addEventListener('DOMContentLoaded', () => {
     loadApps();
     setupEventListeners();
 });
 
-function loadApps() {
+async function loadApps() {
     const savedApps = localStorage.getItem('ksm_apps_data');
     if (savedApps) {
         apps = JSON.parse(savedApps);
     } else {
-        apps = [
-            { id: 1, name: 'KSM Snake 2.3', developer: 'KSM APK Site', category: 'Juegos', rating: 5.0, icon: 'img/snake.png', date: '2026-05-06', size: '15 MB', version: '2.3.0', description: 'La versión definitiva...', screenshots: [] },
-            { id: 2, name: 'KSM Dino Run 2.0', developer: 'KSM APK Site', category: 'Juegos', rating: 4.9, icon: 'img/dino.png', date: '2026-05-06', size: '10 MB', version: '2.0.0', description: 'Salta al desierto...', screenshots: [] }
-        ];
-        localStorage.setItem('ksm_apps_data', JSON.stringify(apps));
+        try {
+            const res = await fetch('apps.json', { cache: 'no-store' });
+            apps = res.ok ? await res.json() : [];
+        } catch (e) {
+            apps = [];
+        }
     }
-    
+
     populateSelector();
-    fillForm(apps[0].id);
+    if (apps.length > 0) {
+        fillForm(apps[0].id);
+    } else {
+        fillForm(null);
+    }
 }
 
 function populateSelector() {
     const selector = document.getElementById('appSelector');
+    if (apps.length === 0) {
+        selector.innerHTML = '<option value="">-- Sin aplicaciones --</option>';
+        return;
+    }
     selector.innerHTML = apps.map(app => `<option value="${app.id}">${app.name}</option>`).join('');
 }
 
 function fillForm(appId) {
     const app = apps.find(a => a.id == appId);
     if (!app) {
-        // Clear form for new app
         document.getElementById('appName').value = '';
-        document.getElementById('appDev').value = '';
+        document.getElementById('appDev').value = 'KSM Labs';
+        document.getElementById('appCategory').value = 'Aplicaciones';
+        document.getElementById('appPlatform').value = 'android';
         document.getElementById('appRating').value = 5.0;
         document.getElementById('appSize').value = '';
         document.getElementById('appVersion').value = '1.0.0';
-        document.getElementById('appMediafire').value = '';
-        document.getElementById('appIcon').value = '';
+        document.getElementById('appLink').value = '';
+        document.getElementById('appIcon').value = 'assets/icon-192.png';
         document.getElementById('appScreenshots').value = '';
         document.getElementById('appDesc').value = '';
         return;
     }
 
-    document.getElementById('appName').value = app.name;
-    document.getElementById('appDev').value = app.developer;
-    document.getElementById('appCategory').value = app.category;
-    document.getElementById('appRating').value = app.rating;
-    document.getElementById('appSize').value = app.size;
-    document.getElementById('appVersion').value = app.version;
-    document.getElementById('appMediafire').value = app.mediafire || '';
+    document.getElementById('appName').value = app.name || '';
+    document.getElementById('appDev').value = app.developer || 'KSM Labs';
+    document.getElementById('appCategory').value = app.category || 'Aplicaciones';
+    document.getElementById('appPlatform').value = app.platform || 'android';
+    document.getElementById('appRating').value = app.rating ?? 5.0;
+    document.getElementById('appSize').value = app.size || '';
+    document.getElementById('appVersion').value = app.version || '1.0.0';
+    document.getElementById('appLink').value = app.link || '';
     document.getElementById('appIcon').value = app.icon || '';
     document.getElementById('appScreenshots').value = app.screenshots ? app.screenshots.join(', ') : '';
-    document.getElementById('appDesc').value = app.description;
+    document.getElementById('appDesc').value = app.description || '';
 }
 
 function setupEventListeners() {
     const selector = document.getElementById('appSelector');
     selector.addEventListener('change', (e) => fillForm(e.target.value));
 
-    // Botón Nueva App
     document.getElementById('newAppBtn').addEventListener('click', () => {
-        selector.value = ''; // Deseleccionar
-        fillForm(null); // Limpiar formulario
+        selector.value = '';
+        fillForm(null);
     });
 
-    // Botón Borrar App
     document.getElementById('deleteAppBtn').addEventListener('click', () => {
         const appId = selector.value;
         if (!appId) return;
@@ -79,59 +87,58 @@ function setupEventListeners() {
         }
     });
 
-    const saveBtn = document.getElementById('saveBtn');
-    saveBtn.addEventListener('click', () => {
+    document.getElementById('saveBtn').addEventListener('click', () => {
         const appId = selector.value;
-        const name = document.getElementById('appName').value;
+        const name = document.getElementById('appName').value.trim();
         if (!name) return alert('El nombre es obligatorio');
 
         const appData = {
-            name: name,
-            developer: document.getElementById('appDev').value,
+            name,
+            developer: document.getElementById('appDev').value.trim() || 'KSM Labs',
             category: document.getElementById('appCategory').value,
-            rating: parseFloat(document.getElementById('appRating').value),
-            size: document.getElementById('appSize').value,
-            version: document.getElementById('appVersion').value,
-            mediafire: document.getElementById('appMediafire').value,
-            icon: formatPath(document.getElementById('appIcon').value),
-            screenshots: document.getElementById('appScreenshots').value.split(',').map(s => formatPath(s.trim())).filter(s => s !== ''),
-            description: document.getElementById('appDesc').value,
+            platform: document.getElementById('appPlatform').value,
+            rating: parseFloat(document.getElementById('appRating').value) || 5.0,
+            size: document.getElementById('appSize').value.trim() || 'N/A',
+            version: document.getElementById('appVersion').value.trim() || '1.0.0',
+            link: document.getElementById('appLink').value.trim(),
+            icon: document.getElementById('appIcon').value.trim() || 'assets/icon-192.png',
+            screenshots: document.getElementById('appScreenshots').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean),
+            description: document.getElementById('appDesc').value.trim(),
             date: new Date().toISOString().split('T')[0]
         };
 
         if (appId) {
-            // Editar existente
             const index = apps.findIndex(a => a.id == appId);
             apps[index] = { ...apps[index], ...appData };
         } else {
-            // Crear nueva
             appData.id = Date.now();
-            apps.push(appData);
+            apps.unshift(appData);
         }
-        
+
         saveAndRefresh();
-        alert('¡Aplicación guardada correctamente!');
+        alert('¡Aplicación guardada! Recuerda exportar apps.json para publicarla en producción.');
     });
 
-    // Restaurar sistema
     document.getElementById('resetBtn').addEventListener('click', () => {
-        if (confirm('¿Restaurar valores iniciales?')) {
+        if (confirm('¿Sincronizar con apps.json oficial y descartar borradores locales?')) {
             localStorage.removeItem('ksm_apps_data');
             location.reload();
         }
     });
 
-    // Exportar JSON
     document.getElementById('exportBtn').addEventListener('click', () => {
-        console.log(JSON.stringify(apps, null, 4));
-        alert('JSON exportado a la consola.');
+        const json = JSON.stringify(apps, null, 2);
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'apps.json';
+        a.click();
+        URL.revokeObjectURL(url);
     });
-}
-
-function formatPath(path) {
-    if (!path) return '';
-    if (path.startsWith('http') || path.startsWith('img/')) return path;
-    return 'img/' + path;
 }
 
 function saveAndRefresh() {

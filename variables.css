@@ -1,70 +1,88 @@
-/* 
+/*
   KSM Store - Design System
-  Variables Globales - Estándar Premium
+  Variables Globales - Material 3 Inspired Custom Theme
 */
 
 :root {
-    /* Color Palette - Modern Google / Material 3 Inspired */
-    --primary-h: 210;
-    --primary-s: 100%;
-    --primary-l: 50%;
-    
+    /* Brand & Accent Palette */
+    --primary-h: 217;
+    --primary-s: 91%;
+    --primary-l: 56%;
+
     --color-primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
-    --color-primary-dark: hsl(var(--primary-h), var(--primary-s), 40%);
-    --color-primary-light: hsl(var(--primary-h), var(--primary-s), 90%);
-    
-    --color-bg-light: #ffffff;
-    --color-bg-dark: #0f172a; /* Deep Slate */
-    --color-surface: #f8fafc;
-    --color-surface-dark: #1e293b;
-    
-    --color-text-main: #1e293b;
+    --color-primary-dark: hsl(var(--primary-h), var(--primary-s), 44%);
+    --color-primary-light: hsl(var(--primary-h), 95%, 94%);
+    --color-accent: #06b6d4;
+
+    /* Light Surface System */
+    --color-bg-light: #f4f7fb;
+    --color-bg-dark: #090e1a;
+    --color-surface: #ffffff;
+    --color-surface-elevated: #ffffff;
+    --color-surface-dark: #111827;
+    --color-surface-dark-elevated: #1a2335;
+
+    --color-border: rgba(15, 23, 42, 0.08);
+    --color-border-strong: rgba(15, 23, 42, 0.14);
+
+    /* Text */
+    --color-text-main: #0f172a;
     --color-text-muted: #64748b;
     --color-text-on-primary: #ffffff;
-    
-    /* Semantic Colors */
+
+    /* Semantic */
     --color-success: #10b981;
+    --color-success-dark: #059669;
     --color-warning: #f59e0b;
     --color-danger: #ef4444;
-    
-    /* Typography - Clamp for Responsive Sizing */
-    --font-main: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    
-    --text-xs: clamp(0.7rem, 0.6rem + 0.5vw, 0.8rem);
-    --text-sm: clamp(0.8rem, 0.7rem + 0.5vw, 0.95rem);
-    --text-base: clamp(0.95rem, 0.85rem + 0.5vw, 1.1rem);
-    --text-lg: clamp(1.1rem, 1rem + 1vw, 1.3rem);
-    --text-xl: clamp(1.3rem, 1.2rem + 1.5vw, 1.8rem);
-    --text-2xl: clamp(1.8rem, 1.5rem + 2vw, 2.5rem);
-    
-    /* Spacing & Layout */
+
+    /* Typography */
+    --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --text-xs: clamp(0.72rem, 0.68rem + 0.2vw, 0.82rem);
+    --text-sm: clamp(0.84rem, 0.8rem + 0.25vw, 0.96rem);
+    --text-base: clamp(0.96rem, 0.9rem + 0.3vw, 1.08rem);
+    --text-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+    --text-xl: clamp(1.45rem, 1.25rem + 1vw, 1.95rem);
+    --text-2xl: clamp(2rem, 1.6rem + 2vw, 2.85rem);
+
+    /* Spacing */
+    --space-2xs: 0.25rem;
     --space-xs: 0.5rem;
     --space-sm: 1rem;
     --space-md: 1.5rem;
     --space-lg: 2.5rem;
     --space-xl: 4rem;
-    
-    --border-radius-sm: 8px;
+
+    /* Radii */
+    --border-radius-sm: 10px;
     --border-radius-md: 16px;
     --border-radius-lg: 24px;
     --border-radius-full: 9999px;
-    
-    /* Shadows - Premium Elevation */
-    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    
+
+    /* Elevation */
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+    --shadow-glow: 0 10px 30px -8px rgba(37, 99, 235, 0.4);
+
     /* Transitions */
-    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 280ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Dark Mode Overrides (Automatic Support) */
+/* Automatic Dark Mode */
 @media (prefers-color-scheme: dark) {
     :root {
         --color-bg-light: var(--color-bg-dark);
         --color-surface: var(--color-surface-dark);
-        --color-text-main: #f1f5f9;
+        --color-surface-elevated: var(--color-surface-dark-elevated);
+        --color-primary-light: rgba(59, 130, 246, 0.16);
+        --color-border: rgba(255, 255, 255, 0.08);
+        --color-border-strong: rgba(255, 255, 255, 0.16);
+        --color-text-main: #f8fafc;
         --color-text-muted: #94a3b8;
+        --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+        --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
     }
 }

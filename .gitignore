@@ -4,6 +4,9 @@ build/
 app/build/
 *.apk
 *.exe
+*.keystore
+local.properties
+ksm-builder/build_log.txt
 .vscode/
 data/
 ksm-builder/data/

@@ -3,36 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KSM APK Site | Tu Portal de Aplicaciones</title>
-    <meta name="description" content="KSM APK Site - La plataforma definitiva para descubrir e instalar aplicaciones exclusivas.">
-    
+    <title>KSM App Center | Tu Portal de Aplicaciones</title>
+    <meta name="description" content="KSM App Center - Descubre e instala aplicaciones exclusivas para Android, Web y Escritorio directamente desde GitHub Releases.">
+
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#3b82f6">
+    <meta name="theme-color" content="#2563eb">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Styles -->
     <link rel="stylesheet" href="variables.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="ksm-store">
-    
+
     <header class="header">
         <div class="header__container">
-            <div class="header__brand">
+            <a href="index.html" class="header__brand">
                 <div class="header__logo">K</div>
-                <h1 class="header__title">KSM <span>APK Site</span></h1>
-            </div>
+                <div class="header__brand-text">
+                    <h1 class="header__title">KSM <span>App Center</span></h1>
+                    <span class="header__tagline">Oficial &amp; Verificado</span>
+                </div>
+            </a>
+
             <div class="header__search">
-                <input type="text" class="header__input" placeholder="Buscar aplicaciones..." id="appSearch">
                 <button class="header__search-btn" aria-label="Buscar">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 </button>
+                <input type="search" class="header__input" placeholder="Buscar aplicaciones, juegos o herramientas..." id="appSearch">
             </div>
         </div>
     </header>
@@ -42,37 +46,53 @@
         <div id="homeView">
             <!-- Hero Section -->
             <section class="hero">
+                <div class="hero__glow" aria-hidden="true"></div>
                 <div class="hero__content">
-                    <h2 class="hero__title">Experimenta la libertad de las Apps Nativas</h2>
-                    <p class="hero__subtitle">Descarga aplicaciones premium seleccionadas exclusivamente para ti. Rápido, seguro y sin complicaciones.</p>
+                    <span class="hero__eyebrow">Ecosistema Multiplataforma</span>
+                    <h2 class="hero__title">Tus aplicaciones favoritas, listas para instalar</h2>
+                    <p class="hero__subtitle">Descarga APKs firmados, Web Apps y software de escritorio alojados de forma segura en GitHub Releases.</p>
                     <div class="hero__actions">
                         <button id="installStoreBtn" class="btn btn--primary btn--large">
-                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                            Instalar APK Site Pro
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            <span>Instalar App Center</span>
                         </button>
+                        <a href="#catalogSection" class="btn btn--ghost btn--large">Explorar catálogo</a>
                     </div>
                 </div>
             </section>
 
             <!-- Filters & Navigation -->
-            <nav class="filters">
-                <div class="filters__container">
+            <nav class="filters" id="catalogSection" aria-label="Filtros de aplicaciones">
+                <div class="filters__top-row">
+                    <div class="filters__platforms" id="platformFilters">
+                        <button class="platform-btn platform-btn--active" data-platform="all">Todas</button>
+                        <button class="platform-btn" data-platform="android">Android</button>
+                        <button class="platform-btn" data-platform="web">Web</button>
+                        <button class="platform-btn" data-platform="desktop">Escritorio</button>
+                    </div>
+
+                    <div class="sorters" id="sorterButtons">
+                        <button class="sorter-btn sorter-btn--active" data-sort="date">Recientes</button>
+                        <button class="sorter-btn" data-sort="rating">Mejor valoradas</button>
+                        <button class="sorter-btn" data-sort="name">A-Z</button>
+                    </div>
+                </div>
+
+                <div class="filters__container" id="categoryFilters">
                     <button class="filter-chip filter-chip--active">Todo</button>
                     <button class="filter-chip">Aplicaciones</button>
                     <button class="filter-chip">Juegos</button>
                     <button class="filter-chip">Herramientas</button>
                     <button class="filter-chip">Productividad</button>
                 </div>
-                
-                <div class="sorters">
-                    <button class="sorter-btn" data-sort="rating">Mejor Valoradas</button>
-                    <button class="sorter-btn" data-sort="date">Nuevas</button>
-                    <button class="sorter-btn" data-sort="name">A-Z</button>
-                </div>
             </nav>
 
             <!-- Apps Grid -->
             <section class="app-section">
+                <div class="app-section__header">
+                    <h3 class="app-section__title">Catálogo disponible</h3>
+                    <span id="appsCount" class="app-section__count">0 apps</span>
+                </div>
                 <div class="app-grid" id="appsGrid">
                     <!-- Apps loaded via JS -->
                 </div>
@@ -80,52 +100,53 @@
         </div>
 
         <!-- Detail View (Hidden by default) -->
-        <div id="detailView" class="detail-view" style="display: none;">
+        <div id="detailView" class="detail-view" hidden>
             <div class="detail-view__container">
                 <button id="backBtn" class="detail-view__back">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                     Volver a la tienda
                 </button>
-                
-                <div class="detail-view__header">
-                    <img id="detailIcon" src="" alt="" class="detail-view__icon">
-                    <div class="detail-view__main-info">
-                        <h2 id="detailName" class="detail-view__title"></h2>
-                        <p id="detailDev" class="detail-view__dev"></p>
-                        <div class="detail-view__meta">
-                            <span id="detailRating" class="detail-view__rating"></span>
-                            <span id="detailCategory" class="detail-view__category"></span>
+
+                <div class="detail-view__card">
+                    <div class="detail-view__header">
+                        <img id="detailIcon" src="" alt="" class="detail-view__icon">
+                        <div class="detail-view__main-info">
+                            <div class="detail-view__title-row">
+                                <h2 id="detailName" class="detail-view__title"></h2>
+                                <span id="detailPlatformBadge" class="platform-badge"></span>
+                            </div>
+                            <p id="detailDev" class="detail-view__dev"></p>
+                            <div class="detail-view__meta">
+                                <span id="detailRating" class="detail-view__rating"></span>
+                                <span id="detailCategory" class="detail-view__category"></span>
+                            </div>
+                        </div>
+                        <div class="detail-view__actions">
+                            <button id="mainInstallBtn" class="btn btn--primary btn--large btn--full">Instalar</button>
+                            <p id="installStatus" class="detail-view__status"></p>
                         </div>
                     </div>
-                    <div class="detail-view__actions">
-                        <button id="mainInstallBtn" class="btn btn--primary btn--large w-full">Instalar</button>
-                        <p id="installStatus" class="detail-view__status"></p>
-                    </div>
-                </div>
 
-                <div class="detail-view__gallery">
-                    <div class="detail-view__screenshot"></div>
-                    <div class="detail-view__screenshot"></div>
-                    <div class="detail-view__screenshot"></div>
-                </div>
-
-                <div class="detail-view__description">
-                    <h3>Sobre esta aplicación</h3>
-                    <p id="detailDesc"></p>
-                </div>
-
-                <div class="detail-view__specs">
-                    <div class="spec-item">
-                        <span class="spec-item__label">Versión</span>
-                        <span id="specVersion" class="spec-item__value">1.0.0</span>
+                    <div class="detail-view__specs">
+                        <div class="spec-item">
+                            <span class="spec-item__label">Versión</span>
+                            <span id="specVersion" class="spec-item__value">1.0.0</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-item__label">Tamaño</span>
+                            <span id="specSize" class="spec-item__value">-- MB</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-item__label">Actualizado</span>
+                            <span id="specDate" class="spec-item__value">--</span>
+                        </div>
                     </div>
-                    <div class="spec-item">
-                        <span class="spec-item__label">Tamaño</span>
-                        <span id="specSize" class="spec-item__value">-- MB</span>
-                    </div>
-                    <div class="spec-item">
-                        <span class="spec-item__label">Actualizado</span>
-                        <span id="specDate" class="spec-item__value">--</span>
+
+                    <div class="detail-view__gallery" id="detailGallery"></div>
+
+                    <div class="detail-view__description">
+                        <h3>Sobre esta aplicación</h3>
+                        <p id="detailDesc"></p>
                     </div>
                 </div>
             </div>
@@ -134,7 +155,7 @@
 
     <footer class="footer">
         <div class="footer__container">
-            <p class="footer__copy">&copy; 2026 KSM APK Site. Todos los derechos reservados.</p>
+            <p class="footer__copy">&copy; 2026 KSM App Center &middot; Distribución oficial vía GitHub Releases.</p>
         </div>
     </footer>
 

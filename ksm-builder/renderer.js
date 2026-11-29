@@ -1,50 +1,43 @@
-const projectSelect = document.getElementById('project');
+const projectPathInput = document.getElementById('projectPath');
+const btnSelectProject = document.getElementById('btnSelectProject');
 const destinationInput = document.getElementById('destinationPath');
 const apkNameInput = document.getElementById('apkName');
 const btnSelectDir = document.getElementById('btnSelectDir');
-const btnAddProject = document.getElementById('btnAddProject');
 const btnBuild = document.getElementById('btnBuild');
 const btnClearLog = document.getElementById('btnClearLog');
 const logOutput = document.getElementById('logOutput');
 const statusText = document.getElementById('statusText');
+const ghRepoInput = document.getElementById('ghRepo');
+const ghTokenInput = document.getElementById('ghToken');
+const relTagInput = document.getElementById('relTag');
+const relCategoryInput = document.getElementById('relCategory');
+const relDescInput = document.getElementById('relDesc');
+const btnPublish = document.getElementById('btnPublish');
 
-// Initial Load
-async function loadProjects() {
-    const projects = await window.electronAPI.getProjects();
-    if (projects.length === 0) {
-        projectSelect.innerHTML = '<option value="">No se encontraron proyectos</option>';
-        return;
+let detectedProjectType = 'web'; // Default fallback
+let lastArtifactPath = null;
+
+// Load saved GitHub config
+window.electronAPI.getGithubConfig().then((cfg) => {
+    if (cfg) {
+        if (cfg.repo) ghRepoInput.value = cfg.repo;
+        if (cfg.token) ghTokenInput.value = cfg.token;
     }
-    projectSelect.innerHTML = projects.map(p => `<option value="${p.path}" data-type="${p.type}">${p.name}</option>`).join('');
-    
-    // Set default APK name based on first project
-    const selectedOption = projectSelect.options[projectSelect.selectedIndex];
-    if (selectedOption) {
-        updateDefaultApkName(selectedOption.text.split(' (')[0]);
-    }
-}
+});
 
-window.addEventListener('DOMContentLoaded', loadProjects);
-
-btnAddProject.addEventListener('click', async () => {
+// Select Project Directory
+btnSelectProject.addEventListener('click', async () => {
     try {
         const info = await window.electronAPI.addCustomProject();
         if (info) {
-            await loadProjects();
-            // Seleccionar el nuevo proyecto
-            projectSelect.value = info.path;
-            updateDefaultApkName(info.name.split(' (')[0]);
-            alert(`Proyecto "${info.name}" añadido correctamente.`);
+            projectPathInput.value = info.path;
+            detectedProjectType = info.type;
+            const cleanName = info.name.split(' (')[0];
+            updateDefaultApkName(cleanName);
         }
     } catch (err) {
         alert(err.message);
     }
-});
-
-projectSelect.addEventListener('change', (e) => {
-    const selectedOption = projectSelect.options[projectSelect.selectedIndex];
-    const cleanName = selectedOption.text.split(' (')[0];
-    updateDefaultApkName(cleanName);
 });
 
 function updateDefaultApkName(projectName) {
@@ -52,6 +45,7 @@ function updateDefaultApkName(projectName) {
     const dateStr = `${date.getFullYear()}${(date.getMonth()+1).toString().padStart(2,'0')}${date.getDate().toString().padStart(2,'0')}`;
     apkNameInput.value = `${projectName}_${dateStr}`;
 }
+
 btnSelectDir.addEventListener('click', async () => {
     const path = await window.electronAPI.selectDirectory();
     if (path) {
@@ -61,9 +55,8 @@ btnSelectDir.addEventListener('click', async () => {
 
 // Run Build
 btnBuild.addEventListener('click', () => {
-    const selectedOption = projectSelect.options[projectSelect.selectedIndex];
-    const projectPath = projectSelect.value;
-    const projectType = selectedOption.dataset.type;
+    const projectPath = projectPathInput.value;
+    const projectType = detectedProjectType;
     const buildType = document.querySelector('input[name="buildType"]:checked').value;
     const destination = destinationInput.value;
     const apkName = apkNameInput.value;
@@ -78,7 +71,7 @@ btnBuild.addEventListener('click', () => {
     statusText.innerText = 'Compilando...';
     statusText.classList.add('builder__status--busy');
     logOutput.innerHTML = ''; // Clear log for new build
-    addLogLine(`Iniciando compilación de ${selectedOption.text}...`);
+    addLogLine(`Iniciando compilación de ${projectPath}...`);
 
     window.electronAPI.runBuild({
         projectPath,
@@ -103,13 +96,19 @@ window.electronAPI.onBuildFinished((result) => {
     statusText.classList.remove('builder__status--busy');
     
     if (result.success) {
+        lastArtifactPath = result.path;
+        btnPublish.disabled = false;
+        const cleanBase = apkNameInput.value.replace(/\.(apk|exe)$/i, '');
+        if (!relTagInput.value) relTagInput.value = `${cleanBase}-release`;
         statusText.innerText = 'Listo';
         addLogLine(`\n=========================================`);
         addLogLine(`✅ ¡COMPILACIÓN FINALIZADA CON ÉXITO!`);
         addLogLine(`=========================================`);
         addLogLine(`📁 Ubicación: ${result.path}`);
-        alert(`¡Build finalizada!\n\nEl APK se guardó en:\n${result.path}`);
+        alert(`¡Build finalizada!\n\nEl archivo se guardó en:\n${result.path}`);
     } else {
+        lastArtifactPath = null;
+        btnPublish.disabled = true;
         statusText.innerText = 'Error';
         addLogLine(`\n=========================================`);
         addLogLine(`❌ ERROR EN EL PROCESO DE COMPILACIÓN`);
@@ -135,3 +134,48 @@ function addLogLine(text) {
     // Auto-scroll suave al final
     logOutput.scrollTop = logOutput.scrollHeight;
 }
+
+btnPublish.addEventListener('click', async () => {
+    if (!lastArtifactPath) return alert('Primero compila una aplicación.');
+    const repo = ghRepoInput.value.trim();
+    const token = ghTokenInput.value.trim();
+    const tag = relTagInput.value.trim();
+
+    if (!repo || !token || !tag) {
+        return alert('Completa Repositorio, Token y Tag para publicar el Release.');
+    }
+
+    btnPublish.disabled = true;
+    statusText.innerText = 'Publicando Release...';
+    statusText.classList.add('builder__status--busy');
+
+    try {
+        await window.electronAPI.saveGithubConfig({ repo, token });
+        const cleanName = apkNameInput.value.split('_')[0] || 'KSM App';
+        const platform = detectedProjectType === 'node' ? 'desktop' : 'android';
+
+        const res = await window.electronAPI.publishRelease({
+            repo,
+            token,
+            tag,
+            appName: cleanName,
+            version: '1.0.0',
+            category: relCategoryInput.value,
+            platform,
+            developer: 'KSM Labs',
+            description: relDescInput.value.trim(),
+            artifactPath: lastArtifactPath
+        });
+
+        statusText.innerText = 'Publicado';
+        addLogLine(`🚀 Publicado en GitHub Releases: ${res.downloadUrl}`);
+        alert(`¡Release publicado y agregado a apps.json!\n\nURL: ${res.downloadUrl}`);
+    } catch (err) {
+        statusText.innerText = 'Error';
+        addLogLine(`❌ Error al publicar: ${err.message}`);
+        alert(`Error al publicar Release:\n${err.message}`);
+    } finally {
+        btnPublish.disabled = false;
+        statusText.classList.remove('builder__status--busy');
+    }
+});

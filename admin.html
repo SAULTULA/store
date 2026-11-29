@@ -65,11 +65,19 @@
                         </select>
                     </div>
                     <div class="form-group">
+                        <label for="appPlatform" class="form-label">Plataforma</label>
+                        <select id="appPlatform" class="form-select">
+                            <option value="android">Android (APK)</option>
+                            <option value="web">Web App</option>
+                            <option value="desktop">Escritorio (EXE)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <label for="appRating" class="form-label">Rating (0-5)</label>
                         <input type="number" id="appRating" class="form-input" step="0.1" min="0" max="5">
                     </div>
                     <div class="form-group">
-                        <label for="appSize" class="form-label">Tamaño del APK</label>
+                        <label for="appSize" class="form-label">Tamaño</label>
                         <input type="text" id="appSize" class="form-input" placeholder="Ej: 15 MB">
                     </div>
                     <div class="form-group">
@@ -77,16 +85,16 @@
                         <input type="text" id="appVersion" class="form-input" placeholder="Ej: 1.0.0">
                     </div>
                     <div class="form-group full-width">
-                        <label for="appIcon" class="form-label">URL del Icono</label>
-                        <input type="url" id="appIcon" class="form-input" placeholder="https://ejemplo.com/icono.png">
+                        <label for="appIcon" class="form-label">URL o Ruta del Icono</label>
+                        <input type="text" id="appIcon" class="form-input" placeholder="assets/icon-192.png o https://...">
                     </div>
                     <div class="form-group full-width">
                         <label for="appScreenshots" class="form-label">URLs de Capturas (separadas por comas)</label>
                         <input type="text" id="appScreenshots" class="form-input" placeholder="url1, url2, url3...">
                     </div>
                     <div class="form-group full-width">
-                        <label for="appMediafire" class="form-label">Link de Mediafire (APK)</label>
-                        <input type="url" id="appMediafire" class="form-input" placeholder="https://www.mediafire.com/file/...">
+                        <label for="appLink" class="form-label">Link de Descarga (GitHub Release / Web URL)</label>
+                        <input type="url" id="appLink" class="form-input" placeholder="https://github.com/SAULTULA/store/releases/download/...">
                     </div>
                     <div class="form-group full-width">
                         <label for="appDesc" class="form-label">Descripción Detallada</label>
