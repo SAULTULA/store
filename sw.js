@@ -1,6 +1,6 @@
-const CACHE_NAME = 'ksm-store-v2';
+const CACHE_NAME = 'ksm-store-v3';
 const ASSETS = [
-    'index.html',
+    '/',
     'variables.css',
     'style.css',
     'app.js',
