@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM Handie</title>
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="handie-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span id="statusLed" class="topbar__led"></span>
+            <h1 class="topbar__title">KSM Handie</h1>
+        </div>
+        <span id="statusBadge" class="topbar__badge">Iniciando...</span>
+    </header>
+
+    <main class="radio">
+        <section class="channel-card">
+            <div class="my-id-row">
+                <div>
+                    <span class="field__label">Tu ID de Radio</span>
+                    <p id="myPeerId" class="my-id-row__code">---</p>
+                </div>
+                <button id="copyIdBtn" class="btn-mini" type="button">Copiar ID</button>
+            </div>
+
+            <div class="connect-row">
+                <input type="text" id="targetIdInput" class="connect-row__input" placeholder="ID del otro Handie (ej: KSM-4821)" autocapitalize="characters">
+                <button id="connectBtn" class="btn-connect" type="button">Conectar</button>
+            </div>
+        </section>
+
+        <section class="ptt-card">
+            <div class="mode-tabs">
+                <button class="mode-tab mode-tab--active" data-mode="ptt">Push-to-Talk</button>
+                <button class="mode-tab" data-mode="duplex">Full-Duplex</button>
+            </div>
+
+            <div class="vu-meter">
+                <div id="vuBar" class="vu-meter__bar"></div>
+            </div>
+
+            <button id="pttButton" class="ptt-btn" type="button" disabled>
+                <span class="ptt-btn__ring"></span>
+                <span id="pttLabel" class="ptt-btn__text">ESPERANDO</span>
+                <span id="pttSub" class="ptt-btn__sub">Conecta a un ID para hablar</span>
+            </button>
+
+            <div class="audio-controls">
+                <button id="muteSpeakerBtn" class="btn-audio" type="button">Altavoz: ON</button>
+                <button id="beepToggleBtn" class="btn-audio" type="button">Roger Beep: ON</button>
+            </div>
+        </section>
+    </main>
+
+    <audio id="remoteAudio" autoplay playsinline></audio>
+
+    <script src="peerjs.min.js"></script>
+    <script src="app.js" defer></script>
+</body>
+</html>
+
