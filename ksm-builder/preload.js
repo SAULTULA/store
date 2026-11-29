@@ -2,6 +2,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('electronAPI', {
     selectDirectory: () => ipcRenderer.invoke('select-directory'),
+    selectArtifact: () => ipcRenderer.invoke('select-artifact'),
     getProjects: () => ipcRenderer.invoke('get-projects'),
     runBuild: (data) => ipcRenderer.send('run-build', data),
     onBuildLog: (callback) => ipcRenderer.on('build-log', (_event, value) => callback(value)),

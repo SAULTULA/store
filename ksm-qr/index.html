@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM QR Studio</title>
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="qr-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__badge-icon">QR</span>
+            <h1 class="topbar__title">KSM QR Studio</h1>
+        </div>
+        <span class="topbar__tag">Offline</span>
+    </header>
+
+    <main class="studio">
+        <section class="panel">
+            <div class="type-tabs" role="tablist">
+                <button class="type-tabs__btn type-tabs__btn--active" data-type="url">Enlace / Texto</button>
+                <button class="type-tabs__btn" data-type="wifi">Red Wi-Fi</button>
+            </div>
+
+            <div id="urlFields" class="field-group">
+                <label for="qrText" class="field-group__label">Contenido o URL</label>
+                <input type="text" id="qrText" class="field-group__input" placeholder="https://store.ksmservicios.com.ar" value="https://store.ksmservicios.com.ar">
+            </div>
+
+            <div id="wifiFields" class="field-group" hidden>
+                <label for="wifiSsid" class="field-group__label">Nombre de la red (SSID)</label>
+                <input type="text" id="wifiSsid" class="field-group__input" placeholder="Mi_Red_WiFi">
+                <label for="wifiPass" class="field-group__label">Contraseña</label>
+                <input type="text" id="wifiPass" class="field-group__input" placeholder="Clave segura">
+            </div>
+
+            <div class="color-picker">
+                <span class="field-group__label">Color del código</span>
+                <div class="color-picker__swatches">
+                    <button class="swatch swatch--active" data-color="#0f172a" style="background:#0f172a" aria-label="Negro"></button>
+                    <button class="swatch" data-color="#1d4ed8" style="background:#1d4ed8" aria-label="Azul"></button>
+                    <button class="swatch" data-color="#0891b2" style="background:#0891b2" aria-label="Cian"></button>
+                    <button class="swatch" data-color="#059669" style="background:#059669" aria-label="Verde"></button>
+                </div>
+            </div>
+
+            <button id="generateBtn" class="btn-primary">Generar Código QR</button>
+        </section>
+
+        <section class="preview-card">
+            <div class="preview-card__frame">
+                <canvas id="qrCanvas" class="preview-card__canvas" width="280" height="280"></canvas>
+            </div>
+            <p id="qrCaption" class="preview-card__caption">Listo para escanear</p>
+            <button id="downloadBtn" class="btn-secondary">Descargar PNG</button>
+        </section>
+
+        <section class="history-card">
+            <div class="history-card__header">
+                <h2 class="history-card__title">Recientes</h2>
+                <button id="clearHistoryBtn" class="history-card__clear">Limpiar</button>
+            </div>
+            <ul id="historyList" class="history-list"></ul>
+        </section>
+    </main>
+
+    <script src="qr.js" defer></script>
+    <script src="app.js" defer></script>
+</body>
+</html>
+

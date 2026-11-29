@@ -61,6 +61,18 @@ ipcMain.handle('select-directory', async () => {
     return filePaths[0];
 });
 
+ipcMain.handle('select-artifact', async () => {
+    const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, {
+        title: 'Seleccionar APK o EXE compilado',
+        properties: ['openFile'],
+        filters: [
+            { name: 'Instaladores (APK / EXE)', extensions: ['apk', 'exe'] }
+        ]
+    });
+    if (canceled) return null;
+    return filePaths[0];
+});
+
 ipcMain.handle('get-projects', async () => {
     const searchPaths = [
         path.join(__dirname, '..'),

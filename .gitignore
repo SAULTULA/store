@@ -6,6 +6,7 @@ app/build/
 *.exe
 *.keystore
 local.properties
+token.md
 ksm-builder/build_log.txt
 .vscode/
 data/

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM StickerLab</title>
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sticker-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">S</span>
+            <h1 class="topbar__title">KSM StickerLab</h1>
+        </div>
+        <span class="topbar__tag">512x512 WebP</span>
+    </header>
+
+    <main class="lab">
+        <section class="canvas-card">
+            <div class="canvas-card__checker">
+                <canvas id="stickerCanvas" class="canvas-card__canvas" width="512" height="512"></canvas>
+            </div>
+            <label class="upload-btn">
+                <input type="file" id="imageInput" accept="image/*" hidden>
+                <span>Elegir foto de galería</span>
+            </label>
+        </section>
+
+        <section class="controls-card">
+            <div class="shape-tabs">
+                <button class="shape-btn shape-btn--active" data-shape="rounded">Redondeado</button>
+                <button class="shape-btn" data-shape="circle">Circular</button>
+                <button class="shape-btn" data-shape="square">Cuadrado</button>
+            </div>
+
+            <div class="field">
+                <label for="topText" class="field__label">Texto superior</label>
+                <input type="text" id="topText" class="field__input" placeholder="Ej: CUANDO..." maxlength="26">
+            </div>
+
+            <div class="field">
+                <label for="bottomText" class="field__label">Texto inferior</label>
+                <input type="text" id="bottomText" class="field__input" placeholder="Ej: ¡YA ES VIERNES!" maxlength="26" value="¡BUEN DÍA!">
+            </div>
+
+            <div class="field">
+                <label for="emojiSelect" class="field__label">Sticker rápido / Emoji central (si no hay foto)</label>
+                <div class="emoji-row">
+                    <button class="emoji-chip emoji-chip--active" data-emoji="😎">😎</button>
+                    <button class="emoji-chip" data-emoji="🔥">🔥</button>
+                    <button class="emoji-chip" data-emoji="😂">😂</button>
+                    <button class="emoji-chip" data-emoji="❤️">❤️</button>
+                    <button class="emoji-chip" data-emoji="🚀">🚀</button>
+                    <button class="emoji-chip" data-emoji="☕">☕</button>
+                </div>
+            </div>
+
+            <div class="export-row">
+                <button id="exportWebpBtn" class="btn btn--primary">Guardar WebP</button>
+                <button id="exportPngBtn" class="btn btn--secondary">Guardar PNG</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+

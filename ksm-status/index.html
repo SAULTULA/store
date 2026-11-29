@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM StatusPro</title>
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="status-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">W</span>
+            <h1 class="topbar__title">KSM StatusPro</h1>
+        </div>
+        <span class="topbar__tag">WhatsApp</span>
+    </header>
+
+    <main class="container">
+        <section class="editor-card">
+            <label for="statusInput" class="editor-card__label">Tu texto para estado</label>
+            <textarea id="statusInput" class="editor-card__textarea" rows="3" placeholder="Escribe tu frase o elige una plantilla abajo...">Hoy es un gran día para avanzar en tus metas.</textarea>
+
+            <div class="style-pills">
+                <button class="style-pill style-pill--active" data-font="normal">Normal</button>
+                <button class="style-pill" data-font="bold">𝐍𝐞𝐠𝐫𝐢𝐭𝐚</button>
+                <button class="style-pill" data-font="italic">𝑪𝒖𝒓𝒔𝒊𝒗𝒂</button>
+                <button class="style-pill" data-font="mono">𝙼𝚘𝚗𝚘</button>
+                <button class="style-pill" data-font="caps">ᴍᴀʏᴜꜱᴄ</button>
+            </div>
+
+            <div class="emoji-bar">
+                <button class="emoji-btn" data-emoji="🔥">🔥</button>
+                <button class="emoji-btn" data-emoji="✨">✨</button>
+                <button class="emoji-btn" data-emoji="🚀">🚀</button>
+                <button class="emoji-btn" data-emoji="💚">💚</button>
+                <button class="emoji-btn" data-emoji="⚡">⚡</button>
+                <button class="emoji-btn" data-emoji="🎯">🎯</button>
+                <button class="emoji-btn" data-emoji="😎">😎</button>
+            </div>
+
+            <div class="preview-box">
+                <span class="preview-box__label">Vista previa lista</span>
+                <p id="previewText" class="preview-box__text"></p>
+            </div>
+
+            <div class="actions-row">
+                <button id="copyBtn" class="btn btn--primary">Copiar texto</button>
+                <button id="waBtn" class="btn btn--secondary">Abrir WhatsApp</button>
+            </div>
+        </section>
+
+        <section class="templates-card">
+            <div class="templates-card__header">
+                <h2 class="templates-card__title">Ideas por categoría</h2>
+                <button id="randomBtn" class="templates-card__random">Aleatorio</button>
+            </div>
+
+            <div class="cat-tabs">
+                <button class="cat-tab cat-tab--active" data-cat="motivacion">Motivación</button>
+                <button class="cat-tab" data-cat="negocios">Negocios</button>
+                <button class="cat-tab" data-cat="humor">Humor</button>
+                <button class="cat-tab" data-cat="amor">Amor</button>
+            </div>
+
+            <ul id="templateList" class="template-list"></ul>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+

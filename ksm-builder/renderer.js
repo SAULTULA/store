@@ -12,6 +12,7 @@ const ghTokenInput = document.getElementById('ghToken');
 const relTagInput = document.getElementById('relTag');
 const relCategoryInput = document.getElementById('relCategory');
 const relDescInput = document.getElementById('relDesc');
+const btnSelectArtifact = document.getElementById('btnSelectArtifact');
 const btnPublish = document.getElementById('btnPublish');
 
 let detectedProjectType = 'web'; // Default fallback
@@ -134,6 +135,23 @@ function addLogLine(text) {
     // Auto-scroll suave al final
     logOutput.scrollTop = logOutput.scrollHeight;
 }
+
+btnSelectArtifact.addEventListener('click', async () => {
+    const filePath = await window.electronAPI.selectArtifact();
+    if (!filePath) return;
+
+    lastArtifactPath = filePath;
+    btnPublish.disabled = false;
+
+    const fileName = filePath.split(/[/\\]/).pop();
+    const baseName = fileName.replace(/\.(apk|exe)$/i, '');
+    detectedProjectType = fileName.toLowerCase().endsWith('.exe') ? 'node' : 'android';
+
+    if (!apkNameInput.value.trim()) apkNameInput.value = baseName;
+    if (!relTagInput.value.trim()) relTagInput.value = `${baseName.toLowerCase().replace(/[^a-z0-9._-]+/g, '-')}-release`;
+
+    addLogLine(`📦 Archivo seleccionado para publicar: ${filePath}`);
+});
 
 btnPublish.addEventListener('click', async () => {
     if (!lastArtifactPath) return alert('Primero compila una aplicación.');
