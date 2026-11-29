@@ -9,9 +9,9 @@
     "icon": "assets/ksm-tv.png",
     "date": "2026-11-29",
     "size": "4.4 MB",
-    "version": "1.0.0",
-    "releaseTag": "ksm-tv-v1.0.0",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-tv-v1.0.0/KSM_TV_Live_1.0.0.apk",
+    "version": "1.0.1",
+    "releaseTag": "ksm-tv-v1.0.1",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-tv-v1.0.1/KSM_TV_Live_1.0.1.apk",
     "description": "TV en vivo con canales FreeTV de varios países (Argentina, España, México, Colombia, Chile, Uruguay, EE.UU.). Suma URLs directas o importa archivos M3U/M3U8 a tu grilla con reproductor HLS y favoritos."
   },
   {
@@ -24,7 +24,7 @@
     "icon": "assets/ksm-tv.png",
     "date": "2026-11-29",
     "size": "PWA",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "link": "https://store.ksmservicios.com.ar/ksm-tv/",
     "description": "Versión Web / PWA instalable de KSM TV Live. TV en vivo con canales FreeTV de varios países (Argentina, España, México, Colombia, Chile, Uruguay, EE.UU.). Suma URLs directas o importa archivos M3U/M3U8 a tu grilla con reproductor HLS y favoritos."
   },

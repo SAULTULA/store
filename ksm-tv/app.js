@@ -11,7 +11,28 @@ const newNameInput = document.getElementById('newNameInput');
 const newUrlInput = document.getElementById('newUrlInput');
 const m3uFileInput = document.getElementById('m3uFileInput');
 
-let channels = JSON.parse(localStorage.getItem('ksm_tv_channels') || '[]');
+const VERIFIED_CHANNELS = [
+    { name: "America TV (720p)", group: "Argentina", url: "https://prepublish.f.qaotic.net/a07/americahls-100056/playlist_720p.m3u8" },
+    { name: "24/7 Canal de Noticias", group: "Argentina", url: "https://panel.host-live.com:19360/cn247tv/cn247tv.m3u8" },
+    { name: "Aire de Santa Fe", group: "Argentina", url: "https://mdstrm.com/live-stream-playlist/6931a0eb06778645348008e0.m3u8" },
+    { name: "Argentinisima Satelital", group: "Argentina", url: "https://stream1.sersat.com/hls/argentinisima.m3u8" },
+    { name: "ABTV Bariloche", group: "Argentina", url: "https://videostream.shockmedia.com.ar/hls/abtvbariloche/abtvbariloche.m3u8" },
+    { name: "AlternaTV", group: "Argentina", url: "https://tv.alterna.ar/web/live.m3u8" },
+    { name: "3CatInfo", group: "España", url: "https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8" },
+    { name: "3Cat Plats bruts", group: "España", url: "https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8" },
+    { name: "3Cat Cameres del temps", group: "España", url: "https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8" },
+    { name: "7TV", group: "España", url: "https://especial7tv.gestec-video.com/hls/regional.m3u8" },
+    { name: "7TV Cordoba", group: "España", url: "https://streaming004.gestec-video.com/hls/7TVCORDOBA.m3u8" },
+    { name: "7TV Jaen", group: "España", url: "https://streaming004.gestec-video.com/hls/7TVJAEN.m3u8" },
+    { name: "ADN 40", group: "México", url: "https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8" },
+    { name: "Azteca Uno +1", group: "México", url: "https://azt-oo.otteravision.com/out/v1/da53d7d388be437e92bf8f464018eb48/index.m3u8" },
+    { name: "8NTV", group: "México", url: "https://60417ddeaf0d9.streamlock.net/ntv/videontv/playlist.m3u8" },
+    { name: "Alcance TV", group: "México", url: "https://5bf8041cb3fed.streamlock.net/AlcanceTV/AlcanceTV/playlist.m3u8" },
+    { name: "AMX Noticias", group: "México", url: "https://5e50264bd6766.streamlock.net/mexiquense2/videomexiquense2/playlist.m3u8" },
+    { name: "B15 Fresnillo", group: "México", url: "https://s5.mexside.net:1936/lsac/lsac/playlist.m3u8" }
+];
+
+let channels = JSON.parse(localStorage.getItem('ksm_tv_channels') || 'null') || [...VERIFIED_CHANNELS];
 let favorites = new Set(JSON.parse(localStorage.getItem('ksm_tv_favs') || '[]'));
 let onlyFavs = false;
 let activeUrl = '';
@@ -36,6 +57,10 @@ function parseM3U(text, defaultGroup = 'Importado') {
             const grpMatch = line.match(/group-title="([^"]+)"/i);
             currentGroup = grpMatch ? grpMatch[1] : defaultGroup;
         } else if (/^https?:\/\//i.test(line)) {
+            if (location.protocol === 'https:' && line.startsWith('http://')) {
+                currentName = '';
+                continue;
+            }
             parsed.push({
                 name: currentName || 'Canal TV',
                 group: currentGroup || defaultGroup,
@@ -209,9 +234,6 @@ clearGridBtn.addEventListener('click', () => {
 });
 
 renderChannels();
-if (channels.length === 0) {
-    loadCountryPack('ar', 'Argentina');
-}
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
