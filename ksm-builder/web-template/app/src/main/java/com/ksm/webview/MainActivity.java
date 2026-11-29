@@ -1,14 +1,25 @@
 package com.ksm.webview;
 
 import android.app.Activity;
+import android.content.ContentValues;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 
 public class MainActivity extends Activity {
     private WebView mWebView;
@@ -25,6 +36,8 @@ public class MainActivity extends Activity {
         webSettings.setDomStorageEnabled(true);
         webSettings.setAllowFileAccess(true);
         webSettings.setAllowContentAccess(true);
+
+        mWebView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
 
         mWebView.setWebViewClient(new WebViewClient() {
             @Override
@@ -59,6 +72,43 @@ public class MainActivity extends Activity {
 
         mWebView.loadUrl("file:///android_asset/index.html");
         setContentView(mWebView);
+    }
+
+    public class AndroidBridge {
+        @JavascriptInterface
+        public boolean saveImage(String dataUrl, String fileName, String mimeType) {
+            try {
+                String base64 = dataUrl.contains(",") ? dataUrl.split(",", 2)[1] : dataUrl;
+                byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.Images.Media.DISPLAY_NAME, fileName);
+                    values.put(MediaStore.Images.Media.MIME_TYPE, mimeType);
+                    values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/KSM");
+                    Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+                    if (uri != null) {
+                        try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                            if (out != null) out.write(bytes);
+                        }
+                        runOnUiThread(() -> Toast.makeText(MainActivity.this, "Guardado en Galería (Pictures/KSM)", Toast.LENGTH_SHORT).show());
+                        return true;
+                    }
+                } else {
+                    File dir = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), "KSM");
+                    if (!dir.exists()) dir.mkdirs();
+                    File file = new File(dir, fileName);
+                    try (FileOutputStream fos = new FileOutputStream(file)) {
+                        fos.write(bytes);
+                    }
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this, "Guardado: " + file.getAbsolutePath(), Toast.LENGTH_SHORT).show());
+                    return true;
+                }
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Error al guardar: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+            }
+            return false;
+        }
     }
 
     @Override

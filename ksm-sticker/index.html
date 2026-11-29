@@ -21,6 +21,7 @@
             <div class="canvas-card__checker">
                 <canvas id="stickerCanvas" class="canvas-card__canvas" width="512" height="512"></canvas>
             </div>
+            <p class="canvas-card__hint">Arrastra la foto para encuadrar o usa el zoom</p>
             <label class="upload-btn">
                 <input type="file" id="imageInput" accept="image/*" hidden>
                 <span>Elegir foto de galería</span>
@@ -28,6 +29,18 @@
         </section>
 
         <section class="controls-card">
+            <div class="transform-box">
+                <div class="slider-row">
+                    <label for="zoomRange" class="field__label">Zoom (<span id="zoomVal">1.0x</span>)</label>
+                    <input type="range" id="zoomRange" class="slider-row__input" min="0.5" max="3" step="0.05" value="1">
+                </div>
+                <div class="slider-row">
+                    <label for="rotateRange" class="field__label">Rotar (<span id="rotateVal">0°</span>)</label>
+                    <input type="range" id="rotateRange" class="slider-row__input" min="-180" max="180" step="1" value="0">
+                </div>
+                <button id="resetCropBtn" class="btn-reset" type="button">Centrar encuadre</button>
+            </div>
+
             <div class="shape-tabs">
                 <button class="shape-btn shape-btn--active" data-shape="rounded">Redondeado</button>
                 <button class="shape-btn" data-shape="circle">Circular</button>
@@ -45,7 +58,7 @@
             </div>
 
             <div class="field">
-                <label for="emojiSelect" class="field__label">Sticker rápido / Emoji central (si no hay foto)</label>
+                <span class="field__label">Sticker rápido / Emoji central (si no hay foto)</span>
                 <div class="emoji-row">
                     <button class="emoji-chip emoji-chip--active" data-emoji="😎">😎</button>
                     <button class="emoji-chip" data-emoji="🔥">🔥</button>
@@ -60,10 +73,10 @@
                 <button id="exportWebpBtn" class="btn btn--primary">Guardar WebP</button>
                 <button id="exportPngBtn" class="btn btn--secondary">Guardar PNG</button>
             </div>
+            <p id="saveStatus" class="save-status"></p>
         </section>
     </main>
 
     <script src="app.js" defer></script>
 </body>
 </html>
-

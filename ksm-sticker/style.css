@@ -82,8 +82,8 @@ body.sticker-app {
 }
 
 .canvas-card__checker {
-    width: 240px;
-    height: 240px;
+    width: 248px;
+    height: 248px;
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
     background-image:
@@ -101,6 +101,17 @@ body.sticker-app {
 .canvas-card__canvas {
     width: 100%;
     height: 100%;
+    touch-action: none;
+    cursor: grab;
+}
+
+.canvas-card__canvas:active {
+    cursor: grabbing;
+}
+
+.canvas-card__hint {
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
 }
 
 .upload-btn {
@@ -112,6 +123,38 @@ body.sticker-app {
     border: 1px dashed var(--color-primary);
     color: var(--color-text);
     font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.transform-box {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.slider-row__input {
+    width: 100%;
+    accent-color: var(--color-primary);
+}
+
+.btn-reset {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    font-family: inherit;
+    font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
 }
@@ -218,3 +261,9 @@ body.sticker-app {
     border: 1px solid var(--color-border);
 }
 
+.save-status {
+    font-size: 0.8rem;
+    text-align: center;
+    color: var(--color-primary);
+    min-height: 1.2em;
+}

@@ -13,54 +13,93 @@
             <span class="topbar__icon">W</span>
             <h1 class="topbar__title">KSM StatusPro</h1>
         </div>
-        <span class="topbar__tag">WhatsApp</span>
+        <span class="topbar__tag">Pro Studio</span>
     </header>
 
     <main class="container">
+        <div class="mode-switch">
+            <button class="mode-switch__btn mode-switch__btn--active" data-view="text">Texto + Marcos</button>
+            <button class="mode-switch__btn" data-view="card">Tarjeta Visual (Imagen)</button>
+        </div>
+
         <section class="editor-card">
-            <label for="statusInput" class="editor-card__label">Tu texto para estado</label>
+            <label for="statusInput" class="editor-card__label">Tu frase o anuncio</label>
             <textarea id="statusInput" class="editor-card__textarea" rows="3" placeholder="Escribe tu frase o elige una plantilla abajo...">Hoy es un gran día para avanzar en tus metas.</textarea>
 
-            <div class="style-pills">
-                <button class="style-pill style-pill--active" data-font="normal">Normal</button>
-                <button class="style-pill" data-font="bold">𝐍𝐞𝐠𝐫𝐢𝐭𝐚</button>
-                <button class="style-pill" data-font="italic">𝑪𝒖𝒓𝒔𝒊𝒗𝒂</button>
-                <button class="style-pill" data-font="mono">𝙼𝚘𝚗𝚘</button>
-                <button class="style-pill" data-font="caps">ᴍᴀʏᴜꜱᴄ</button>
+            <!-- Text Mode Controls -->
+            <div id="textControls" class="sub-controls">
+                <div class="style-pills">
+                    <button class="style-pill style-pill--active" data-font="normal">Normal</button>
+                    <button class="style-pill" data-font="bold">𝐍𝐞𝐠𝐫𝐢𝐭𝐚</button>
+                    <button class="style-pill" data-font="italic">𝑪𝒖𝒓𝒔𝒊𝒗𝒂</button>
+                    <button class="style-pill" data-font="mono">𝙼𝚘𝚗𝚘</button>
+                    <button class="style-pill" data-font="caps">ᴍᴀʏᴜꜱᴄ</button>
+                    <button class="style-pill" data-font="circle">Ⓒⓘⓡⓒⓛⓔ</button>
+                </div>
+
+                <div class="frame-pills">
+                    <button class="frame-pill frame-pill--active" data-frame="none">Sin marco</button>
+                    <button class="frame-pill" data-frame="sparkle">✨ Destacado</button>
+                    <button class="frame-pill" data-frame="promo">🔥 Promo</button>
+                    <button class="frame-pill" data-frame="box">💎 Elegante</button>
+                </div>
+
+                <div class="emoji-bar">
+                    <button class="emoji-btn" data-emoji="🔥">🔥</button>
+                    <button class="emoji-btn" data-emoji="✨">✨</button>
+                    <button class="emoji-btn" data-emoji="🚀">🚀</button>
+                    <button class="emoji-btn" data-emoji="💚">💚</button>
+                    <button class="emoji-btn" data-emoji="⚡">⚡</button>
+                    <button class="emoji-btn" data-emoji="🎯">🎯</button>
+                    <button class="emoji-btn" data-emoji="🛍️">🛍️</button>
+                </div>
+
+                <div class="preview-box">
+                    <div class="preview-box__head">
+                        <span class="preview-box__label">Vista previa lista</span>
+                        <button id="favBtn" class="preview-box__fav" type="button">★ Guardar</button>
+                    </div>
+                    <p id="previewText" class="preview-box__text"></p>
+                </div>
+
+                <div class="actions-row">
+                    <button id="copyBtn" class="btn btn--primary">Copiar texto</button>
+                    <button id="waBtn" class="btn btn--secondary">Abrir WhatsApp</button>
+                </div>
             </div>
 
-            <div class="emoji-bar">
-                <button class="emoji-btn" data-emoji="🔥">🔥</button>
-                <button class="emoji-btn" data-emoji="✨">✨</button>
-                <button class="emoji-btn" data-emoji="🚀">🚀</button>
-                <button class="emoji-btn" data-emoji="💚">💚</button>
-                <button class="emoji-btn" data-emoji="⚡">⚡</button>
-                <button class="emoji-btn" data-emoji="🎯">🎯</button>
-                <button class="emoji-btn" data-emoji="😎">😎</button>
-            </div>
+            <!-- Visual Card Mode Controls -->
+            <div id="cardControls" class="sub-controls" hidden>
+                <div class="card-preview-wrap">
+                    <canvas id="cardCanvas" class="card-canvas" width="540" height="960"></canvas>
+                </div>
 
-            <div class="preview-box">
-                <span class="preview-box__label">Vista previa lista</span>
-                <p id="previewText" class="preview-box__text"></p>
-            </div>
+                <div class="theme-swatches">
+                    <button class="theme-dot theme-dot--active" data-theme="emerald" style="background:linear-gradient(135deg,#064e3b,#10b981)" aria-label="Esmeralda"></button>
+                    <button class="theme-dot" data-theme="cyber" style="background:linear-gradient(135deg,#1e1b4b,#06b6d4)" aria-label="Cyber"></button>
+                    <button class="theme-dot" data-theme="sunset" style="background:linear-gradient(135deg,#7c2d12,#ec4899)" aria-label="Sunset"></button>
+                    <button class="theme-dot" data-theme="dark" style="background:linear-gradient(135deg,#090e1a,#334155)" aria-label="Oscuro"></button>
+                    <button class="theme-dot" data-theme="gold" style="background:linear-gradient(135deg,#451a03,#f59e0b)" aria-label="Dorado"></button>
+                </div>
 
-            <div class="actions-row">
-                <button id="copyBtn" class="btn btn--primary">Copiar texto</button>
-                <button id="waBtn" class="btn btn--secondary">Abrir WhatsApp</button>
+                <input type="text" id="authorInput" class="editor-card__input" placeholder="Firma opcional (ej: @tu_tienda)" maxlength="32">
+                <button id="saveCardBtn" class="btn btn--primary">Guardar Tarjeta en Galería</button>
+                <p id="cardStatus" class="card-status"></p>
             </div>
         </section>
 
         <section class="templates-card">
             <div class="templates-card__header">
-                <h2 class="templates-card__title">Ideas por categoría</h2>
+                <h2 class="templates-card__title">Ideas &amp; Favoritos</h2>
                 <button id="randomBtn" class="templates-card__random">Aleatorio</button>
             </div>
 
             <div class="cat-tabs">
                 <button class="cat-tab cat-tab--active" data-cat="motivacion">Motivación</button>
-                <button class="cat-tab" data-cat="negocios">Negocios</button>
+                <button class="cat-tab" data-cat="negocios">Ventas</button>
+                <button class="cat-tab" data-cat="encuestas">Preguntas</button>
                 <button class="cat-tab" data-cat="humor">Humor</button>
-                <button class="cat-tab" data-cat="amor">Amor</button>
+                <button class="cat-tab" data-cat="favoritos">★ Favoritos</button>
             </div>
 
             <ul id="templateList" class="template-list"></ul>
@@ -70,4 +109,3 @@
     <script src="app.js" defer></script>
 </body>
 </html>
-

@@ -1,6 +1,6 @@
 [
   {
-    "id": 1795921072220,
+    "id": 1795919801001,
     "name": "KSM StickerLab",
     "developer": "KSM Labs",
     "category": "Herramientas",
@@ -12,10 +12,10 @@
     "version": "1.0.0",
     "releaseTag": "ksm-stickerlab-v1.0.0",
     "link": "https://github.com/SAULTULA/store/releases/download/ksm-stickerlab-v1.0.0/KSM_StickerLab_1.0.0.apk",
-    "description": "Crea stickers 512x512 para WhatsApp desde tus fotos o emojis, con recorte circular o redondeado, texto estilo meme y exportación en WebP/PNG."
+    "description": "Crea stickers 512x512 para WhatsApp: arrastra tu foto para encuadrar, haz zoom y rotación, elige recorte circular o redondeado, añade texto estilo meme y guarda directo en tu Galería (WebP/PNG)."
   },
   {
-    "id": 1795921066396,
+    "id": 1795919801000,
     "name": "KSM StatusPro",
     "developer": "KSM Labs",
     "category": "Aplicaciones",
@@ -23,26 +23,11 @@
     "rating": 5,
     "icon": "assets/ksm-status.png",
     "date": "2026-11-29",
-    "size": "4.2 MB",
+    "size": "4.3 MB",
     "version": "1.0.0",
     "releaseTag": "ksm-statuspro-v1.0.0",
     "link": "https://github.com/SAULTULA/store/releases/download/ksm-statuspro-v1.0.0/KSM_StatusPro_1.0.0.apk",
-    "description": "Genera textos llamativos con fuentes Unicode, emojis y plantillas por categoría para tus estados de WhatsApp. Copia o comparte en un toque."
-  },
-  {
-    "id": 1795919920957,
-    "name": "ksm-qr",
-    "developer": "KSM Labs",
-    "category": "Aplicaciones",
-    "platform": "android",
-    "rating": 5,
-    "icon": "assets/icon-192.png",
-    "date": "2026-11-29",
-    "size": "5.2 MB",
-    "version": "1.0.0",
-    "releaseTag": "ksm-qr_20261128-release",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-qr_20261128-release/ksm-qr_20261128.apk",
-    "description": "Genera códigos QR al instante y 100% offline para enlaces, textos y redes Wi-Fi. Personaliza el color, guarda tu historial reciente y descarga tus códigos en PNG listos para compartir."
+    "description": "Diseña estados únicos para WhatsApp: convierte frases en Tarjetas Visuales 9:16 listas para guardar en tu Galería, o usa fuentes Unicode, marcos decorativos, favoritos y envío directo."
   },
   {
     "id": 1795919109414,
