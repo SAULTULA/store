@@ -1,5 +1,20 @@
 [
   {
+    "id": 1795985000001,
+    "name": "KSM RadioBOSS Receptor",
+    "developer": "KSM Labs",
+    "category": "Herramientas",
+    "platform": "desktop",
+    "rating": 5,
+    "icon": "assets/ksm-radioboss.png",
+    "date": "2026-11-29",
+    "size": "66.8 MB",
+    "version": "1.0.0",
+    "releaseTag": "ksm-radioboss-receptor-v1.0.0",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-receptor-v1.0.0/KSM_RadioBOSS_Receptor_1.0.0.exe",
+    "description": "Programa portable para Windows (PC de RadioBOSS). Genera un ID P2P único para que puedas controlar tu RadioBOSS desde KSM RadioBOSS Remote en cualquier red, sin abrir puertos ni configurar servidores."
+  },
+  {
     "id": 1795978500001,
     "name": "KSM TV Live",
     "developer": "KSM Labs",
@@ -125,10 +140,10 @@
     "icon": "assets/ksm-radioboss.png",
     "date": "2026-11-29",
     "size": "4.3 MB",
-    "version": "1.0.1",
-    "releaseTag": "ksm-radioboss-v1.0.1",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-v1.0.1/KSM_RadioBOSS_Remote_1.0.1.apk",
-    "description": "Control remoto para RadioBOSS usando su API REST (IP, puerto y contraseña). Controla Play, Pausa, Stop, Siguiente, Micrófono, AutoDJ, Volumen Master y estado Al Aire."
+    "version": "1.0.2",
+    "releaseTag": "ksm-radioboss-v1.0.2",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-v1.0.2/KSM_RadioBOSS_Remote_1.0.2.apk",
+    "description": "Control remoto para RadioBOSS desde cualquier red. Usa el Modo Receptor P2P (conecta solo con el ID de tu PC usando KSM RadioBOSS Receptor) o Modo Directo por URL/IP."
   },
   {
     "id": 1795976366138,
@@ -140,7 +155,7 @@
     "icon": "assets/ksm-radioboss.png",
     "date": "2026-11-29",
     "size": "PWA",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "link": "https://store.ksmservicios.com.ar/ksm-radioboss/",
     "description": "Versión Web / PWA instalable de KSM RadioBOSS Remote. Control remoto para RadioBOSS usando su API REST (IP, puerto y contraseña). Controla Play, Pausa, Stop, Siguiente, Micrófono, AutoDJ, Volumen Master y estado Al Aire."
   },

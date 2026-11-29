@@ -21,11 +21,21 @@
 
     <main class="container">
         <section class="card">
-            <form id="connForm" class="conn-form">
-                <input type="text" id="hostInput" class="field__input conn-form__full" placeholder="URL o IP:Puerto (ej: https://radio.trycloudflare.com o 192.168.1.50:9000)" value="192.168.1.50:9000" required>
+            <div class="mode-tabs">
+                <button class="mode-tab mode-tab--active" data-mode="p2p" type="button">Modo Receptor P2P (ID)</button>
+                <button class="mode-tab" data-mode="direct" type="button">Directo (URL / IP)</button>
+            </div>
+
+            <form id="p2pForm" class="conn-form">
+                <input type="text" id="receptorIdInput" class="field__input conn-form__full" placeholder="ID del Receptor PC (ej: KSM-RB-1234)" autocapitalize="characters" required>
+                <button class="btn-primary conn-form__full" type="submit">Conectar al Receptor</button>
+            </form>
+
+            <form id="connForm" class="conn-form" hidden>
+                <input type="text" id="hostInput" class="field__input conn-form__full" placeholder="URL o IP:Puerto (ej: https://radio.trycloudflare.com)" value="192.168.1.50:9000" required>
                 <input type="text" id="userInput" class="field__input" placeholder="Usuario (ej: saul)" autocomplete="username">
                 <input type="password" id="passInput" class="field__input" placeholder="Contraseña API" autocomplete="current-password">
-                <button id="connectBtn" class="btn-primary conn-form__full" type="submit">Conectar</button>
+                <button id="connectBtn" class="btn-primary conn-form__full" type="submit">Conectar Directo</button>
             </form>
         </section>
 
@@ -62,6 +72,7 @@
         </section>
     </main>
 
+    <script src="peerjs.min.js"></script>
     <script src="app.js" defer></script>
 </body>
 </html>
