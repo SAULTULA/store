@@ -71,7 +71,38 @@ document.addEventListener('DOMContentLoaded', () => {
     initApp();
     setupPWAInstall();
     registerServiceWorker();
+    initVisitCounter();
 });
+
+async function initVisitCounter() {
+    const countEl = document.getElementById('visitCount');
+    if (!countEl) return;
+
+    const endpoint = sessionStorage.getItem('ksm_visit_counted')
+        ? 'https://api.counterapi.dev/v1/ksmstore-saultula/visits'
+        : 'https://api.counterapi.dev/v1/ksmstore-saultula/visits/up';
+
+    try {
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (res.ok) {
+            const data = await res.json();
+            if (typeof data.count === 'number') {
+                sessionStorage.setItem('ksm_visit_counted', '1');
+                countEl.textContent = new Intl.NumberFormat('es-AR').format(data.count);
+                return;
+            }
+        }
+    } catch (e) {}
+
+    // Offline / fallback local counter
+    let localVisits = parseInt(localStorage.getItem('ksm_local_visits') || '0', 10);
+    if (!sessionStorage.getItem('ksm_visit_counted')) {
+        localVisits += 1;
+        localStorage.setItem('ksm_local_visits', String(localVisits));
+        sessionStorage.setItem('ksm_visit_counted', '1');
+    }
+    countEl.textContent = new Intl.NumberFormat('es-AR').format(localVisits || 1);
+}
 
 async function initApp() {
     APPS_DATA = await loadCatalog();
