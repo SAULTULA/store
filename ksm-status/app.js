@@ -287,3 +287,7 @@ saveCardBtn.addEventListener('click', () => {
 
 updatePreview();
 renderTemplates();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+}

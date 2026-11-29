@@ -210,3 +210,7 @@ exportWebpBtn.addEventListener('click', () => downloadSticker('image/webp', 'web
 exportPngBtn.addEventListener('click', () => downloadSticker('image/png', 'png'));
 
 renderSticker();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+}

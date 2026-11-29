@@ -1,0 +1,16 @@
+{
+  "name": "KSM StickerLab",
+  "short_name": "StickerLab",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090e1a",
+  "theme_color": "#a855f7",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
