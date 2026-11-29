@@ -3,11 +3,69 @@
  */
 
 const GITHUB_REPO = 'SAULTULA/store';
+const INSTALLED_KEY = 'ksm_installed_versions';
 let APPS_DATA = [];
 let currentCategory = 'Todo';
 let currentPlatform = 'all';
 let currentSort = 'date';
 let deferredInstallPrompt = null;
+let waitingWorker = null;
+
+function getInstalledVersions() {
+    try {
+        return JSON.parse(localStorage.getItem(INSTALLED_KEY) || '{}');
+    } catch (e) {
+        return {};
+    }
+}
+
+function saveInstalledVersion(app) {
+    const map = getInstalledVersions();
+    map[app.name.toLowerCase()] = app.version || '1.0.0';
+    localStorage.setItem(INSTALLED_KEY, JSON.stringify(map));
+}
+
+function compareVersions(a = '0.0.0', b = '0.0.0') {
+    const pa = String(a).replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+    const pb = String(b).replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+        const diff = (pa[i] || 0) - (pb[i] || 0);
+        if (diff !== 0) return diff;
+    }
+    return 0;
+}
+
+function hasAppUpdate(app) {
+    const map = getInstalledVersions();
+    const installedVer = map[app.name.toLowerCase()];
+    if (!installedVer) return false;
+    return compareVersions(app.version || '1.0.0', installedVer) > 0;
+}
+
+function checkAppUpdatesBanner() {
+    if (waitingWorker) return; // Store PWA update takes priority
+    const updatable = APPS_DATA.filter(hasAppUpdate);
+    if (updatable.length === 0) return;
+
+    const banner = document.getElementById('updateBanner');
+    const text = document.getElementById('updateBannerText');
+    const btn = document.getElementById('updateBannerBtn');
+    if (!banner || !text || !btn) return;
+
+    text.textContent = updatable.length === 1
+        ? `Actualización disponible para ${updatable[0].name} (v${updatable[0].version}).`
+        : `Tienes ${updatable.length} aplicaciones con actualizaciones disponibles.`;
+    btn.textContent = 'Ver';
+    btn.onclick = () => {
+        if (updatable.length === 1) {
+            showDetail(updatable[0].id);
+        } else {
+            document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+        }
+    };
+    banner.hidden = false;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     initApp();
@@ -21,6 +79,7 @@ async function initApp() {
     setupSearch();
     setupNavigation();
     applyFiltersAndSort();
+    checkAppUpdatesBanner();
 }
 
 /**
@@ -161,9 +220,9 @@ function showDetail(appId) {
     const installBtn = document.getElementById('mainInstallBtn');
     const status = document.getElementById('installStatus');
 
-    let btnText = 'Instalar APK';
+    let btnText = hasAppUpdate(app) ? `Actualizar a v${app.version}` : 'Instalar APK';
     if (app.platform === 'web') btnText = 'Abrir Web App';
-    else if (app.platform === 'desktop') btnText = 'Descargar EXE';
+    else if (app.platform === 'desktop') btnText = hasAppUpdate(app) ? `Actualizar a v${app.version}` : 'Descargar EXE';
 
     installBtn.textContent = btnText;
     installBtn.className = 'btn btn--primary btn--large btn--full';
@@ -216,6 +275,8 @@ async function handleDownloadFlow(app, btn, status) {
     btn.textContent = app.platform === 'desktop' ? 'Descargar ahora' : 'Descargar APK';
     btn.className = 'btn btn--success btn--large btn--full';
     status.textContent = 'Descarga iniciada desde GitHub Releases.';
+    saveInstalledVersion(app);
+    applyFiltersAndSort();
 
     const a = document.createElement('a');
     a.href = app.link;
@@ -273,6 +334,7 @@ function renderApps(apps) {
                         <span class="app-card__star">★</span>
                         <span>${app.rating ?? '5.0'}</span>
                         <span>&middot; ${app.category || 'Aplicaciones'}</span>
+                        ${hasAppUpdate(app) ? `<span class="update-badge">Actualizar v${app.version}</span>` : ''}
                     </div>
                 </div>
             </div>
@@ -354,10 +416,48 @@ function setupSearch() {
     });
 }
 
+function showStoreUpdateBanner(worker) {
+    waitingWorker = worker;
+    const banner = document.getElementById('updateBanner');
+    const text = document.getElementById('updateBannerText');
+    const btn = document.getElementById('updateBannerBtn');
+    if (!banner || !text || !btn) return;
+
+    text.textContent = 'Nueva versión de KSM App Center disponible.';
+    btn.textContent = 'Actualizar ahora';
+    btn.onclick = () => {
+        if (waitingWorker) {
+            waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+        }
+    };
+    banner.hidden = false;
+}
+
 function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('sw.js').catch(err => console.log('SW Failed:', err));
+            navigator.serviceWorker.register('sw.js').then(reg => {
+                if (reg.waiting) {
+                    showStoreUpdateBanner(reg.waiting);
+                }
+                reg.addEventListener('updatefound', () => {
+                    const newWorker = reg.installing;
+                    if (!newWorker) return;
+                    newWorker.addEventListener('statechange', () => {
+                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                            showStoreUpdateBanner(newWorker);
+                        }
+                    });
+                });
+            }).catch(err => console.log('SW Failed:', err));
+
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (!refreshing) {
+                    refreshing = true;
+                    window.location.reload();
+                }
+            });
         });
     }
 }

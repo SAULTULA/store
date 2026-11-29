@@ -38,6 +38,35 @@ app.on('window-all-closed', () => {
 
 // IPC Handlers
 const PROJECTS_FILE = path.join(userDataPath, 'projects.json');
+const VERSIONS_FILE = path.join(userDataPath, 'versions.json');
+
+function getStoredVersions() {
+    try {
+        if (fs.existsSync(VERSIONS_FILE)) {
+            return JSON.parse(fs.readFileSync(VERSIONS_FILE, 'utf8'));
+        }
+    } catch (e) {}
+    return {};
+}
+
+function getNextWebVersion(projectPath) {
+    const versions = getStoredVersions();
+    const key = path.basename(projectPath).toLowerCase();
+    const current = versions[key] || { versionCode: 0, versionName: '1.0.0' };
+    const nextCode = (current.versionCode || 0) + 1;
+
+    let nextName = '1.0.0';
+    if (current.versionCode > 0 && current.versionName) {
+        const parts = current.versionName.split('.').map(n => parseInt(n, 10) || 0);
+        while (parts.length < 3) parts.push(0);
+        parts[parts.length - 1] += 1;
+        nextName = parts.join('.');
+    }
+
+    versions[key] = { versionCode: nextCode, versionName: nextName };
+    fs.writeFileSync(VERSIONS_FILE, JSON.stringify(versions, null, 2));
+    return versions[key];
+}
 
 function getStoredProjects() {
     try {
@@ -275,7 +304,9 @@ ipcMain.on('run-build', (event, { projectPath, buildType, destination, apkName, 
         command = isWindows ? 'gradlew.bat' : './gradlew';
         args = [buildType === 'release' ? 'assembleRelease' : 'assembleDebug'];
     } else if (type === 'web') {
-        const tempPath = prepareWebProject(projectPath, apkName);
+        const webVer = getNextWebVersion(projectPath);
+        mainWindow.webContents.send('build-log', `[VERSION] Web App -> versionCode ${webVer.versionCode}, versionName "${webVer.versionName}"\n`);
+        const tempPath = prepareWebProject(projectPath, apkName, webVer);
         projectPath = tempPath; // Redirect build to temp folder
         ensureGradleWrapper(projectPath);
         command = isWindows ? 'gradlew.bat' : './gradlew';
@@ -367,7 +398,7 @@ function copyRecursiveSync(src, dest) {
     }
 }
 
-function prepareWebProject(projectPath, apkName) {
+function prepareWebProject(projectPath, apkName, webVer = { versionCode: 1, versionName: '1.0.0' }) {
     const tempDir = path.join(userDataPath, 'temp_build');
     if (fs.existsSync(tempDir)) fs.rmSync(tempDir, { recursive: true, force: true });
     fs.mkdirSync(tempDir, { recursive: true });
@@ -453,7 +484,10 @@ function prepareWebProject(projectPath, apkName) {
     const buildGradlePath = path.join(tempDir, 'app', 'build.gradle');
     let buildGradle = fs.readFileSync(buildGradlePath, 'utf8');
     const safeName = apkName.toLowerCase().replace(/[^a-z0-9]/g, '');
-    buildGradle = buildGradle.replace('applicationId "com.ksm.webview"', `applicationId "com.ksm.${safeName}"`);
+    buildGradle = buildGradle
+        .replace('applicationId "com.ksm.webview"', `applicationId "com.ksm.${safeName}"`)
+        .replace(/versionCode\s+\d+/, `versionCode ${webVer.versionCode}`)
+        .replace(/versionName\s+"[^"]+"/, `versionName "${webVer.versionName}"`);
     fs.writeFileSync(buildGradlePath, buildGradle);
 
     return tempDir;

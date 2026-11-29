@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ksm-store-v3';
+const CACHE_NAME = 'ksm-store-v4';
 const ASSETS = [
     '/',
     'variables.css',
@@ -11,7 +11,12 @@ self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
     );
-    self.skipWaiting();
+});
+
+self.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'SKIP_WAITING') {
+        self.skipWaiting();
+    }
 });
 
 self.addEventListener('activate', (event) => {
