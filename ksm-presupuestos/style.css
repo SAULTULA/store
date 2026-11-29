@@ -1,0 +1,153 @@
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body.quote-app {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 580px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.topbar__brand { display: flex; align-items: center; gap: 0.6rem; }
+
+.topbar__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    box-shadow: 0 4px 14px var(--color-primary-glow);
+}
+
+.topbar__title { font-size: 1.2rem; font-weight: 700; }
+
+.topbar__tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-elevated);
+    color: var(--color-accent);
+    border: 1px solid var(--color-border);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    max-width: 580px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.card--preview { align-items: center; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+@media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field__label { font-size: 0.76rem; font-weight: 600; color: var(--color-text-muted); }
+
+.field__input {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.72rem;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.92rem;
+}
+
+.field__input:focus { outline: none; border-color: var(--color-primary); }
+
+.add-row { display: flex; gap: 0.45rem; }
+.field__input--grow { flex: 1; min-width: 0; }
+.field__input--price { width: 92px; }
+
+.btn-add {
+    width: 44px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.items-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.86rem;
+}
+
+.item-row__right { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
+.item-row__del { background: none; border: none; color: #ef4444; font-size: 1.1rem; cursor: pointer; }
+
+.total-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+}
+
+.total-bar__label { font-size: 0.76rem; font-weight: 700; color: var(--color-text-muted); }
+.total-bar__amount { font-size: 1.25rem; font-weight: 800; color: var(--color-accent); }
+
+.btn-primary {
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.9rem;
+    cursor: pointer;
+}
+
+.status-text { font-size: 0.78rem; text-align: center; color: var(--color-accent); min-height: 1.1em; }
+
+.quote-canvas {
+    width: 100%;
+    max-width: 340px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+

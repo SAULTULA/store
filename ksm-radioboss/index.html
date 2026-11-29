@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM RadioBOSS Remote</title>
+    <meta name="theme-color" content="#ef4444">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="rb-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">RB</span>
+            <h1 class="topbar__title">RadioBOSS Remote</h1>
+        </div>
+        <span id="connBadge" class="topbar__tag">Desconectado</span>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="conn-grid">
+                <input type="text" id="hostInput" class="field__input" placeholder="IP o Host (ej: 192.168.1.50)" value="192.168.1.50">
+                <input type="number" id="portInput" class="field__input" placeholder="Puerto" value="9000">
+                <input type="password" id="passInput" class="field__input" placeholder="API Password">
+                <button id="connectBtn" class="btn-primary" type="button">Conectar</button>
+            </div>
+        </section>
+
+        <section class="card onair-card">
+            <span class="onair-card__label">AL AIRE AHORA</span>
+            <p id="nowPlaying" class="onair-card__track">Sin información de reproducción</p>
+            <div class="onair-card__meta">
+                <span id="trackPos">00:00</span>
+                <span id="autoDjState">AutoDJ: --</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="transport-grid">
+                <button class="ctrl-btn ctrl-btn--play" data-cmd="play">▶ Play</button>
+                <button class="ctrl-btn" data-cmd="pause">⏸ Pausa</button>
+                <button class="ctrl-btn ctrl-btn--stop" data-cmd="stop">⏹ Stop</button>
+                <button class="ctrl-btn" data-cmd="prev">⏮ Ant.</button>
+                <button class="ctrl-btn" data-cmd="next">⏭ Sig.</button>
+                <button class="ctrl-btn ctrl-btn--mic" id="micBtn">🎙 Mic</button>
+            </div>
+
+            <div class="vol-row">
+                <label for="volSlider" class="field__label">Volumen Master (<span id="volVal">100%</span>)</label>
+                <input type="range" id="volSlider" class="vol-slider" min="0" max="100" value="100">
+            </div>
+
+            <div class="quick-grid">
+                <button class="quick-btn" data-action="autodj_on">AutoDJ ON</button>
+                <button class="quick-btn" data-action="autodj_off">AutoDJ OFF</button>
+                <button class="quick-btn" id="refreshBtn">Actualizar Info</button>
+            </div>
+            <p id="rbStatus" class="status-text"></p>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+

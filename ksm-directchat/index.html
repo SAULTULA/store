@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM DirectChat</title>
+    <meta name="theme-color" content="#25d366">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="direct-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">DC</span>
+            <h1 class="topbar__title">KSM DirectChat</h1>
+        </div>
+        <span class="topbar__tag">Sin agendar</span>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="phone-row">
+                <div class="field">
+                    <label for="countryCode" class="field__label">País</label>
+                    <select id="countryCode" class="field__select">
+                        <option value="549">🇦🇷 +54 9</option>
+                        <option value="521">🇲🇽 +52</option>
+                        <option value="57">🇨🇴 +57</option>
+                        <option value="569">🇨🇱 +56 9</option>
+                        <option value="51">🇵🇪 +51</option>
+                        <option value="34">🇪🇸 +34</option>
+                        <option value="1">🇺🇸 +1</option>
+                        <option value="">🌐 Libre</option>
+                    </select>
+                </div>
+                <div class="field field--grow">
+                    <label for="phoneInput" class="field__label">Número de WhatsApp</label>
+                    <input type="tel" id="phoneInput" class="field__input" placeholder="11 6650 8379" inputmode="tel">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="msgInput" class="field__label">Mensaje inicial (opcional)</label>
+                <textarea id="msgInput" class="field__textarea" rows="3" placeholder="Hola! Te escribo por..."></textarea>
+            </div>
+
+            <div class="quick-chips">
+                <button class="chip" data-msg="Hola! ¿Cómo estás? Te escribo por tu consulta.">Saludo</button>
+                <button class="chip" data-msg="Hola! Te paso el presupuesto solicitado.">Presupuesto</button>
+                <button class="chip" data-msg="Hola! Tu pedido ya está listo para retirar/enviar.">Pedido listo</button>
+                <button class="chip" data-msg="Hola! Confirmame por favor tu dirección para el envío.">Envío</button>
+            </div>
+
+            <button id="openChatBtn" class="btn-primary" type="button">Abrir Chat en WhatsApp</button>
+            <p id="chatStatus" class="status-text"></p>
+        </section>
+
+        <section class="card">
+            <div class="card__header">
+                <h2 class="card__title">Últimos números</h2>
+                <button id="clearBtn" class="btn-clear" type="button">Limpiar</button>
+            </div>
+            <ul id="recentList" class="recent-list"></ul>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+

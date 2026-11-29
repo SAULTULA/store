@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM QR Scanner</title>
+    <meta name="theme-color" content="#06b6d4">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="scan-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">QR</span>
+            <h1 class="topbar__title">KSM QR Scanner</h1>
+        </div>
+        <span id="camBadge" class="topbar__tag">Listo</span>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="viewfinder">
+                <video id="video" class="viewfinder__video" playsinline muted></video>
+                <div class="viewfinder__frame"></div>
+            </div>
+            <canvas id="scanCanvas" hidden></canvas>
+
+            <div class="cam-actions">
+                <button id="toggleCamBtn" class="btn-primary" type="button">Iniciar Cámara</button>
+                <label class="btn-secondary">
+                    <input type="file" id="fileScanInput" accept="image/*" hidden>
+                    <span>Escanear Foto</span>
+                </label>
+            </div>
+        </section>
+
+        <section id="resultCard" class="card" hidden>
+            <span class="field__label">Resultado detectado</span>
+            <p id="resultText" class="result-text"></p>
+            <div class="cam-actions">
+                <button id="copyResultBtn" class="btn-secondary" type="button">Copiar</button>
+                <button id="openResultBtn" class="btn-primary" type="button" hidden>Abrir enlace</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card__header">
+                <h2 class="card__title">Historial escaneado</h2>
+                <button id="clearHistBtn" class="btn-clear" type="button">Limpiar</button>
+            </div>
+            <ul id="historyList" class="history-list"></ul>
+        </section>
+    </main>
+
+    <script src="jsQR.js"></script>
+    <script src="app.js" defer></script>
+</body>
+</html>
+

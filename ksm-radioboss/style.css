@@ -1,0 +1,154 @@
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body.rb-app {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.topbar__brand { display: flex; align-items: center; gap: 0.6rem; }
+
+.topbar__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+.topbar__title { font-size: 1.18rem; font-weight: 700; }
+
+.topbar__tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+}
+
+.topbar__tag--ok { color: var(--color-success); border-color: var(--color-success); }
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.conn-grid {
+    display: grid;
+    grid-template-columns: 1fr 90px;
+    gap: 0.55rem;
+}
+
+.field__input {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.72rem;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    min-width: 0;
+}
+
+.field__input:focus { outline: none; border-color: var(--color-primary); }
+.field__label { font-size: 0.76rem; font-weight: 600; color: var(--color-text-muted); }
+
+.btn-primary {
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.72rem;
+    cursor: pointer;
+}
+
+.onair-card { background: linear-gradient(135deg, #111827, #1e1b4b); }
+
+.onair-card__label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+}
+
+.onair-card__track { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+.onair-card__meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--color-text-muted); }
+
+.transport-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.55rem;
+}
+
+.ctrl-btn {
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.95rem 0.5rem;
+    cursor: pointer;
+}
+
+.ctrl-btn--play { background-color: rgba(16, 185, 129, 0.16); border-color: var(--color-success); color: var(--color-success); }
+.ctrl-btn--stop { background-color: rgba(239, 68, 68, 0.16); border-color: var(--color-primary); color: var(--color-primary); }
+.ctrl-btn--mic-on { background-color: var(--color-primary); color: #ffffff; }
+
+.vol-row { display: flex; flex-direction: column; gap: 0.35rem; }
+.vol-slider { width: 100%; accent-color: var(--color-accent); }
+
+.quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+
+.quick-btn {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.6rem 0.35rem;
+    cursor: pointer;
+}
+
+.status-text { font-size: 0.76rem; text-align: center; color: var(--color-accent); min-height: 1.1em; }
+

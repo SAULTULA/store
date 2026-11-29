@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM Handie Sala</title>
+    <meta name="theme-color" content="#8b5cf6">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="multi-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span id="statusLed" class="topbar__led"></span>
+            <h1 class="topbar__title">KSM Handie Sala</h1>
+        </div>
+        <span id="statusBadge" class="topbar__badge">Desconectado</span>
+    </header>
+
+    <main class="radio">
+        <section class="card">
+            <div class="room-grid">
+                <input type="text" id="aliasInput" class="field__input" placeholder="Tu nombre (ej: Saul)" maxlength="18">
+                <input type="text" id="roomInput" class="field__input" placeholder="Canal (ej: CANAL1)" value="CANAL1" autocapitalize="characters" maxlength="16">
+            </div>
+            <button id="joinBtn" class="btn-join" type="button">Entrar al Canal</button>
+        </section>
+
+        <section class="card">
+            <div class="roster-header">
+                <span class="field__label">Operadores en canal</span>
+                <span id="peerCount" class="roster-count">0 conectados</span>
+            </div>
+            <ul id="rosterList" class="roster-list"></ul>
+        </section>
+
+        <section class="card ptt-card">
+            <div class="mode-tabs">
+                <button class="mode-tab mode-tab--active" data-mode="ptt">Push-to-Talk</button>
+                <button class="mode-tab" data-mode="duplex">Full-Duplex</button>
+            </div>
+
+            <button id="pttButton" class="ptt-btn" type="button" disabled>
+                <span id="pttLabel" class="ptt-btn__text">DESCONECTADO</span>
+                <span id="pttSub" class="ptt-btn__sub">Entra a un canal para hablar</span>
+            </button>
+
+            <div class="audio-controls">
+                <button id="muteSpeakerBtn" class="btn-audio" type="button">Altavoz: ON</button>
+                <button id="beepToggleBtn" class="btn-audio" type="button">Roger Beep: ON</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="audioPool" hidden></div>
+
+    <script src="peerjs.min.js"></script>
+    <script src="app.js" defer></script>
+</body>
+</html>
+

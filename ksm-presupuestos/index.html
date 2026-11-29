@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM Presupuestos</title>
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="quote-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">$</span>
+            <h1 class="topbar__title">KSM Presupuestos</h1>
+        </div>
+        <span class="topbar__tag">PNG Galería</span>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="grid-2">
+                <div class="field">
+                    <label for="bizInput" class="field__label">Tu Negocio / Nombre</label>
+                    <input type="text" id="bizInput" class="field__input" value="KSM Servicios" maxlength="36">
+                </div>
+                <div class="field">
+                    <label for="clientInput" class="field__label">Cliente</label>
+                    <input type="text" id="clientInput" class="field__input" placeholder="Nombre del cliente" maxlength="36">
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="field__label">Agregar ítem o servicio</label>
+                <div class="add-row">
+                    <input type="text" id="itemDesc" class="field__input field__input--grow" placeholder="Descripción..." maxlength="42">
+                    <input type="number" id="itemPrice" class="field__input field__input--price" placeholder="$ 0" min="0" step="any">
+                    <button id="addItemBtn" class="btn-add" type="button">+</button>
+                </div>
+            </div>
+
+            <ul id="itemsList" class="items-list"></ul>
+
+            <div class="total-bar">
+                <span class="total-bar__label">TOTAL ESTIMADO</span>
+                <span id="totalValue" class="total-bar__amount">$ 0</span>
+            </div>
+
+            <div class="field">
+                <label for="noteInput" class="field__label">Nota / Validez</label>
+                <input type="text" id="noteInput" class="field__input" value="Presupuesto válido por 15 días." maxlength="55">
+            </div>
+
+            <button id="saveQuoteBtn" class="btn-primary" type="button">Guardar Presupuesto en Galería</button>
+            <p id="quoteStatus" class="status-text"></p>
+        </section>
+
+        <section class="card card--preview">
+            <span class="field__label">Vista previa del comprobante</span>
+            <canvas id="quoteCanvas" class="quote-canvas" width="900" height="1150"></canvas>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+
