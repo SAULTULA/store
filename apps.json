@@ -1,5 +1,34 @@
 [
   {
+    "id": 1795978500001,
+    "name": "KSM TV Live",
+    "developer": "KSM Labs",
+    "category": "Aplicaciones",
+    "platform": "android",
+    "rating": 5,
+    "icon": "assets/ksm-tv.png",
+    "date": "2026-11-29",
+    "size": "4.4 MB",
+    "version": "1.0.0",
+    "releaseTag": "ksm-tv-v1.0.0",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-tv-v1.0.0/KSM_TV_Live_1.0.0.apk",
+    "description": "TV en vivo con canales FreeTV de varios países (Argentina, España, México, Colombia, Chile, Uruguay, EE.UU.). Suma URLs directas o importa archivos M3U/M3U8 a tu grilla con reproductor HLS y favoritos."
+  },
+  {
+    "id": 1795978500002,
+    "name": "KSM TV Live Web",
+    "developer": "KSM Labs",
+    "category": "Aplicaciones",
+    "platform": "web",
+    "rating": 5,
+    "icon": "assets/ksm-tv.png",
+    "date": "2026-11-29",
+    "size": "PWA",
+    "version": "1.0.0",
+    "link": "https://store.ksmservicios.com.ar/ksm-tv/",
+    "description": "Versión Web / PWA instalable de KSM TV Live. TV en vivo con canales FreeTV de varios países (Argentina, España, México, Colombia, Chile, Uruguay, EE.UU.). Suma URLs directas o importa archivos M3U/M3U8 a tu grilla con reproductor HLS y favoritos."
+  },
+  {
     "id": 1795976380455,
     "name": "KSM DirectChat",
     "developer": "KSM Labs",
@@ -96,9 +125,9 @@
     "icon": "assets/ksm-radioboss.png",
     "date": "2026-11-29",
     "size": "4.3 MB",
-    "version": "1.0.0",
-    "releaseTag": "ksm-radioboss-v1.0.0",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-v1.0.0/KSM_RadioBOSS_Remote_1.0.0.apk",
+    "version": "1.0.1",
+    "releaseTag": "ksm-radioboss-v1.0.1",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-v1.0.1/KSM_RadioBOSS_Remote_1.0.1.apk",
     "description": "Control remoto para RadioBOSS usando su API REST (IP, puerto y contraseña). Controla Play, Pausa, Stop, Siguiente, Micrófono, AutoDJ, Volumen Master y estado Al Aire."
   },
   {
@@ -111,7 +140,7 @@
     "icon": "assets/ksm-radioboss.png",
     "date": "2026-11-29",
     "size": "PWA",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "link": "https://store.ksmservicios.com.ar/ksm-radioboss/",
     "description": "Versión Web / PWA instalable de KSM RadioBOSS Remote. Control remoto para RadioBOSS usando su API REST (IP, puerto y contraseña). Controla Play, Pausa, Stop, Siguiente, Micrófono, AutoDJ, Volumen Master y estado Al Aire."
   },
@@ -125,9 +154,9 @@
     "icon": "assets/ksm-handie-multi.png",
     "date": "2026-11-29",
     "size": "4.3 MB",
-    "version": "1.0.0",
-    "releaseTag": "ksm-handie-sala-v1.0.0",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-handie-sala-v1.0.0/KSM_Handie_Sala_1.0.0.apk",
+    "version": "1.0.1",
+    "releaseTag": "ksm-handie-sala-v1.0.1",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-handie-sala-v1.0.1/KSM_Handie_Sala_1.0.1.apk",
     "description": "Walkie-Talkie grupal para conectar a varias personas en un mismo canal. Incluye lista de operadores en vivo, indicador TX, Push-to-Talk, Full-Duplex y Roger Beep."
   },
   {
@@ -140,7 +169,7 @@
     "icon": "assets/ksm-handie-multi.png",
     "date": "2026-11-29",
     "size": "PWA",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "link": "https://store.ksmservicios.com.ar/ksm-handie-multi/",
     "description": "Versión Web / PWA instalable de KSM Handie Sala. Walkie-Talkie grupal para conectar a varias personas en un mismo canal. Incluye lista de operadores en vivo, indicador TX, Push-to-Talk, Full-Duplex y Roger Beep."
   },

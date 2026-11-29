@@ -1,7 +1,7 @@
+const connForm = document.getElementById('connForm');
 const hostInput = document.getElementById('hostInput');
-const portInput = document.getElementById('portInput');
+const userInput = document.getElementById('userInput');
 const passInput = document.getElementById('passInput');
-const connectBtn = document.getElementById('connectBtn');
 const connBadge = document.getElementById('connBadge');
 const nowPlaying = document.getElementById('nowPlaying');
 const trackPos = document.getElementById('trackPos');
@@ -17,19 +17,36 @@ let micActive = false;
 
 const saved = JSON.parse(localStorage.getItem('ksm_rb_cfg') || '{}');
 if (saved.host) hostInput.value = saved.host;
-if (saved.port) portInput.value = saved.port;
+if (saved.user) userInput.value = saved.user;
 if (saved.pass) passInput.value = saved.pass;
 
 function getBaseUrl() {
-    const host = hostInput.value.trim();
-    const port = portInput.value.trim() || '9000';
-    return `http://${host}:${port}/`;
+    let raw = hostInput.value.trim().replace(/\/+$/, '');
+    if (!/^https?:\/\//i.test(raw)) {
+        raw = `http://${raw}`;
+    }
+    return `${raw}/`;
 }
 
 async function rbRequest(params) {
-    const pass = encodeURIComponent(passInput.value);
-    const url = `${getBaseUrl()}?pass=${pass}&${params}`;
-    const res = await fetch(url);
+    const baseUrl = getBaseUrl();
+    if (location.protocol === 'https:' && baseUrl.startsWith('http://')) {
+        throw new Error('MIXED_CONTENT');
+    }
+
+    const user = userInput.value.trim();
+    const pass = passInput.value;
+    const headers = {};
+    let authQuery = '';
+
+    if (user) {
+        headers['Authorization'] = 'Basic ' + btoa(`${user}:${pass}`);
+    } else if (pass) {
+        authQuery = `pass=${encodeURIComponent(pass)}&`;
+    }
+
+    const url = `${baseUrl}?${authQuery}${params}`;
+    const res = await fetch(url, { headers });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.text();
 }
@@ -58,14 +75,19 @@ async function fetchPlaybackInfo() {
     } catch (err) {
         connBadge.textContent = 'Sin conexión';
         connBadge.classList.remove('topbar__tag--ok');
-        rbStatus.textContent = 'No se pudo conectar (verifica IP, puerto y red local).';
+        if (err.message === 'MIXED_CONTENT') {
+            rbStatus.textContent = 'En la Web (HTTPS) usa una URL https:// (ej: Cloudflare Tunnel) o usa la app APK.';
+        } else {
+            rbStatus.textContent = `Error: ${err.message}. Verifica URL, usuario/clave y acceso externo.`;
+        }
     }
 }
 
-connectBtn.addEventListener('click', () => {
+connForm.addEventListener('submit', (e) => {
+    e.preventDefault();
     localStorage.setItem('ksm_rb_cfg', JSON.stringify({
         host: hostInput.value.trim(),
-        port: portInput.value.trim(),
+        user: userInput.value.trim(),
         pass: passInput.value
     }));
     fetchPlaybackInfo();
@@ -80,7 +102,9 @@ document.querySelectorAll('.ctrl-btn[data-cmd]').forEach(btn => {
             rbStatus.textContent = `Comando enviado: ${btn.dataset.cmd}`;
             setTimeout(fetchPlaybackInfo, 400);
         } catch (e) {
-            rbStatus.textContent = 'Error al enviar comando.';
+            rbStatus.textContent = e.message === 'MIXED_CONTENT'
+                ? 'Usa URL https:// en Web o abre la APK.'
+                : 'Error al enviar comando.';
         }
     });
 });
@@ -123,4 +147,3 @@ refreshBtn.addEventListener('click', fetchPlaybackInfo);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
 }
-

@@ -1,0 +1,10 @@
+{
+  "name": "KSM TV Live",
+  "short_name": "KSM TV",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b12",
+  "theme_color": "#2563eb",
+  "icons": [{ "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}
+

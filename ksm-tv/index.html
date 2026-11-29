@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM TV Live</title>
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="tv-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">TV</span>
+            <h1 class="topbar__title">KSM TV Live</h1>
+        </div>
+        <span id="channelCount" class="topbar__tag">0 canales</span>
+    </header>
+
+    <main class="container">
+        <section class="player-card">
+            <div class="player-wrap">
+                <video id="videoPlayer" class="player-video" controls playsinline autoplay></video>
+            </div>
+            <div class="player-info">
+                <span id="nowTitle" class="player-info__title">Selecciona un canal para ver en vivo</span>
+                <span id="playerStatus" class="player-info__status"></span>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card__header">
+                <h2 class="card__title">Paquetes FreeTV por País</h2>
+                <button id="clearGridBtn" class="btn-clear" type="button">Vaciar grilla</button>
+            </div>
+            <div class="packs-row">
+                <button class="pack-btn" data-country="ar" data-label="Argentina">🇦🇷 Argentina</button>
+                <button class="pack-btn" data-country="es" data-label="España">🇪🇸 España</button>
+                <button class="pack-btn" data-country="mx" data-label="México">🇲🇽 México</button>
+                <button class="pack-btn" data-country="co" data-label="Colombia">🇨🇴 Colombia</button>
+                <button class="pack-btn" data-country="cl" data-label="Chile">🇨🇱 Chile</button>
+                <button class="pack-btn" data-country="uy" data-label="Uruguay">🇺🇾 Uruguay</button>
+                <button class="pack-btn" data-country="us" data-label="EE.UU.">🇺🇸 EE.UU.</button>
+            </div>
+
+            <form id="addUrlForm" class="add-form">
+                <input type="text" id="newNameInput" class="field__input" placeholder="Nombre (ej: Canal 26) - opcional si es .m3u">
+                <input type="url" id="newUrlInput" class="field__input" placeholder="URL del canal (.m3u8) o lista (.m3u)" required>
+                <div class="add-actions">
+                    <button class="btn-primary" type="submit">Sumar URL a grilla</button>
+                    <label class="btn-secondary">
+                        <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,.txt" hidden>
+                        <span>Importar archivo M3U</span>
+                    </label>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="filter-bar">
+                <input type="search" id="searchInput" class="field__input field__input--search" placeholder="Buscar canal...">
+                <button id="favFilterBtn" class="fav-filter" type="button">★ Favoritos</button>
+            </div>
+            <ul id="channelList" class="channel-list"></ul>
+        </section>
+    </main>
+
+    <script src="hls.min.js"></script>
+    <script src="app.js" defer></script>
+</body>
+</html>
+

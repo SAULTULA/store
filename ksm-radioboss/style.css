@@ -67,10 +67,14 @@ body.rb-app {
     gap: 0.9rem;
 }
 
-.conn-grid {
+.conn-form {
     display: grid;
-    grid-template-columns: 1fr 90px;
+    grid-template-columns: 1fr 1fr;
     gap: 0.55rem;
+}
+
+.conn-form__full {
+    grid-column: 1 / -1;
 }
 
 .field__input {

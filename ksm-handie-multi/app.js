@@ -14,23 +14,24 @@ const audioPool = document.getElementById('audioPool');
 
 aliasInput.value = localStorage.getItem('ksm_multi_alias') || `Op-${Math.floor(10 + Math.random() * 89)}`;
 
+const MAX_SLOTS = 8;
 let peer = null;
 let myId = null;
-let hostId = null;
-let isHost = false;
+let currentRoom = '';
 let localStream = null;
 let mode = 'ptt';
 let isTransmitting = false;
 let speakerEnabled = true;
 let rogerBeepEnabled = true;
 let audioCtx = null;
+let scanTimer = null;
 
-const dataConns = new Map(); // peerId -> DataConnection
-const mediaCalls = new Map(); // peerId -> MediaConnection
-const participants = new Map(); // peerId -> { alias, talking }
+const dataConns = new Map();
+const mediaCalls = new Map();
+const participants = new Map();
 
 const PEER_OPTS = {
-    debug: 1,
+    debug: 0,
     pingInterval: 5000,
     config: {
         iceServers: [
@@ -74,13 +75,6 @@ function broadcastData(msg) {
     });
 }
 
-function broadcastRoster() {
-    if (!isHost) return;
-    const list = [];
-    participants.forEach((v, k) => list.push({ id: k, alias: v.alias, talking: v.talking }));
-    broadcastData({ type: 'roster', list });
-}
-
 function setMicEnabled(enabled) {
     isTransmitting = enabled;
     if (localStream) localStream.getAudioTracks().forEach(t => { t.enabled = enabled; });
@@ -101,7 +95,7 @@ function setMicEnabled(enabled) {
         pttSub.textContent = mode === 'ptt' ? 'Suelta para escuchar' : 'Toca para silenciar';
     } else {
         statusLed.className = 'topbar__led topbar__led--ok';
-        statusBadge.textContent = isHost ? 'Canal (Host)' : 'En canal';
+        statusBadge.textContent = `Canal ${currentRoom}`;
         pttButton.classList.remove('ptt-btn--tx', 'ptt-btn--duplex');
         pttLabel.textContent = mode === 'ptt' ? 'PULSAR' : 'EN ESPERA';
         pttSub.textContent = mode === 'ptt' ? 'Mantén presionado para hablar' : 'Toca para abrir micrófono';
@@ -129,30 +123,36 @@ function attachMediaCall(call) {
         audio.play().catch(() => {});
     });
 
-    call.on('close', () => {
+    const cleanupMedia = () => {
         mediaCalls.delete(remoteId);
         const audio = document.getElementById(`audio-${remoteId}`);
         if (audio) audio.remove();
-    });
-}
+    };
 
-function connectToPeer(targetId) {
-    if (!targetId || targetId === myId || dataConns.has(targetId)) return;
-    const conn = peer.connect(targetId, { metadata: { alias: aliasInput.value.trim() } });
-    setupDataConn(conn);
-
-    if (localStream && !mediaCalls.has(targetId)) {
-        const call = peer.call(targetId, localStream);
-        if (call) attachMediaCall(call);
+    if (call.peerConnection) {
+        call.peerConnection.oniceconnectionstatechange = () => {
+            const st = call.peerConnection.iceConnectionState;
+            if (st === 'disconnected' || st === 'failed' || st === 'closed') cleanupMedia();
+        };
     }
+    call.on('close', cleanupMedia);
+    call.on('error', cleanupMedia);
 }
 
 function setupDataConn(conn) {
     const pid = conn.peer;
+    if (dataConns.has(pid)) {
+        const old = dataConns.get(pid);
+        if (old.open) return;
+    }
     dataConns.set(pid, conn);
 
     conn.on('open', () => {
-        conn.send({ type: 'hello', id: myId, alias: aliasInput.value.trim() });
+        conn.send({ type: 'hello', id: myId, alias: aliasInput.value.trim() || 'Operador' });
+        if (localStream && !mediaCalls.has(pid)) {
+            const call = peer.call(pid, localStream);
+            if (call) attachMediaCall(call);
+        }
     });
 
     conn.on('data', (msg) => {
@@ -160,29 +160,39 @@ function setupDataConn(conn) {
         if (msg.type === 'hello') {
             participants.set(msg.id, { alias: msg.alias || msg.id, talking: false });
             renderRoster();
-            if (isHost) broadcastRoster();
-        } else if (msg.type === 'roster' && Array.isArray(msg.list)) {
-            msg.list.forEach(p => {
-                participants.set(p.id, { alias: p.alias, talking: !!p.talking });
-                if (p.id !== myId) connectToPeer(p.id);
-            });
-            renderRoster();
         } else if (msg.type === 'tx' && participants.has(msg.id)) {
             participants.get(msg.id).talking = !!msg.talking;
             renderRoster();
-            if (isHost) broadcastData(msg);
         }
     });
 
-    conn.on('close', () => {
-        dataConns.delete(pid);
+    const removePeer = () => {
+        if (dataConns.get(pid) === conn) dataConns.delete(pid);
         participants.delete(pid);
         renderRoster();
-        if (isHost) broadcastRoster();
-    });
+    };
+
+    conn.on('close', removePeer);
+    conn.on('error', removePeer);
+}
+
+function scanRoomSlots() {
+    if (!peer || peer.destroyed || peer.disconnected) return;
+    for (let s = 1; s <= MAX_SLOTS; s++) {
+        const targetId = `KSM-SALA-${currentRoom}-${s}`;
+        if (targetId === myId || dataConns.has(targetId)) continue;
+        try {
+            const conn = peer.connect(targetId, { reliable: true });
+            if (conn) setupDataConn(conn);
+        } catch (e) {}
+    }
 }
 
 function leaveRoom() {
+    if (scanTimer) {
+        clearInterval(scanTimer);
+        scanTimer = null;
+    }
     dataConns.forEach(c => { try { c.close(); } catch (e) {} });
     dataConns.clear();
     mediaCalls.forEach(c => { try { c.close(); } catch (e) {} });
@@ -195,11 +205,11 @@ function leaveRoom() {
         localStream = null;
     }
     if (peer && !peer.destroyed) {
+        try { peer.disconnect(); } catch (e) {}
         try { peer.destroy(); } catch (e) {}
     }
     peer = null;
     myId = null;
-    isHost = false;
 
     pttButton.disabled = true;
     pttButton.classList.remove('ptt-btn--tx', 'ptt-btn--duplex');
@@ -216,6 +226,7 @@ async function joinRoom() {
     const room = roomInput.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
     const alias = aliasInput.value.trim() || 'Operador';
     if (!room) return;
+    currentRoom = room;
     localStorage.setItem('ksm_multi_alias', alias);
 
     try {
@@ -230,16 +241,21 @@ async function joinRoom() {
         return;
     }
 
-    hostId = `KSM-SALA-${room}`;
-    startPeer(hostId, true, alias);
+    tryClaimSlot(1, alias);
 }
 
-function startPeer(desiredId, tryHost, alias) {
+function tryClaimSlot(slot, alias) {
+    if (slot > MAX_SLOTS) {
+        statusBadge.textContent = 'Canal lleno (máx 8)';
+        leaveRoom();
+        return;
+    }
+
+    const desiredId = `KSM-SALA-${currentRoom}-${slot}`;
     peer = new Peer(desiredId, PEER_OPTS);
 
     peer.on('open', (id) => {
         myId = id;
-        isHost = tryHost;
         participants.set(myId, { alias, talking: false });
         renderRoster();
         pttButton.disabled = false;
@@ -247,9 +263,9 @@ function startPeer(desiredId, tryHost, alias) {
         joinBtn.classList.add('btn-join--leave');
         setMicEnabled(mode === 'duplex');
 
-        if (!isHost) {
-            connectToPeer(hostId);
-        }
+        scanRoomSlots();
+        if (scanTimer) clearInterval(scanTimer);
+        scanTimer = setInterval(scanRoomSlots, 4000);
     });
 
     peer.on('connection', (conn) => setupDataConn(conn));
@@ -266,12 +282,13 @@ function startPeer(desiredId, tryHost, alias) {
     });
 
     peer.on('error', (err) => {
-        if (err.type === 'unavailable-id' && tryHost) {
+        if (err.type === 'unavailable-id') {
             try { peer.destroy(); } catch (e) {}
-            const clientId = `${hostId}-${Math.floor(1000 + Math.random() * 9000)}`;
-            startPeer(clientId, false, alias);
+            tryClaimSlot(slot + 1, alias);
             return;
         }
+        // Ignore peer-unavailable during slot scanning
+        if (err.type === 'peer-unavailable') return;
         statusBadge.textContent = `Error: ${err.type || 'red'}`;
     });
 }
@@ -331,4 +348,3 @@ renderRoster();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
 }
-
