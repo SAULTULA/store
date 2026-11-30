@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#060913">
+  <title>KSM Simon Pulse</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="simon-app">
+  <main class="simon-app__container">
+    <header class="simon-header">
+      <div class="simon-header__brand">
+        <span class="simon-header__badge">KSM ARCADE</span>
+        <h1 class="simon-header__title">Simon Pulse</h1>
+      </div>
+      <div class="simon-stats">
+        <div class="simon-stat">
+          <span class="simon-stat__label">Nivel</span>
+          <span class="simon-stat__value" id="scoreValue">0</span>
+        </div>
+        <div class="simon-stat">
+          <span class="simon-stat__label">Récord</span>
+          <span class="simon-stat__value" id="bestValue">0</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="simon-controls" aria-label="Modos de juego">
+      <div class="simon-modes" role="group" aria-label="Selector de velocidad">
+        <button class="simon-mode simon-mode--active" data-mode="classic" id="modeClassic" type="button">Clásico</button>
+        <button class="simon-mode" data-mode="extreme" id="modeExtreme" type="button">Velocidad Extrema</button>
+      </div>
+      <button class="simon-sound-btn" id="soundToggle" type="button" aria-label="Alternar sonido">Sonido: ON</button>
+    </section>
+
+    <section class="simon-board-wrap">
+      <div class="simon-board" id="simonBoard">
+        <button class="simon-pad simon-pad--green" data-pad="0" aria-label="Pad Verde" type="button"></button>
+        <button class="simon-pad simon-pad--red" data-pad="1" aria-label="Pad Rojo" type="button"></button>
+        <button class="simon-pad simon-pad--yellow" data-pad="2" aria-label="Pad Amarillo" type="button"></button>
+        <button class="simon-pad simon-pad--blue" data-pad="3" aria-label="Pad Azul" type="button"></button>
+        <div class="simon-hub">
+          <p class="simon-hub__status" id="statusText">LISTO</p>
+          <button class="simon-hub__start" id="startBtn" type="button">JUGAR</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="simon-footer">
+      <p class="simon-footer__hint" id="hintText">Observa la secuencia de luces y repítela en orden.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

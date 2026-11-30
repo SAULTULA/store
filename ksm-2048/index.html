@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM 2048 Cyber</title>
+    <meta name="theme-color" content="#8b5cf6">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="c2048-app">
+    <header class="topbar">
+        <div>
+            <h1 class="topbar__title">2048 Cyber</h1>
+            <p class="topbar__sub">Combina hasta 2048</p>
+        </div>
+        <div class="scores">
+            <div class="score-box"><span>PUNTOS</span><strong id="scoreEl">0</strong></div>
+            <div class="score-box"><span>RÉCORD</span><strong id="bestEl">0</strong></div>
+        </div>
+    </header>
+
+    <div class="actions">
+        <button id="undoBtn" class="btn-act" type="button">↶ Deshacer</button>
+        <button id="newBtn" class="btn-act btn-act--primary" type="button">Nuevo Juego</button>
+    </div>
+
+    <main id="board" class="board"></main>
+    <p id="statusEl" class="status-msg">Desliza el dedo o usa las flechas</p>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+

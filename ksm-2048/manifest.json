@@ -1,0 +1,10 @@
+{
+  "name": "KSM 2048 Cyber",
+  "short_name": "2048 Cyber",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b12",
+  "theme_color": "#8b5cf6",
+  "icons": [{ "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}
+

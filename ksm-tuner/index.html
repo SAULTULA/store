@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#070b12">
+  <title>KSM Afinador Pro</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="tuner-app">
+  <main class="tuner-app__container">
+    <header class="tuner-header">
+      <div class="tuner-header__info">
+        <span class="tuner-header__badge">KSM AUDIO LAB</span>
+        <h1 class="tuner-header__title">Afinador Pro</h1>
+      </div>
+      <button class="tuner-mic-btn" id="micToggleBtn" type="button">
+        <span class="tuner-mic-btn__dot" id="micDot"></span>
+        <span id="micBtnText">Activar Mic</span>
+      </button>
+    </header>
+
+    <section class="tuner-instruments" aria-label="Selector de instrumento">
+      <button class="tuner-inst tuner-inst--active" data-inst="guitar" type="button">Guitarra</button>
+      <button class="tuner-inst" data-inst="bass" type="button">Bajo</button>
+      <button class="tuner-inst" data-inst="ukulele" type="button">Ukelele</button>
+    </section>
+
+    <section class="tuner-meter" aria-live="polite">
+      <div class="tuner-meter__scale">
+        <span class="tuner-meter__mark">-50</span>
+        <span class="tuner-meter__mark">-25</span>
+        <span class="tuner-meter__mark tuner-meter__mark--center">0</span>
+        <span class="tuner-meter__mark">+25</span>
+        <span class="tuner-meter__mark">+50</span>
+      </div>
+
+      <div class="tuner-meter__track">
+        <div class="tuner-meter__zone"></div>
+        <div class="tuner-meter__needle" id="needleEl"></div>
+      </div>
+
+      <div class="tuner-readout">
+        <div class="tuner-readout__note" id="noteDisplay">--</div>
+        <div class="tuner-readout__meta">
+          <span class="tuner-readout__freq" id="freqDisplay">0.0 Hz</span>
+          <span class="tuner-readout__cents" id="centsDisplay">0 cents</span>
+        </div>
+        <p class="tuner-readout__status" id="statusDisplay">Pulsa "Activar Mic" o toca una cuerda de referencia</p>
+      </div>
+    </section>
+
+    <section class="tuner-strings">
+      <div class="tuner-strings__header">
+        <h2 class="tuner-strings__title" id="tuningLabel">Afinación Estándar (EADGBE)</h2>
+        <span class="tuner-strings__hint">Toca para oír tono</span>
+      </div>
+      <div class="tuner-strings__grid" id="stringsGrid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM Neon Brick</title>
+    <meta name="theme-color" content="#06b6d4">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="game-app">
+    <header class="hud">
+        <div class="hud__item"><span class="hud__label">PUNTOS</span><strong id="scoreEl">0</strong></div>
+        <div class="hud__item"><span class="hud__label">NIVEL</span><strong id="levelEl">1</strong></div>
+        <div class="hud__item"><span class="hud__label">VIDAS</span><strong id="livesEl">3</strong></div>
+        <div class="hud__item"><span class="hud__label">RÉCORD</span><strong id="bestEl">0</strong></div>
+    </header>
+
+    <main class="stage">
+        <canvas id="gameCanvas" class="stage__canvas" width="400" height="560"></canvas>
+        <div id="overlay" class="overlay">
+            <h1 id="overlayTitle" class="overlay__title">KSM Neon Brick</h1>
+            <p id="overlaySub" class="overlay__sub">Desliza el dedo para mover la paleta</p>
+            <button id="startBtn" class="btn-play" type="button">JUGAR</button>
+        </div>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>

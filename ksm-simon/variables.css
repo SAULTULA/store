@@ -1,0 +1,22 @@
+:root {
+  --bg-primary: #060913;
+  --bg-surface: #0e1426;
+  --bg-elevated: #161f3a;
+  --text-primary: #f4f7ff;
+  --text-secondary: #9aa7c7;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --pad-green: #00e676;
+  --pad-red: #ff3d71;
+  --pad-yellow: #ffca28;
+  --pad-blue: #2979ff;
+  --accent-glow: rgba(41, 121, 255, 0.35);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+  --space-xs: 0.35rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 1.75rem;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+

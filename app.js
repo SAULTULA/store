@@ -110,7 +110,6 @@ async function initApp() {
     setupSearch();
     setupNavigation();
     applyFiltersAndSort();
-    checkAppUpdatesBanner();
 }
 
 /**
