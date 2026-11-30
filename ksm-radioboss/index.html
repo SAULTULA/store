@@ -16,11 +16,14 @@
             <span class="topbar__icon">RB</span>
             <h1 class="topbar__title">RadioBOSS Remote</h1>
         </div>
-        <span id="connBadge" class="topbar__tag">Desconectado</span>
+        <div class="topbar__right">
+            <span id="connBadge" class="topbar__tag">Desconectado</span>
+            <button id="changeConnBtn" class="btn-mini" type="button" hidden>Cambiar</button>
+        </div>
     </header>
 
     <main class="container">
-        <section class="card">
+        <section id="connCard" class="card">
             <div class="mode-tabs">
                 <button class="mode-tab mode-tab--active" data-mode="p2p" type="button">Modo Receptor P2P (ID)</button>
                 <button class="mode-tab" data-mode="direct" type="button">Directo (URL / IP)</button>
@@ -50,25 +53,30 @@
 
         <section class="card">
             <div class="transport-grid">
-                <button class="ctrl-btn ctrl-btn--play" data-cmd="play">▶ Play</button>
-                <button class="ctrl-btn" data-cmd="pause">⏸ Pausa</button>
-                <button class="ctrl-btn ctrl-btn--stop" data-cmd="stop">⏹ Stop</button>
-                <button class="ctrl-btn" data-cmd="prev">⏮ Ant.</button>
-                <button class="ctrl-btn" data-cmd="next">⏭ Sig.</button>
-                <button class="ctrl-btn ctrl-btn--mic" id="micBtn">🎙 Mic</button>
+                <button class="ctrl-btn ctrl-btn--play" data-cmd="play" type="button">▶ Play</button>
+                <button class="ctrl-btn" data-cmd="pause" type="button">⏸ Pausa</button>
+                <button class="ctrl-btn ctrl-btn--stop" data-cmd="stop" type="button">⏹ Stop</button>
+                <button class="ctrl-btn" data-cmd="prev" type="button">⏮ Ant.</button>
+                <button class="ctrl-btn" data-cmd="next" type="button">⏭ Sig.</button>
+                <button class="ctrl-btn" id="refreshBtn" type="button">🔄 Info</button>
             </div>
 
             <div class="vol-row">
                 <label for="volSlider" class="field__label">Volumen Master (<span id="volVal">100%</span>)</label>
                 <input type="range" id="volSlider" class="vol-slider" min="0" max="100" value="100">
             </div>
-
-            <div class="quick-grid">
-                <button class="quick-btn" data-action="autodj_on">AutoDJ ON</button>
-                <button class="quick-btn" data-action="autodj_off">AutoDJ OFF</button>
-                <button class="quick-btn" id="refreshBtn">Actualizar Info</button>
-            </div>
             <p id="rbStatus" class="status-text"></p>
+        </section>
+
+        <section class="card">
+            <div class="playlist-head">
+                <h2 class="playlist-head__title">Lista de Reproducción</h2>
+                <button id="loadPlaylistBtn" class="btn-mini" type="button">Actualizar lista</button>
+            </div>
+            <input type="search" id="playlistSearch" class="field__input" placeholder="Buscar canción en la lista...">
+            <ul id="playlistList" class="playlist-list">
+                <li class="playlist-empty">Conecta para ver la lista de reproducción.</li>
+            </ul>
         </section>
     </main>
 

@@ -1,3 +1,5 @@
+const connCard = document.getElementById('connCard');
+const changeConnBtn = document.getElementById('changeConnBtn');
 const p2pForm = document.getElementById('p2pForm');
 const receptorIdInput = document.getElementById('receptorIdInput');
 const connForm = document.getElementById('connForm');
@@ -10,15 +12,17 @@ const trackPos = document.getElementById('trackPos');
 const autoDjState = document.getElementById('autoDjState');
 const volSlider = document.getElementById('volSlider');
 const volVal = document.getElementById('volVal');
-const micBtn = document.getElementById('micBtn');
 const refreshBtn = document.getElementById('refreshBtn');
 const rbStatus = document.getElementById('rbStatus');
+const loadPlaylistBtn = document.getElementById('loadPlaylistBtn');
+const playlistSearch = document.getElementById('playlistSearch');
+const playlistList = document.getElementById('playlistList');
 
-let connMode = 'p2p'; // 'p2p' | 'direct'
+let connMode = 'p2p';
 let pollTimer = null;
-let micActive = false;
 let peer = null;
 let dataConn = null;
+let playlistTracks = [];
 const pendingRequests = new Map();
 
 const saved = JSON.parse(localStorage.getItem('ksm_rb_cfg') || '{}');
@@ -26,6 +30,20 @@ if (saved.receptorId) receptorIdInput.value = saved.receptorId;
 if (saved.host) hostInput.value = saved.host;
 if (saved.user) userInput.value = saved.user;
 if (saved.pass) passInput.value = saved.pass;
+
+function setConnectedUI(connected) {
+    connCard.hidden = connected;
+    changeConnBtn.hidden = !connected;
+}
+
+changeConnBtn.addEventListener('click', () => {
+    if (pollTimer) clearInterval(pollTimer);
+    if (dataConn) { try { dataConn.close(); } catch (e) {} }
+    if (peer && !peer.destroyed) { try { peer.destroy(); } catch (e) {} }
+    connBadge.textContent = 'Desconectado';
+    connBadge.classList.remove('topbar__tag--ok');
+    setConnectedUI(false);
+});
 
 function getBaseUrl() {
     let raw = hostInput.value.trim().replace(/\/+$/, '');
@@ -35,9 +53,7 @@ function getBaseUrl() {
 
 async function rbRequest(params) {
     if (connMode === 'p2p') {
-        if (!dataConn || !dataConn.open) {
-            throw new Error('Receptor P2P no conectado');
-        }
+        if (!dataConn || !dataConn.open) throw new Error('Receptor P2P no conectado');
         return new Promise((resolve, reject) => {
             const id = Date.now() + '_' + Math.random().toString(36).slice(2, 7);
             const timer = setTimeout(() => {
@@ -76,35 +92,103 @@ async function rbRequest(params) {
     return res.text();
 }
 
+function getAttr(el, ...names) {
+    if (!el) return '';
+    for (const n of names) {
+        const v = el.getAttribute(n) || el.getAttribute(n.toLowerCase()) || el.getAttribute(n.toUpperCase());
+        if (v) return v;
+    }
+    return '';
+}
+
 async function fetchPlaybackInfo() {
     try {
         const xmlText = await rbRequest('action=playbackinfo');
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(xmlText, 'text/xml');
-        const current = doc.querySelector('CurrentTrack');
-        const artist = current?.getAttribute('ARTIST') || '';
-        const title = current?.getAttribute('TITLE') || '';
-        const pos = current?.getAttribute('POS') || '00:00';
-        const len = current?.getAttribute('LEN') || '';
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
 
-        nowPlaying.textContent = artist || title ? `${artist ? artist + ' - ' : ''}${title}` : 'Reproducción activa';
-        trackPos.textContent = len ? `${pos} / ${len}` : pos;
+        // RadioBOSS can put attributes on <CurrentTrack> or nested <CurrentTrack><TRACK .../></CurrentTrack>
+        const trackEl = doc.querySelector('CurrentTrack TRACK') || doc.querySelector('CurrentTrack') || doc.querySelector('TRACK');
+        const artist = getAttr(trackEl, 'ARTIST');
+        const title = getAttr(trackEl, 'TITLE', 'CASTTITLE');
+        const filename = getAttr(trackEl, 'FILENAME');
+        const fallbackName = filename ? filename.split(/[/\\]/).pop().replace(/\.[^.]+$/, '') : '';
+
+        nowPlaying.textContent = (artist || title)
+            ? `${artist ? artist + ' - ' : ''}${title}`
+            : (fallbackName || 'Reproducción activa');
 
         const playback = doc.querySelector('Playback');
-        const state = playback?.getAttribute('state') || 'ok';
+        const pos = getAttr(trackEl, 'POS') || getAttr(playback, 'pos', 'trackpos') || '00:00';
+        const len = getAttr(trackEl, 'LEN', 'DURATION') || getAttr(playback, 'len', 'tracklen') || '';
+        const state = getAttr(playback, 'state') || 'ok';
+
+        trackPos.textContent = len ? `${pos} / ${len}` : pos;
         autoDjState.textContent = `Estado: ${state}`;
 
         connBadge.textContent = connMode === 'p2p' ? 'Conectado P2P' : 'Conectado';
         connBadge.classList.add('topbar__tag--ok');
+        setConnectedUI(true);
         rbStatus.textContent = '';
     } catch (err) {
         connBadge.textContent = 'Sin conexión';
         connBadge.classList.remove('topbar__tag--ok');
-        if (err.message === 'MIXED_CONTENT') {
-            rbStatus.textContent = 'En Web HTTPS usa el Modo Receptor P2P o una URL https://.';
-        } else {
-            rbStatus.textContent = err.message;
-        }
+        rbStatus.textContent = err.message === 'MIXED_CONTENT'
+            ? 'En Web HTTPS usa el Modo Receptor P2P o una URL https://.'
+            : err.message;
+    }
+}
+
+function renderPlaylist() {
+    const term = playlistSearch.value.trim().toLowerCase();
+    const filtered = playlistTracks.filter(t => !term || t.label.toLowerCase().includes(term));
+    playlistList.innerHTML = '';
+
+    if (filtered.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'playlist-empty';
+        li.textContent = playlistTracks.length === 0 ? 'Lista vacía o no cargada.' : 'Sin coincidencias.';
+        playlistList.appendChild(li);
+        return;
+    }
+
+    filtered.slice(0, 150).forEach(track => {
+        const li = document.createElement('li');
+        li.className = 'playlist-item';
+        li.innerHTML = `<span class="playlist-item__title">${track.index}. ${track.label}</span><span class="playlist-item__dur">${track.duration || ''}</span>`;
+        li.addEventListener('click', async () => {
+            try {
+                await rbRequest(`cmd=${encodeURIComponent(`play ${track.index}`)}`);
+                rbStatus.textContent = `Reproduciendo #${track.index}: ${track.label}`;
+                setTimeout(fetchPlaybackInfo, 500);
+            } catch (e) {
+                rbStatus.textContent = e.message;
+            }
+        });
+        playlistList.appendChild(li);
+    });
+}
+
+async function fetchPlaylist() {
+    try {
+        rbStatus.textContent = 'Cargando lista de reproducción...';
+        const xmlText = await rbRequest('action=getplaylist2');
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const tracks = [...doc.querySelectorAll('TRACK')];
+        playlistTracks = tracks.map((el, idx) => {
+            const index = getAttr(el, 'INDEX') || String(idx + 1);
+            const artist = getAttr(el, 'ARTIST');
+            const title = getAttr(el, 'TITLE');
+            const fn = getAttr(el, 'FILENAME');
+            const label = (artist || title)
+                ? `${artist ? artist + ' - ' : ''}${title}`
+                : (fn ? fn.split(/[/\\]/).pop().replace(/\.[^.]+$/, '') : `Pista ${index}`);
+            const duration = getAttr(el, 'DURATION', 'LEN');
+            return { index, label, duration };
+        });
+        renderPlaylist();
+        rbStatus.textContent = `${playlistTracks.length} pistas cargadas.`;
+    } catch (err) {
+        rbStatus.textContent = `No se pudo cargar lista: ${err.message}`;
     }
 }
 
@@ -129,6 +213,7 @@ function connectP2P(targetId) {
         dataConn.on('open', () => {
             rbStatus.textContent = '¡Conectado al Receptor!';
             fetchPlaybackInfo();
+            fetchPlaylist();
             if (pollTimer) clearInterval(pollTimer);
             pollTimer = setInterval(fetchPlaybackInfo, 4000);
         });
@@ -142,6 +227,7 @@ function connectP2P(targetId) {
         dataConn.on('close', () => {
             connBadge.textContent = 'Desconectado';
             connBadge.classList.remove('topbar__tag--ok');
+            setConnectedUI(false);
         });
     });
 
@@ -181,6 +267,7 @@ connForm.addEventListener('submit', (e) => {
         pass: passInput.value
     }));
     fetchPlaybackInfo();
+    fetchPlaylist();
     if (pollTimer) clearInterval(pollTimer);
     pollTimer = setInterval(fetchPlaybackInfo, 4000);
 });
@@ -197,36 +284,15 @@ document.querySelectorAll('.ctrl-btn[data-cmd]').forEach(btn => {
     });
 });
 
-micBtn.addEventListener('click', async () => {
-    micActive = !micActive;
-    try {
-        await rbRequest(`cmd=${micActive ? 'mic_on' : 'mic_off'}`);
-        micBtn.classList.toggle('ctrl-btn--mic-on', micActive);
-        rbStatus.textContent = micActive ? 'Micrófono encendido' : 'Micrófono apagado';
-    } catch (e) {
-        rbStatus.textContent = e.message;
-    }
-});
-
 volSlider.addEventListener('change', async () => {
     volVal.textContent = `${volSlider.value}%`;
     try { await rbRequest(`cmd=${encodeURIComponent(`setvol ${volSlider.value}`)}`); } catch (e) {}
 });
 
 volSlider.addEventListener('input', () => { volVal.textContent = `${volSlider.value}%`; });
-
-document.querySelectorAll('.quick-btn[data-action]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-        try {
-            await rbRequest(`cmd=${encodeURIComponent(btn.dataset.action)}`);
-            rbStatus.textContent = `Ejecutado: ${btn.dataset.action}`;
-        } catch (e) {
-            rbStatus.textContent = e.message;
-        }
-    });
-});
-
 refreshBtn.addEventListener('click', fetchPlaybackInfo);
+loadPlaylistBtn.addEventListener('click', fetchPlaylist);
+playlistSearch.addEventListener('input', renderPlaylist);
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});

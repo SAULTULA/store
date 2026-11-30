@@ -138,11 +138,11 @@
     "platform": "android",
     "rating": 5,
     "icon": "assets/ksm-radioboss.png",
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "size": "4.3 MB",
-    "version": "1.0.2",
-    "releaseTag": "ksm-radioboss-v1.0.2",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-v1.0.2/KSM_RadioBOSS_Remote_1.0.2.apk",
+    "version": "1.0.3",
+    "releaseTag": "ksm-radioboss-v1.0.3",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-v1.0.3/KSM_RadioBOSS_Remote_1.0.3.apk",
     "description": "Control remoto para RadioBOSS desde cualquier red. Usa el Modo Receptor P2P (conecta solo con el ID de tu PC usando KSM RadioBOSS Receptor) o Modo Directo por URL/IP."
   },
   {
@@ -153,9 +153,9 @@
     "platform": "web",
     "rating": 5,
     "icon": "assets/ksm-radioboss.png",
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "size": "PWA",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "link": "https://store.ksmservicios.com.ar/ksm-radioboss/",
     "description": "Versión Web / PWA instalable de KSM RadioBOSS Remote. Control remoto para RadioBOSS usando su API REST (IP, puerto y contraseña). Controla Play, Pausa, Stop, Siguiente, Micrófono, AutoDJ, Volumen Master y estado Al Aire."
   },
