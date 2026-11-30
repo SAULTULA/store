@@ -154,10 +154,10 @@
     "icon": "assets/ksm-radiostream.png",
     "date": "2026-11-30",
     "size": "4.3 MB",
-    "version": "1.0.1",
-    "releaseTag": "ksm-radiostream-v1.0.1",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radiostream-v1.0.1/KSM_RadioStream_1.0.1.apk",
-    "description": "Reproductor de radios FM/AM online con Radio Gracia y Paz (Grupo KSM Servicios · Ingeniero Sajaroff), emisoras de Villaguay/Entre Ríos, radios KSM Network y buscador mundial por país, favoritos y apagado automático."
+    "version": "1.0.2",
+    "releaseTag": "ksm-radiostream-v1.0.2",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radiostream-v1.0.2/KSM_RadioStream_1.0.2.apk",
+    "description": "Reproductor de radios FM/AM online con Radio Gracia y Paz (Grupo KSM Servicios · Ingeniero Sajaroff), AM 590 Continental, emisoras de Villaguay/Entre Ríos, radios KSM Network y buscador mundial por país, favoritos y apagado automático."
   },
   {
     "id": 1796004835382,
@@ -169,9 +169,9 @@
     "icon": "assets/ksm-radiostream.png",
     "date": "2026-11-30",
     "size": "PWA",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "link": "https://store.ksmservicios.com.ar/ksm-radiostream/",
-    "description": "Reproductor de radios FM/AM online con Radio Gracia y Paz (Grupo KSM Servicios · Ingeniero Sajaroff), emisoras de Villaguay/Entre Ríos, radios KSM Network y buscador mundial por país, favoritos y apagado automático."
+    "description": "Reproductor de radios FM/AM online con Radio Gracia y Paz (Grupo KSM Servicios · Ingeniero Sajaroff), AM 590 Continental, emisoras de Villaguay/Entre Ríos, radios KSM Network y buscador mundial por país, favoritos y apagado automático."
   },
   {
     "id": 1795985000001,
