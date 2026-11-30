@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM RadioStream</title>
+    <meta name="theme-color" content="#06b6d4">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="rs-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">FM</span>
+            <h1 class="topbar__title">KSM RadioStream</h1>
+        </div>
+        <span id="sleepBadge" class="topbar__tag">En línea</span>
+    </header>
+
+    <main class="container">
+        <section class="card player-card">
+            <div class="player-head">
+                <div>
+                    <span class="label">ESCUCHANDO AHORA</span>
+                    <h2 id="stationName" class="player-title">Elige una emisora</h2>
+                    <p id="stationMeta" class="player-meta">Listo para reproducir</p>
+                </div>
+                <button id="playPauseBtn" class="play-btn" type="button" disabled>▶</button>
+            </div>
+
+            <div class="sleep-row">
+                <span class="label">Apagado automático:</span>
+                <div class="sleep-pills">
+                    <button class="sleep-btn" data-min="0" type="button">OFF</button>
+                    <button class="sleep-btn" data-min="15" type="button">15m</button>
+                    <button class="sleep-btn" data-min="30" type="button">30m</button>
+                    <button class="sleep-btn" data-min="60" type="button">60m</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="country-row">
+                <button class="country-btn country-btn--active" data-country="Argentina">🇦🇷 Argentina</button>
+                <button class="country-btn" data-country="Spain">🇪🇸 España</button>
+                <button class="country-btn" data-country="Mexico">🇲🇽 México</button>
+                <button class="country-btn" data-country="Colombia">🇨🇴 Colombia</button>
+                <button class="country-btn" data-country="Chile">🇨🇱 Chile</button>
+                <button class="country-btn" data-country="favs">★ Favoritas</button>
+            </div>
+
+            <form id="searchForm" class="search-row">
+                <input type="search" id="searchInput" class="input" placeholder="Buscar emisora (ej: Rock, Aspen, Los 40)...">
+                <button class="btn-mini" type="submit">Buscar</button>
+            </form>
+
+            <form id="customForm" class="custom-row">
+                <input type="text" id="customName" class="input" placeholder="Nombre">
+                <input type="url" id="customUrl" class="input" placeholder="URL streaming (.mp3 / .aac / Icecast)" required>
+                <button class="btn-mini" type="submit">+</button>
+            </form>
+
+            <ul id="stationList" class="station-list"></ul>
+        </section>
+    </main>
+
+    <audio id="audioPlayer" playsinline></audio>
+    <script src="app.js" defer></script>
+</body>
+</html>
+

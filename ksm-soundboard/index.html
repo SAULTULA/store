@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KSM SoundBoard</title>
+    <meta name="theme-color" content="#f59e0b">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sb-app">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">SB</span>
+            <h1 class="topbar__title">KSM SoundBoard</h1>
+        </div>
+        <button id="stopAllBtn" class="btn-stop" type="button">⏹ Parar Todo</button>
+    </header>
+
+    <main class="container">
+        <section class="card master-card">
+            <div class="master-row">
+                <label for="volSlider" class="label">VOLUMEN (<span id="volVal">90%</span>)</label>
+                <button id="loopToggleBtn" class="loop-pill" type="button">Loop: OFF</button>
+            </div>
+            <input type="range" id="volSlider" class="vol-slider" min="0" max="100" value="90">
+        </section>
+
+        <section class="card">
+            <span class="label">EFECTOS DE CABINA (OFFLINE)</span>
+            <div class="pads-grid" id="builtinPads">
+                <button class="pad pad--amber" data-fx="horn" type="button">📣<span>Bocina</span></button>
+                <button class="pad pad--pink" data-fx="bell" type="button">🔔<span>Campana</span></button>
+                <button class="pad pad--cyan" data-fx="laser" type="button">⚡<span>Láser</span></button>
+                <button class="pad pad--red" data-fx="siren" type="button">🚨<span>Alerta</span></button>
+                <button class="pad pad--green" data-fx="ding" type="button">✨<span>Ding</span></button>
+                <button class="pad pad--purple" data-fx="drop" type="button">💥<span>Sub Drop</span></button>
+                <button class="pad pad--blue" data-fx="drum" type="button">🥁<span>Redoble</span></button>
+                <button class="pad pad--teal" data-fx="applause" type="button">👏<span>Aplauso</span></button>
+            </div>
+        </section>
+
+        <section class="card">
+            <span class="label">TUS JINGLES / MP3 PROPIOS</span>
+            <div class="custom-grid" id="customPads"></div>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+
