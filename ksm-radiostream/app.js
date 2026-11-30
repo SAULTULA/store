@@ -274,6 +274,15 @@ function renderStations() {
     });
 }
 
+const ARGENTINA_FEATURED = [
+    {
+        name: 'AM 590 Continental · Gente de Radio',
+        url: 'https://edge03.radiohdvivo.com/continental',
+        country: 'Argentina',
+        tags: 'AM 590 · Buenos Aires'
+    }
+];
+
 async function fetchStations({ country, name }) {
     if (country === 'ksm') {
         const q = (name || '').toLowerCase();
@@ -285,6 +294,9 @@ async function fetchStations({ country, name }) {
     }
 
     stationList.innerHTML = '<li class="station-item"><div class="station-item__info"><div class="station-item__name">Cargando emisoras...</div></div></li>';
+    const featured = country === 'Argentina' ? ARGENTINA_FEATURED : [];
+    const allLocal = [...KSM_STATIONS, ...ARGENTINA_FEATURED];
+
     try {
         const params = new URLSearchParams({ limit: '40', hidebroken: 'true', order: 'clickcount', reverse: 'true' });
         if (country && country !== 'favs') params.set('country', country);
@@ -303,17 +315,18 @@ async function fetchStations({ country, name }) {
 
         if (name) {
             const q = name.toLowerCase();
-            const localMatches = KSM_STATIONS.filter(s =>
+            const localMatches = allLocal.filter(s =>
                 s.name.toLowerCase().includes(q) || s.tags.toLowerCase().includes(q) || s.country.toLowerCase().includes(q)
             );
             stations = [...localMatches, ...remote];
         } else {
-            stations = remote;
+            const featuredUrls = new Set(featured.map(s => s.url));
+            stations = [...featured, ...remote.filter(s => !featuredUrls.has(s.url))];
         }
     } catch (e) {
         stations = name
-            ? KSM_STATIONS.filter(s => s.name.toLowerCase().includes(name.toLowerCase()))
-            : [];
+            ? allLocal.filter(s => s.name.toLowerCase().includes(name.toLowerCase()))
+            : [...featured];
     }
     renderStations();
 }
