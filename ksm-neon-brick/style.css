@@ -50,3 +50,9 @@ body.game-app {
     padding: 0.85rem 2.2rem; cursor: pointer;
 }
 
+
+.ksm-web-ad {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
+}

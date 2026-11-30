@@ -285,3 +285,9 @@
   color: var(--text-secondary);
 }
 
+
+.ksm-web-ad {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}

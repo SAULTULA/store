@@ -58,3 +58,9 @@ body.c2048-app {
 
 .status-msg { font-size: 0.8rem; color: var(--color-text-muted); }
 
+
+.ksm-web-ad {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
+}

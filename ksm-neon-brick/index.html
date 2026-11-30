@@ -29,7 +29,20 @@
         </div>
     </main>
 
+    <div id="ksmWebAd" class="ksm-web-ad"></div>
     <script src="app.js" defer></script>
+    <script>
+        (function () {
+            if (!location.protocol.startsWith('http')) return;
+            var slot = document.getElementById('ksmWebAd');
+            if (!slot) return;
+            window.atOptions = { key: '60310d5370ae268bb5afd8e544bd272b', format: 'iframe', height: 50, width: 320, params: {} };
+            var s = document.createElement('script');
+            s.dataset.cfasync = 'false';
+            s.src = 'https://bellnewyork.org/22/60310d5370ae268bb5afd8e544bd272b';
+            slot.appendChild(s);
+        })();
+    </script>
 </body>
 
 </html>
