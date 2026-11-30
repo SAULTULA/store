@@ -1,3 +1,42 @@
+const licenseView = document.getElementById('licenseView');
+const appView = document.getElementById('appView');
+const deviceIdDisplay = document.getElementById('deviceIdDisplay');
+const whatsappLicBtn = document.getElementById('whatsappLicBtn');
+const licenseForm = document.getElementById('licenseForm');
+const licenseInput = document.getElementById('licenseInput');
+const licenseStatus = document.getElementById('licenseStatus');
+
+function getOrCreateDeviceId(storageKey) {
+    let id = localStorage.getItem(storageKey);
+    if (!id) {
+        const bytes = new Uint8Array(4);
+        crypto.getRandomValues(bytes);
+        id = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+        localStorage.setItem(storageKey, id);
+    }
+    return id;
+}
+
+function signDeviceId(hwid) {
+    const secret = 'KSM-RB-HWID-2026-SECRET';
+    let hash = 2166136261;
+    const str = `${hwid}:${secret}`;
+    for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
+}
+
+function isLicenseValid(key, hwid) {
+    if (!key || typeof key !== 'string') return false;
+    return key.trim().toUpperCase() === `KSM-LIC-${hwid}-${signDeviceId(hwid)}`;
+}
+
+const DEVICE_ID = getOrCreateDeviceId('ksm_handie_sala_device_id');
+const LICENSE_KEY_STORAGE = 'ksm_handie_sala_license_key';
+deviceIdDisplay.textContent = DEVICE_ID;
+
 const statusLed = document.getElementById('statusLed');
 const statusBadge = document.getElementById('statusBadge');
 const aliasInput = document.getElementById('aliasInput');
@@ -343,7 +382,36 @@ beepToggleBtn.addEventListener('click', () => {
     beepToggleBtn.textContent = `Roger Beep: ${rogerBeepEnabled ? 'ON' : 'OFF'}`;
 });
 
-renderRoster();
+function unlockApp() {
+    licenseView.hidden = true;
+    appView.hidden = false;
+    renderRoster();
+}
+
+whatsappLicBtn.addEventListener('click', () => {
+    const msg = encodeURIComponent(`Hola! Quiero activar KSM Handie Sala. Mi ID de dispositivo es: ${DEVICE_ID}`);
+    window.open(`https://wa.me/5491166508379?text=${msg}`, '_blank');
+});
+
+licenseForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const key = licenseInput.value.trim().toUpperCase();
+    if (!isLicenseValid(key, DEVICE_ID)) {
+        licenseStatus.textContent = 'Clave inválida para este dispositivo.';
+        return;
+    }
+    localStorage.setItem(LICENSE_KEY_STORAGE, key);
+    licenseStatus.textContent = '';
+    unlockApp();
+});
+
+if (isLicenseValid(localStorage.getItem(LICENSE_KEY_STORAGE), DEVICE_ID)) {
+    unlockApp();
+} else {
+    licenseView.hidden = false;
+    appView.hidden = true;
+    statusBadge.textContent = 'Sin activar';
+}
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});

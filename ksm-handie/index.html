@@ -19,7 +19,24 @@
         <span id="statusBadge" class="topbar__badge">Iniciando...</span>
     </header>
 
-    <main class="radio">
+    <main id="licenseView" class="radio">
+        <section class="channel-card license-card">
+            <span class="field__label">Activación por Dispositivo</span>
+            <p class="license-card__hint">Este dispositivo requiere una clave única vinculada a su código para evitar uso no autorizado.</p>
+            <div class="license-card__id-box">
+                <span class="field__label">ID de Dispositivo</span>
+                <p id="deviceIdDisplay" class="license-card__id">--------</p>
+            </div>
+            <button id="whatsappLicBtn" class="license-card__wa" type="button">Solicitar clave por WhatsApp</button>
+            <form id="licenseForm" class="license-card__form">
+                <input type="text" id="licenseInput" class="connect-row__input" placeholder="KSM-LIC-XXXXXXXX-XXXXXX" autocapitalize="characters" required>
+                <button type="submit" class="btn-connect">Activar KSM Handie</button>
+            </form>
+            <p id="licenseStatus" class="license-card__msg"></p>
+        </section>
+    </main>
+
+    <main id="appView" class="radio" hidden>
         <section class="channel-card">
             <div class="my-id-row">
                 <div>

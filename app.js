@@ -139,35 +139,47 @@ async function loadCatalog() {
     }
 
     // Auto-discover any APK/EXE assets & real download_count from GitHub Releases
+    const normalizeAppName = (str) => String(str || '').replace(/\s+v?\d+(\.\d+)*.*$/i, '').trim().toLowerCase();
+
     try {
         const ghRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases`);
         if (ghRes.ok) {
             const releases = await ghRes.json();
             const existingByLink = new Map(catalog.map(a => [a.link, a]));
+            const existingByNamePlatform = new Set(catalog.map(a => `${normalizeAppName(a.name)}|${a.platform}`));
             const downloadsByLink = new Map();
+            const downloadsByNamePlatform = new Map();
 
             releases.forEach(rel => {
                 if (!Array.isArray(rel.assets)) return;
                 rel.assets.forEach(asset => {
-                    downloadsByLink.set(asset.browser_download_url, asset.download_count || 0);
+                    const count = asset.download_count || 0;
+                    downloadsByLink.set(asset.browser_download_url, count);
                     const isApk = asset.name.toLowerCase().endsWith('.apk');
                     const isExe = asset.name.toLowerCase().endsWith('.exe');
                     if (!isApk && !isExe) return;
-                    if (existingByLink.has(asset.browser_download_url)) return;
 
+                    const platform = isApk ? 'android' : 'desktop';
+                    const rawName = rel.name || asset.name.replace(/\.(apk|exe)$/i, '');
+                    const key = `${normalizeAppName(rawName)}|${platform}`;
+                    downloadsByNamePlatform.set(key, (downloadsByNamePlatform.get(key) || 0) + count);
+
+                    if (existingByLink.has(asset.browser_download_url) || existingByNamePlatform.has(key)) return;
+
+                    existingByNamePlatform.add(key);
                     const sizeMB = (asset.size / (1024 * 1024)).toFixed(1) + ' MB';
                     catalog.push({
                         id: asset.id,
-                        name: rel.name || asset.name.replace(/\.(apk|exe)$/i, ''),
+                        name: rawName.replace(/\s+v?\d+(\.\d+)*$/i, '').trim(),
                         developer: 'KSM Labs',
                         category: 'Aplicaciones',
-                        platform: isApk ? 'android' : 'desktop',
+                        platform,
                         rating: 5.0,
                         icon: 'assets/icon-192.png',
                         date: (rel.published_at || new Date().toISOString()).split('T')[0],
                         size: sizeMB,
                         version: rel.tag_name || '1.0.0',
-                        downloads: asset.download_count || 0,
+                        downloads: count,
                         link: asset.browser_download_url,
                         description: rel.body || 'Aplicación oficial publicada en GitHub Releases.'
                     });
@@ -175,7 +187,10 @@ async function loadCatalog() {
             });
 
             catalog.forEach(app => {
-                if (downloadsByLink.has(app.link)) {
+                const key = `${normalizeAppName(app.name)}|${app.platform}`;
+                if (downloadsByNamePlatform.has(key)) {
+                    app.downloads = downloadsByNamePlatform.get(key);
+                } else if (downloadsByLink.has(app.link)) {
                     app.downloads = downloadsByLink.get(app.link);
                 } else if (typeof app.downloads !== 'number') {
                     app.downloads = 0;
@@ -186,7 +201,17 @@ async function loadCatalog() {
         // Offline or repo not reachable yet; rely on apps.json
     }
 
-    return catalog;
+    // Deduplicate by normalized name + platform, keeping only the highest version
+    const latestMap = new Map();
+    catalog.forEach(app => {
+        const key = `${normalizeAppName(app.name)}|${app.platform}`;
+        const prev = latestMap.get(key);
+        if (!prev || compareVersions(app.version, prev.version) > 0) {
+            latestMap.set(key, app);
+        }
+    });
+
+    return Array.from(latestMap.values());
 }
 
 /**
