@@ -1,4 +1,13 @@
 const statusBadge = document.getElementById('statusBadge');
+const licenseView = document.getElementById('licenseView');
+const appView = document.getElementById('appView');
+const hwidDisplay = document.getElementById('hwidDisplay');
+const copyHwidBtn = document.getElementById('copyHwidBtn');
+const whatsappBtn = document.getElementById('whatsappBtn');
+const licenseForm = document.getElementById('licenseForm');
+const licenseInput = document.getElementById('licenseInput');
+const licenseStatus = document.getElementById('licenseStatus');
+
 const receptorIdDisplay = document.getElementById('receptorIdDisplay');
 const copyIdBtn = document.getElementById('copyIdBtn');
 const cfgForm = document.getElementById('cfgForm');
@@ -10,6 +19,7 @@ const logBox = document.getElementById('logBox');
 
 let config = null;
 let peer = null;
+let currentHwid = '';
 
 function addLog(msg) {
     const line = document.createElement('div');
@@ -91,6 +101,43 @@ function startPeer() {
     });
 }
 
+async function enterApp() {
+    licenseView.hidden = true;
+    appView.hidden = false;
+    statusBadge.textContent = 'Iniciando...';
+
+    config = await window.receptorAPI.loadConfig();
+    hostInput.value = config.host || '127.0.0.1';
+    portInput.value = config.port || '9000';
+    userInput.value = config.user || '';
+    passInput.value = config.pass || '';
+    receptorIdDisplay.textContent = config.receptorId;
+    startPeer();
+    testLocalRadioBOSS();
+}
+
+copyHwidBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(currentHwid);
+    copyHwidBtn.textContent = '¡Copiado!';
+    setTimeout(() => { copyHwidBtn.textContent = 'Copiar HWID'; }, 1200);
+});
+
+whatsappBtn.addEventListener('click', () => {
+    const msg = `Hola! Quiero activar KSM RadioBOSS Receptor. Mi HWID es: ${currentHwid}`;
+    window.receptorAPI.openExternal(`https://wa.me/5491166508379?text=${encodeURIComponent(msg)}`);
+});
+
+licenseForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = await window.receptorAPI.activateLicense(licenseInput.value);
+    if (res.ok) {
+        licenseStatus.textContent = '';
+        enterApp();
+    } else {
+        licenseStatus.textContent = res.error || 'Clave inválida.';
+    }
+});
+
 copyIdBtn.addEventListener('click', () => {
     navigator.clipboard.writeText(receptorIdDisplay.textContent);
     copyIdBtn.textContent = '¡Copiado!';
@@ -109,13 +156,13 @@ cfgForm.addEventListener('submit', async (e) => {
 });
 
 (async () => {
-    config = await window.receptorAPI.loadConfig();
-    hostInput.value = config.host || '127.0.0.1';
-    portInput.value = config.port || '9000';
-    userInput.value = config.user || '';
-    passInput.value = config.pass || '';
-    receptorIdDisplay.textContent = config.receptorId;
-    startPeer();
-    testLocalRadioBOSS();
+    const st = await window.receptorAPI.getLicenseStatus();
+    currentHwid = st.hwid;
+    hwidDisplay.textContent = st.hwid;
+    if (st.activated) {
+        enterApp();
+    } else {
+        licenseView.hidden = false;
+        appView.hidden = true;
+    }
 })();
-

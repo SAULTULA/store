@@ -1,17 +1,47 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
+const crypto = require('crypto');
 
 const userDataPath = path.join(app.getPath('appData'), 'KSMRadioBOSSReceptor');
 if (!fs.existsSync(userDataPath)) fs.mkdirSync(userDataPath, { recursive: true });
 const CFG_FILE = path.join(userDataPath, 'config.json');
+
+function getHWID() {
+    const raw = [
+        os.hostname(),
+        os.platform(),
+        os.arch(),
+        (os.cpus()[0] && os.cpus()[0].model) || '',
+        String(os.totalmem())
+    ].join('|');
+    return crypto.createHash('sha256').update(raw).digest('hex').slice(0, 8).toUpperCase();
+}
+
+function signHwid(hwid) {
+    const secret = 'KSM-RB-HWID-2026-SECRET';
+    let hash = 2166136261;
+    const str = `${hwid}:${secret}`;
+    for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
+}
+
+function isLicenseValid(key, hwid) {
+    if (!key || typeof key !== 'string') return false;
+    const clean = key.trim().toUpperCase();
+    return clean === `KSM-LIC-${hwid}-${signHwid(hwid)}`;
+}
 
 let mainWindow;
 
 function createWindow() {
     mainWindow = new BrowserWindow({
         width: 520,
-        height: 640,
+        height: 670,
         resizable: false,
         backgroundColor: '#090e1a',
         webPreferences: {
@@ -29,7 +59,7 @@ app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit();
 });
 
-ipcMain.handle('load-config', () => {
+function readConfig() {
     try {
         if (fs.existsSync(CFG_FILE)) return JSON.parse(fs.readFileSync(CFG_FILE, 'utf8'));
     } catch (e) {}
@@ -38,16 +68,49 @@ ipcMain.handle('load-config', () => {
         host: '127.0.0.1',
         port: '9000',
         user: '',
-        pass: ''
+        pass: '',
+        licenseKey: ''
     };
+}
+
+ipcMain.handle('get-license-status', () => {
+    const hwid = getHWID();
+    const cfg = readConfig();
+    return { hwid, activated: isLicenseValid(cfg.licenseKey, hwid) };
 });
 
-ipcMain.handle('save-config', (_e, cfg) => {
+ipcMain.handle('activate-license', (_e, key) => {
+    const hwid = getHWID();
+    if (!isLicenseValid(key, hwid)) {
+        return { ok: false, error: 'Clave inválida para este equipo.' };
+    }
+    const cfg = readConfig();
+    cfg.licenseKey = key.trim().toUpperCase();
     fs.writeFileSync(CFG_FILE, JSON.stringify(cfg, null, 2));
+    return { ok: true };
+});
+
+ipcMain.handle('open-external', (_e, url) => {
+    if (typeof url === 'string' && url.startsWith('https://')) {
+        shell.openExternal(url);
+    }
+});
+
+ipcMain.handle('load-config', () => readConfig());
+
+ipcMain.handle('save-config', (_e, cfg) => {
+    const prev = readConfig();
+    fs.writeFileSync(CFG_FILE, JSON.stringify({ ...prev, ...cfg }, null, 2));
     return true;
 });
 
 ipcMain.handle('rb-request', async (_e, { host, port, user, pass, params }) => {
+    const hwid = getHWID();
+    const cfg = readConfig();
+    if (!isLicenseValid(cfg.licenseKey, hwid)) {
+        throw new Error('Licencia no activada en este equipo');
+    }
+
     const cleanHost = (host || '127.0.0.1').trim();
     const cleanPort = (port || '9000').trim();
     const cleanUser = (user || '').trim();
@@ -75,4 +138,3 @@ ipcMain.handle('rb-request', async (_e, { host, port, user, pass, params }) => {
     }
     throw new Error(`HTTP ${lastStatus} (Verifica usuario/contraseña API en RadioBOSS)`);
 });
-

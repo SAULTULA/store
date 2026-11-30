@@ -110,16 +110,13 @@
             
             <div class="admin-info">
                 <div class="card card--info">
-                    <h3>🔑 Generador de Claves (1 solo uso)</h3>
-                    <p>Genera códigos únicos para apps restringidas (RadioBOSS Remote / Receptor). Cada clave funciona una sola vez.</p>
+                    <h3>🔑 Generador de Licencia por HWID</h3>
+                    <p>Pega el Código de Equipo (HWID) que te envió el cliente desde KSM RadioBOSS Receptor.</p>
                     <div class="form-group" style="margin: 10px 0;">
-                        <select id="codeAppSelect" class="form-select">
-                            <option value="RB">RadioBOSS (Remote / Receptor)</option>
-                            <option value="ALL">Cualquier App Restringida</option>
-                        </select>
+                        <input type="text" id="hwidInput" class="form-input" placeholder="HWID del cliente (ej: A4F9C21B)" style="text-transform:uppercase;">
                     </div>
-                    <button id="genCodeBtn" class="btn btn--primary" type="button" style="width:100%; margin-bottom: 10px;">Generar Clave Única</button>
-                    <input type="text" id="generatedCodeOutput" class="form-input" readonly placeholder="KSM-RB-..." style="text-align:center; font-weight:700; letter-spacing:1px;">
+                    <button id="genCodeBtn" class="btn btn--primary" type="button" style="width:100%; margin-bottom: 10px;">Generar Licencia para HWID</button>
+                    <input type="text" id="generatedCodeOutput" class="form-input" readonly placeholder="KSM-LIC-..." style="text-align:center; font-weight:700; letter-spacing:1px;">
                 </div>
 
                 <div class="card card--info">

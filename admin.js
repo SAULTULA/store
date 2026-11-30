@@ -142,10 +142,15 @@ function setupEventListeners() {
 
     const genCodeBtn = document.getElementById('genCodeBtn');
     const generatedCodeOutput = document.getElementById('generatedCodeOutput');
-    if (genCodeBtn && generatedCodeOutput) {
+    const hwidInput = document.getElementById('hwidInput');
+    if (genCodeBtn && generatedCodeOutput && hwidInput) {
         genCodeBtn.addEventListener('click', () => {
-            const scope = document.getElementById('codeAppSelect').value;
-            const code = generateOneTimeCode(scope);
+            const hwid = hwidInput.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+            if (hwid.length < 6) {
+                alert('Ingresa un HWID válido (ej: A4F9C21B).');
+                return;
+            }
+            const code = generateHwidLicense(hwid);
             generatedCodeOutput.value = code;
             generatedCodeOutput.select();
             try { navigator.clipboard.writeText(code); } catch (e) {}
@@ -153,10 +158,10 @@ function setupEventListeners() {
     }
 }
 
-function signCodePart(payload) {
-    const secret = 'KSM-STORE-2026-KEY';
+function signHwid(hwid) {
+    const secret = 'KSM-RB-HWID-2026-SECRET';
     let hash = 2166136261;
-    const str = `${payload}:${secret}`;
+    const str = `${hwid}:${secret}`;
     for (let i = 0; i < str.length; i++) {
         hash ^= str.charCodeAt(i);
         hash = Math.imul(hash, 16777619);
@@ -164,10 +169,8 @@ function signCodePart(payload) {
     return (hash >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
 }
 
-function generateOneTimeCode(scope = 'RB') {
-    const nonce = Math.random().toString(36).substring(2, 7).toUpperCase() + Date.now().toString(36).slice(-3).toUpperCase();
-    const sig = signCodePart(`${scope}-${nonce}`);
-    return `KSM-${scope}-${nonce}-${sig}`;
+function generateHwidLicense(hwid) {
+    return `KSM-LIC-${hwid}-${signHwid(hwid)}`;
 }
 
 function saveAndRefresh() {

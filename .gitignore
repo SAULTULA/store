@@ -12,4 +12,6 @@ ksm-builder/build_log.txt
 data/
 ksm-builder/data/
 dist/
+dist_v102/
+ksm-radioboss-receptor/dist_v102/
 temp_build/

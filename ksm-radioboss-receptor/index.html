@@ -15,10 +15,33 @@
                 <p class="topbar__sub">Puente P2P para control remoto</p>
             </div>
         </div>
-        <span id="statusBadge" class="badge">Iniciando...</span>
+        <span id="statusBadge" class="badge">Bloqueado</span>
     </header>
 
-    <main class="content">
+    <main id="licenseView" class="content">
+        <section class="card">
+            <span class="label">Activación por Equipo (HWID)</span>
+            <p class="hint-text">Este equipo requiere una clave única vinculada a su código de hardware. Envíalo por WhatsApp para recibir tu licencia.</p>
+            <div class="id-row">
+                <strong id="hwidDisplay" class="id-code">---</strong>
+                <button id="copyHwidBtn" class="btn-mini" type="button">Copiar HWID</button>
+            </div>
+            <button id="whatsappBtn" class="btn-wa" type="button">Solicitar clave por WhatsApp (1166508379)</button>
+        </section>
+
+        <section class="card">
+            <form id="licenseForm" class="form">
+                <div class="field">
+                    <label for="licenseInput" class="label">Clave de Activación</label>
+                    <input type="text" id="licenseInput" class="input" placeholder="KSM-LIC-XXXXXXXX-XXXXXX" required>
+                </div>
+                <button type="submit" class="btn-primary">Activar Receptor</button>
+                <p id="licenseStatus" class="license-msg"></p>
+            </form>
+        </section>
+    </main>
+
+    <main id="appView" class="content" hidden>
         <section class="card id-card">
             <span class="label">ID para conectar desde tu celular</span>
             <div class="id-row">
@@ -63,4 +86,3 @@
     <script src="renderer.js"></script>
 </body>
 </html>
-
