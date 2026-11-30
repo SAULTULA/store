@@ -262,10 +262,23 @@ function showDetail(appId) {
 
     const installBtn = document.getElementById('mainInstallBtn');
     const status = document.getElementById('installStatus');
+    const accessGate = document.getElementById('accessGate');
+    const accessCodeInput = document.getElementById('accessCodeInput');
+    const requestCodeBtn = document.getElementById('requestCodeBtn');
+
+    if (accessGate && accessCodeInput && requestCodeBtn) {
+        accessGate.hidden = !app.restricted;
+        accessCodeInput.value = '';
+        if (app.restricted) {
+            const msg = `Hola! Quiero solicitar una clave de descarga para ${app.name}`;
+            requestCodeBtn.href = `https://wa.me/5491166508379?text=${encodeURIComponent(msg)}`;
+        }
+    }
 
     let btnText = hasAppUpdate(app) ? `Actualizar a v${app.version}` : 'Instalar APK';
     if (app.platform === 'web') btnText = 'Abrir Web App';
     else if (app.platform === 'desktop') btnText = hasAppUpdate(app) ? `Actualizar a v${app.version}` : 'Descargar EXE';
+    if (app.restricted) btnText = 'Desbloquear y Descargar';
 
     installBtn.textContent = btnText;
     installBtn.className = 'btn btn--primary btn--large btn--full';
@@ -294,6 +307,52 @@ function showDetail(appId) {
     window.scrollTo(0, 0);
 }
 
+function signCodePart(payload) {
+    const secret = 'KSM-STORE-2026-KEY';
+    let hash = 2166136261;
+    const str = `${payload}:${secret}`;
+    for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
+}
+
+async function redeemOneTimeCode(rawCode, app) {
+    const code = (rawCode || '').trim().toUpperCase();
+    const parts = code.split('-');
+    if (parts.length !== 4 || parts[0] !== 'KSM') {
+        return { ok: false, reason: 'Formato de clave inválido.' };
+    }
+    const [, scope, nonce, sig] = parts;
+    const allowedScope = app.codeScope || 'ALL';
+    if (scope !== 'ALL' && scope !== allowedScope) {
+        return { ok: false, reason: 'Esta clave no corresponde a esta aplicación.' };
+    }
+    if (signCodePart(`${scope}-${nonce}`) !== sig) {
+        return { ok: false, reason: 'Clave incorrecta.' };
+    }
+
+    const used = JSON.parse(localStorage.getItem('ksm_used_codes') || '[]');
+    if (used.includes(code)) {
+        return { ok: false, reason: 'Esta clave ya fue utilizada.' };
+    }
+
+    try {
+        const res = await fetch(`https://api.counterapi.dev/v1/ksmstore-saultula/code-${nonce.toLowerCase()}/up`, { cache: 'no-store' });
+        if (res.ok) {
+            const data = await res.json();
+            if (typeof data.count === 'number' && data.count > 1) {
+                return { ok: false, reason: 'Esta clave de un solo uso ya fue canjeada.' };
+            }
+        }
+    } catch (e) {}
+
+    used.push(code);
+    localStorage.setItem('ksm_used_codes', JSON.stringify(used));
+    return { ok: true };
+}
+
 /**
  * Download Flow (GitHub Releases & Web Apps)
  */
@@ -301,6 +360,19 @@ async function handleDownloadFlow(app, btn, status) {
     if (!app.link || app.link === '#') {
         status.textContent = 'Enlace de descarga no disponible todavía.';
         return;
+    }
+
+    if (app.restricted) {
+        const input = document.getElementById('accessCodeInput');
+        btn.disabled = true;
+        status.textContent = 'Verificando clave de un solo uso...';
+        const check = await redeemOneTimeCode(input ? input.value : '', app);
+        btn.disabled = false;
+        if (!check.ok) {
+            status.textContent = check.reason;
+            return;
+        }
+        status.textContent = '¡Clave aceptada! Iniciando acceso...';
     }
 
     const trackDownload = () => {
@@ -388,6 +460,7 @@ function renderApps(apps) {
                         <span>${app.rating ?? '5.0'}</span>
                         <span>&middot; ${app.category || 'Aplicaciones'}</span>
                         <span>&middot; ↓ ${new Intl.NumberFormat('es-AR').format(app.downloads || 0)}</span>
+                        ${app.restricted ? '<span class="restricted-badge">🔒 Con clave</span>' : ''}
                         ${hasAppUpdate(app) ? `<span class="update-badge">Actualizar v${app.version}</span>` : ''}
                     </div>
                 </div>

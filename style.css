@@ -607,6 +607,59 @@ body {
     letter-spacing: 0.04em;
 }
 
+.restricted-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--border-radius-full);
+    background-color: rgba(239, 68, 68, 0.16);
+    color: var(--color-danger);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.access-gate {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-radius: var(--border-radius-md);
+    background-color: var(--color-bg-light);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.access-gate[hidden] {
+    display: none;
+}
+
+.access-gate__badge {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-danger);
+    text-align: center;
+}
+
+.access-gate__input {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-text-main);
+    font-family: inherit;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.04em;
+}
+
+.access-gate__input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
 /* --- Empty State --- */
 .empty-state {
     grid-column: 1 / -1;

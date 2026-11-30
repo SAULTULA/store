@@ -11,8 +11,10 @@
     "size": "66.8 MB",
     "version": "1.0.1",
     "releaseTag": "ksm-radioboss-receptor-v1.0.1",
+    "restricted": true,
+    "codeScope": "RB",
     "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-receptor-v1.0.1/KSM_RadioBOSS_Receptor_1.0.1.exe",
-    "description": "Programa portable para Windows (PC de RadioBOSS). Genera un ID P2P único para que puedas controlar tu RadioBOSS desde KSM RadioBOSS Remote en cualquier red, sin abrir puertos ni configurar servidores."
+    "description": "Convierte la PC de tu emisora en una estación controlable desde cualquier lugar del mundo. KSM RadioBOSS Receptor es un puente P2P portable para Windows (sin instalación ni configuraciones complejas) que conecta directamente con tu RadioBOSS local y genera un ID único cifrado. Olvídate de abrir puertos en el router, contratar IP fija o pagar servidores externos: ejecuta el programa, ingresa tu puerto API y controla tu radio al instante desde 4G/5G con total estabilidad, registro en vivo de comandos y reconexión automática."
   },
   {
     "id": 1795978500001,
@@ -142,8 +144,10 @@
     "size": "4.3 MB",
     "version": "1.0.3",
     "releaseTag": "ksm-radioboss-v1.0.3",
+    "restricted": true,
+    "codeScope": "RB",
     "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-v1.0.3/KSM_RadioBOSS_Remote_1.0.3.apk",
-    "description": "Control remoto para RadioBOSS desde cualquier red. Usa el Modo Receptor P2P (conecta solo con el ID de tu PC usando KSM RadioBOSS Receptor) o Modo Directo por URL/IP."
+    "description": "Lleva la cabina de tu radio en el bolsillo. Controla RadioBOSS en tiempo real desde cualquier red (Wi-Fi o 4G/5G) conectándote por ID P2P mediante KSM RadioBOSS Receptor o en modo directo por URL/IP. Visualiza qué canción está Al Aire con artista, título y duración exacta, navega y busca en la Lista de Reproducción completa para disparar cualquier tema con un toque, maneja Play, Pausa, Stop, Anterior, Siguiente y Volumen Master desde una interfaz oscura pensada para operadores."
   },
   {
     "id": 1795976366138,
@@ -156,8 +160,10 @@
     "date": "2026-11-30",
     "size": "PWA",
     "version": "1.0.3",
+    "restricted": true,
+    "codeScope": "RB",
     "link": "https://store.ksmservicios.com.ar/ksm-radioboss/",
-    "description": "Versión Web / PWA instalable de KSM RadioBOSS Remote. Control remoto para RadioBOSS usando su API REST (IP, puerto y contraseña). Controla Play, Pausa, Stop, Siguiente, Micrófono, AutoDJ, Volumen Master y estado Al Aire."
+    "description": "Controla tu emisora desde cualquier navegador o PC sin instalar nada (PWA instalable). Conéctate por ID P2P con KSM RadioBOSS Receptor desde cualquier parte del mundo, visualiza el tema Al Aire en tiempo real, busca y lanza canciones de tu Lista de Reproducción al instante, controla el Volumen Master y toda la consola de transporte con interfaz profesional."
   },
   {
     "id": 1795976357880,

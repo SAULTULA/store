@@ -110,6 +110,19 @@
             
             <div class="admin-info">
                 <div class="card card--info">
+                    <h3>🔑 Generador de Claves (1 solo uso)</h3>
+                    <p>Genera códigos únicos para apps restringidas (RadioBOSS Remote / Receptor). Cada clave funciona una sola vez.</p>
+                    <div class="form-group" style="margin: 10px 0;">
+                        <select id="codeAppSelect" class="form-select">
+                            <option value="RB">RadioBOSS (Remote / Receptor)</option>
+                            <option value="ALL">Cualquier App Restringida</option>
+                        </select>
+                    </div>
+                    <button id="genCodeBtn" class="btn btn--primary" type="button" style="width:100%; margin-bottom: 10px;">Generar Clave Única</button>
+                    <input type="text" id="generatedCodeOutput" class="form-input" readonly placeholder="KSM-RB-..." style="text-align:center; font-weight:700; letter-spacing:1px;">
+                </div>
+
+                <div class="card card--info">
                     <h3>💡 Tip Pro</h3>
                     <p>Los cambios realizados aquí se guardan en tu navegador. Puedes usarlos para previsualizar cómo quedará la tienda antes de publicar los archivos definitivos.</p>
                     <button id="exportBtn" class="btn btn--sm">Exportar JSON para Producción</button>
