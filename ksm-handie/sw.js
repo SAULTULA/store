@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ksm-handie-v4';
+const CACHE_NAME = 'ksm-handie-v5';
 const ASSETS = ['./', 'index.html', 'variables.css', 'style.css', 'peerjs.min.js', 'app.js', 'logo.png', 'manifest.json'];
 
 self.addEventListener('install', (e) => {

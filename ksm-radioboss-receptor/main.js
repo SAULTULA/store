@@ -32,13 +32,16 @@ function signHwid(hwid) {
     return (hash >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
 }
 
-function getTodayYmd() {
+function getNowStamp() {
     const d = new Date();
-    return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
-function formatYmd(ymd) {
-    return `${ymd.slice(6, 8)}/${ymd.slice(4, 6)}/${ymd.slice(0, 4)}`;
+function formatYmd(stamp) {
+    if (stamp.length === 12) {
+        return `${stamp.slice(6, 8)}/${stamp.slice(4, 6)}/${stamp.slice(0, 4)} ${stamp.slice(8, 10)}:${stamp.slice(10, 12)}`;
+    }
+    return `${stamp.slice(6, 8)}/${stamp.slice(4, 6)}/${stamp.slice(0, 4)}`;
 }
 
 function checkLicense(key, hwid) {
@@ -47,9 +50,10 @@ function checkLicense(key, hwid) {
     if (clean === `KSM-LIC-${hwid}-${signHwid(hwid)}`) {
         return { valid: true, type: 'lic' };
     }
-    const m = clean.match(/^KSM-DEMO-([A-F0-9]+)-(\d{8})-([A-Z0-9]{6})$/);
+    const m = clean.match(/^KSM-DEMO-([A-F0-9]+)-(\d{8}|\d{12})-([A-Z0-9]{6})$/);
     if (m && m[1] === hwid && m[3] === signHwid(`${hwid}:${m[2]}`)) {
-        if (getTodayYmd() > m[2]) return { valid: false, expired: true, ymd: m[2] };
+        const now = m[2].length === 12 ? getNowStamp() : getNowStamp().slice(0, 8);
+        if (now > m[2]) return { valid: false, expired: true, ymd: m[2] };
         return { valid: true, type: 'demo', ymd: m[2] };
     }
     return { valid: false };
