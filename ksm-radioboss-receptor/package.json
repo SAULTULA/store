@@ -1,6 +1,6 @@
 {
   "name": "ksm-radioboss-receptor",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Receptor P2P para controlar RadioBOSS de forma remota desde KSM RadioBOSS Remote",
   "main": "main.js",
   "scripts": {
@@ -8,6 +8,9 @@
     "build": "electron-builder --win portable"
   },
   "build": {
+    "directories": {
+      "output": "dist_v103"
+    },
     "appId": "com.ksm.radioboss.receptor",
     "productName": "KSM RadioBOSS Receptor",
     "win": {
@@ -15,7 +18,7 @@
       "icon": "icon.png"
     },
     "portable": {
-      "artifactName": "KSM_RadioBOSS_Receptor_1.0.2.exe"
+      "artifactName": "KSM_RadioBOSS_Receptor_1.0.3.exe"
     }
   },
   "devDependencies": {

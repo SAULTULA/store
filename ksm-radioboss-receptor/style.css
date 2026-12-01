@@ -37,8 +37,8 @@ body.receptor {
 }
 
 .badge--ok { color: #10b981; border: 1px solid #10b981; }
-.content { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
-.content[hidden] { display: none; }
+.content { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; overflow-y: auto; }
+[hidden], .content[hidden] { display: none !important; }
 
 .hint-text { font-size: 0.8rem; color: #94a3b8; line-height: 1.4; }
 

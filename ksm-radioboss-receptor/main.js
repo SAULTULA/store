@@ -1,8 +1,10 @@
-const { app, BrowserWindow, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, Tray, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const crypto = require('crypto');
+const http = require('http');
+const https = require('https');
 
 const userDataPath = path.join(app.getPath('appData'), 'KSMRadioBOSSReceptor');
 if (!fs.existsSync(userDataPath)) fs.mkdirSync(userDataPath, { recursive: true });
@@ -37,12 +39,52 @@ function isLicenseValid(key, hwid) {
 }
 
 let mainWindow;
+let tray = null;
+let isQuitting = false;
+
+function createTray() {
+    if (tray) return;
+    tray = new Tray(path.join(__dirname, 'icon.png'));
+    tray.setToolTip('KSM RadioBOSS Receptor');
+    const contextMenu = Menu.buildFromTemplate([
+        {
+            label: 'Abrir Receptor',
+            click: () => {
+                if (mainWindow) {
+                    mainWindow.show();
+                    mainWindow.focus();
+                }
+            }
+        },
+        { type: 'separator' },
+        {
+            label: 'Salir',
+            click: () => {
+                isQuitting = true;
+                app.quit();
+            }
+        }
+    ]);
+    tray.setContextMenu(contextMenu);
+    tray.on('click', () => {
+        if (!mainWindow) return;
+        if (mainWindow.isVisible()) {
+            mainWindow.hide();
+        } else {
+            mainWindow.show();
+            mainWindow.focus();
+        }
+    });
+}
 
 function createWindow() {
     mainWindow = new BrowserWindow({
-        width: 520,
-        height: 670,
-        resizable: false,
+        width: 540,
+        height: 740,
+        minWidth: 460,
+        minHeight: 620,
+        resizable: true,
+        icon: path.join(__dirname, 'icon.png'),
         backgroundColor: '#090e1a',
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
@@ -52,11 +94,29 @@ function createWindow() {
     });
     mainWindow.setMenuBarVisibility(false);
     mainWindow.loadFile(path.join(__dirname, 'index.html'));
+
+    mainWindow.on('minimize', (e) => {
+        e.preventDefault();
+        mainWindow.hide();
+    });
+
+    mainWindow.on('close', (e) => {
+        if (!isQuitting) {
+            e.preventDefault();
+            mainWindow.hide();
+        }
+    });
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+    createWindow();
+    createTray();
+});
+app.on('before-quit', () => {
+    isQuitting = true;
+});
 app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') app.quit();
+    if (process.platform !== 'darwin' && isQuitting) app.quit();
 });
 
 function readConfig() {
@@ -104,6 +164,41 @@ ipcMain.handle('save-config', (_e, cfg) => {
     return true;
 });
 
+function httpRequest(urlStr, headers = {}) {
+    return new Promise((resolve, reject) => {
+        const u = new URL(urlStr);
+        const mod = u.protocol === 'https:' ? https : http;
+        const req = mod.request(
+            {
+                hostname: u.hostname,
+                port: u.port || (u.protocol === 'https:' ? 443 : 80),
+                path: u.pathname + u.search,
+                method: 'GET',
+                headers,
+                timeout: 5000
+            },
+            (res) => {
+                let data = '';
+                res.setEncoding('utf8');
+                res.on('data', chunk => { data += chunk; });
+                res.on('end', () => resolve({ status: res.statusCode || 0, ok: res.statusCode >= 200 && res.statusCode < 300, text: data }));
+            }
+        );
+        req.on('timeout', () => {
+            req.destroy(new Error(`Tiempo de espera agotado conectando a ${u.hostname}:${u.port}`));
+        });
+        req.on('error', (err) => {
+            const code = err.code || err.message;
+            if (code === 'ECONNREFUSED') {
+                reject(new Error(`Conexión rechazada en ${u.hostname}:${u.port} (Verifica que la API de RadioBOSS esté activada en Ajustes -> Control Remoto)`));
+            } else {
+                reject(new Error(`Error de red (${code}) en ${u.hostname}:${u.port}`));
+            }
+        });
+        req.end();
+    });
+}
+
 ipcMain.handle('rb-request', async (_e, { host, port, user, pass, params }) => {
     const hwid = getHWID();
     const cfg = readConfig();
@@ -129,8 +224,8 @@ ipcMain.handle('rb-request', async (_e, { host, port, user, pass, params }) => {
 
     let lastStatus = 0;
     for (const att of attempts) {
-        const res = await fetch(att.url, { headers: att.headers });
-        if (res.ok) return res.text();
+        const res = await httpRequest(att.url, att.headers);
+        if (res.ok) return res.text;
         lastStatus = res.status;
         if (res.status !== 401 && res.status !== 403) {
             throw new Error(`HTTP ${res.status}`);

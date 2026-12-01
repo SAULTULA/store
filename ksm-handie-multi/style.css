@@ -241,3 +241,7 @@ body.multi-app {
     text-align: center;
     min-height: 1.1em;
 }
+
+[hidden] {
+    display: none !important;
+}
