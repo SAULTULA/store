@@ -397,13 +397,14 @@ function renderApps(apps) {
         const badgeClass = `platform-badge platform-badge--${app.platform || 'android'}`;
 
         const card = document.createElement('article');
-        card.className = 'app-card';
+        card.className = `app-card${app.featured ? ' app-card--featured' : ''}`;
         card.innerHTML = `
             <div class="app-card__header">
                 <img src="${app.icon || 'assets/icon-192.png'}" alt="${app.name}" class="app-card__icon" loading="lazy">
                 <div class="app-card__info">
                     <div class="app-card__title-row">
                         <h3 class="app-card__name">${app.name}</h3>
+                        ${app.featured ? '<span class="featured-badge">★ Destacada</span>' : ''}
                         <span class="${badgeClass}">${badgeText}</span>
                     </div>
                     <p class="app-card__dev">${app.developer || 'KSM Labs'}</p>
@@ -445,9 +446,13 @@ function applyFiltersAndSort() {
         );
     }
 
-    if (currentSort === 'rating') filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-    else if (currentSort === 'name') filtered.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-    else filtered.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+    filtered.sort((a, b) => {
+        const featDiff = (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+        if (featDiff !== 0) return featDiff;
+        if (currentSort === 'rating') return (b.rating || 0) - (a.rating || 0);
+        if (currentSort === 'name') return (a.name || '').localeCompare(b.name || '');
+        return new Date(b.date || 0) - new Date(a.date || 0);
+    });
 
     renderApps(filtered);
 }

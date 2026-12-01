@@ -1037,3 +1037,21 @@ body {
     font-size: var(--text-xs);
     color: var(--color-text-muted);
 }
+
+/* --- Featured App Card --- */
+.app-card--featured {
+    border: 1px solid rgba(59, 130, 246, 0.55);
+    background: linear-gradient(145deg, rgba(37, 99, 235, 0.14), var(--color-surface));
+    box-shadow: 0 12px 28px -8px rgba(37, 99, 235, 0.28);
+}
+
+.featured-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.16rem 0.5rem;
+    border-radius: var(--border-radius-full);
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #ffffff;
+}

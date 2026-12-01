@@ -1,5 +1,21 @@
 [
   {
+    "id": 1796150000001,
+    "name": "RadioCelKSM",
+    "developer": "KSM Labs",
+    "category": "Aplicaciones",
+    "platform": "android",
+    "rating": 5,
+    "featured": true,
+    "icon": "assets/radiocelksm.webp",
+    "date": "2026-12-01",
+    "size": "12.6 MB",
+    "version": "1.1.6",
+    "releaseTag": "v1.1.6",
+    "link": "https://github.com/SAULTULA/radiocelapp/releases/download/v1.1.6/RadioCelKSM-v1.1.6-release.apk",
+    "description": "Consola de Radio Online profesional directamente en tu celular Android. Transmite en vivo, reproduce música, jingles y tandas con calidad de estudio desde cualquier lugar. Solución integral de KSM Servicios."
+  },
+  {
     "id": 1796007446176,
     "name": "KSM Afinador Pro",
     "developer": "KSM Labs",
