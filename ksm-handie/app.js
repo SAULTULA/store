@@ -28,9 +28,27 @@ function signDeviceId(hwid) {
     return (hash >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
 }
 
-function isLicenseValid(key, hwid) {
-    if (!key || typeof key !== 'string') return false;
-    return key.trim().toUpperCase() === `KSM-LIC-${hwid}-${signDeviceId(hwid)}`;
+function getTodayYmd() {
+    const d = new Date();
+    return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function formatYmd(ymd) {
+    return `${ymd.slice(6, 8)}/${ymd.slice(4, 6)}/${ymd.slice(0, 4)}`;
+}
+
+function checkLicense(key, hwid) {
+    if (!key || typeof key !== 'string') return { valid: false };
+    const clean = key.trim().toUpperCase();
+    if (clean === `KSM-LIC-${hwid}-${signDeviceId(hwid)}`) {
+        return { valid: true, type: 'lic' };
+    }
+    const m = clean.match(/^KSM-DEMO-([A-F0-9]+)-(\d{8})-([A-Z0-9]{6})$/);
+    if (m && m[1] === hwid && m[3] === signDeviceId(`${hwid}:${m[2]}`)) {
+        if (getTodayYmd() > m[2]) return { valid: false, expired: true, ymd: m[2] };
+        return { valid: true, type: 'demo', ymd: m[2] };
+    }
+    return { valid: false };
 }
 
 const DEVICE_ID = getOrCreateDeviceId('ksm_handie_device_id');
@@ -378,8 +396,11 @@ whatsappLicBtn.addEventListener('click', () => {
 licenseForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const key = licenseInput.value.trim().toUpperCase();
-    if (!isLicenseValid(key, DEVICE_ID)) {
-        licenseStatus.textContent = 'Clave inválida para este dispositivo.';
+    const res = checkLicense(key, DEVICE_ID);
+    if (!res.valid) {
+        licenseStatus.textContent = res.expired
+            ? `Tu clave demo venció el ${formatYmd(res.ymd)}. Solicita la licencia completa.`
+            : 'Clave inválida para este dispositivo.';
         return;
     }
     localStorage.setItem(LICENSE_KEY_STORAGE, key);
@@ -387,12 +408,16 @@ licenseForm.addEventListener('submit', (e) => {
     unlockApp();
 });
 
-if (isLicenseValid(localStorage.getItem(LICENSE_KEY_STORAGE), DEVICE_ID)) {
+const savedCheck = checkLicense(localStorage.getItem(LICENSE_KEY_STORAGE), DEVICE_ID);
+if (savedCheck.valid) {
     unlockApp();
 } else {
     licenseView.hidden = false;
     appView.hidden = true;
-    statusBadge.textContent = 'Sin activar';
+    statusBadge.textContent = savedCheck.expired ? 'Demo vencida' : 'Sin activar';
+    if (savedCheck.expired) {
+        licenseStatus.textContent = `Tu clave demo venció el ${formatYmd(savedCheck.ymd)}. Solicita la licencia completa.`;
+    }
 }
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

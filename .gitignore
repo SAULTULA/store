@@ -15,3 +15,8 @@ dist/
 dist_v102/
 ksm-radioboss-receptor/dist_v102/
 temp_build/
+
+ksm-radioboss-receptor/dist_v103/
+ksm-radioboss-receptor/dist_v104/
+ksm-radioboss-receptor/dist_v106/
+ksm-radioboss-receptor/dist_v106_out/

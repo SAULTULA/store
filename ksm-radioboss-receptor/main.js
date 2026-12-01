@@ -32,10 +32,31 @@ function signHwid(hwid) {
     return (hash >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
 }
 
-function isLicenseValid(key, hwid) {
-    if (!key || typeof key !== 'string') return false;
+function getTodayYmd() {
+    const d = new Date();
+    return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function formatYmd(ymd) {
+    return `${ymd.slice(6, 8)}/${ymd.slice(4, 6)}/${ymd.slice(0, 4)}`;
+}
+
+function checkLicense(key, hwid) {
+    if (!key || typeof key !== 'string') return { valid: false };
     const clean = key.trim().toUpperCase();
-    return clean === `KSM-LIC-${hwid}-${signHwid(hwid)}`;
+    if (clean === `KSM-LIC-${hwid}-${signHwid(hwid)}`) {
+        return { valid: true, type: 'lic' };
+    }
+    const m = clean.match(/^KSM-DEMO-([A-F0-9]+)-(\d{8})-([A-Z0-9]{6})$/);
+    if (m && m[1] === hwid && m[3] === signHwid(`${hwid}:${m[2]}`)) {
+        if (getTodayYmd() > m[2]) return { valid: false, expired: true, ymd: m[2] };
+        return { valid: true, type: 'demo', ymd: m[2] };
+    }
+    return { valid: false };
+}
+
+function isLicenseValid(key, hwid) {
+    return checkLicense(key, hwid).valid;
 }
 
 let mainWindow;
@@ -141,8 +162,14 @@ ipcMain.handle('get-license-status', () => {
 
 ipcMain.handle('activate-license', (_e, key) => {
     const hwid = getHWID();
-    if (!isLicenseValid(key, hwid)) {
-        return { ok: false, error: 'Clave inválida para este equipo.' };
+    const res = checkLicense(key, hwid);
+    if (!res.valid) {
+        return {
+            ok: false,
+            error: res.expired
+                ? `La clave demo venció el ${formatYmd(res.ymd)}. Solicita una licencia completa.`
+                : 'Clave inválida para este equipo.'
+        };
     }
     const cfg = readConfig();
     cfg.licenseKey = key.trim().toUpperCase();

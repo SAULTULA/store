@@ -182,10 +182,10 @@
     "rating": 5,
     "icon": "assets/ksm-radioboss.png",
     "date": "2026-12-01",
-    "size": "538.0 MB",
-    "version": "1.0.3",
-    "releaseTag": "ksm-radioboss-receptor-v1.0.3",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-receptor-v1.0.3/KSM_RadioBOSS_Receptor_1.0.3.exe",
+    "size": "1227.3 MB",
+    "version": "1.0.6",
+    "releaseTag": "ksm-radioboss-receptor-v1.0.6",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-receptor-v1.0.6/KSM_RadioBOSS_Receptor_1.0.6.exe",
     "description": "Convierte la PC de tu emisora en una estación controlable desde cualquier lugar del mundo. KSM RadioBOSS Receptor es un puente P2P portable para Windows (sin instalación ni configuraciones complejas) que conecta directamente con tu RadioBOSS local y genera un ID único cifrado. Olvídate de abrir puertos en el router, contratar IP fija o pagar servidores externos: ejecuta el programa, ingresa tu puerto API y controla tu radio al instante desde 4G/5G con total estabilidad, registro en vivo de comandos y reconexión automática."
   },
   {
@@ -314,9 +314,9 @@
     "icon": "assets/ksm-radioboss.png",
     "date": "2026-12-01",
     "size": "4.3 MB",
-    "version": "1.0.5",
-    "releaseTag": "ksm-radioboss-v1.0.5",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-v1.0.5/KSM_RadioBOSS_Remote_1.0.5.apk",
+    "version": "1.0.6",
+    "releaseTag": "ksm-radioboss-v1.0.6",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-radioboss-v1.0.6/KSM_RadioBOSS_Remote_1.0.6.apk",
     "description": "Lleva la cabina de tu radio en el bolsillo. Controla RadioBOSS en tiempo real desde cualquier red (Wi-Fi o 4G/5G) conectándote por ID P2P mediante KSM RadioBOSS Receptor o en modo directo por URL/IP. Visualiza qué canción está Al Aire con artista, título y duración exacta, navega y busca en la Lista de Reproducción completa para disparar cualquier tema con un toque, maneja Play, Pausa, Stop, Anterior, Siguiente y Volumen Master desde una interfaz oscura pensada para operadores."
   },
   {
@@ -329,7 +329,7 @@
     "icon": "assets/ksm-radioboss.png",
     "date": "2026-12-01",
     "size": "PWA",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "link": "https://store.ksmservicios.com.ar/ksm-radioboss/",
     "description": "Controla tu emisora desde cualquier navegador o PC sin instalar nada (PWA instalable). Conéctate por ID P2P con KSM RadioBOSS Receptor desde cualquier parte del mundo, visualiza el tema Al Aire en tiempo real, busca y lanza canciones de tu Lista de Reproducción al instante, controla el Volumen Master y toda la consola de transporte con interfaz profesional."
   },
@@ -343,9 +343,9 @@
     "icon": "assets/ksm-handie-multi.png",
     "date": "2026-12-01",
     "size": "4.3 MB",
-    "version": "1.0.3",
-    "releaseTag": "ksm-handie-sala-v1.0.3",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-handie-sala-v1.0.3/KSM_Handie_Sala_1.0.3.apk",
+    "version": "1.0.4",
+    "releaseTag": "ksm-handie-sala-v1.0.4",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-handie-sala-v1.0.4/KSM_Handie_Sala_1.0.4.apk",
     "description": "Walkie-Talkie grupal para conectar a varias personas en un mismo canal. Incluye lista de operadores en vivo, indicador TX, Push-to-Talk, Full-Duplex y Roger Beep."
   },
   {
@@ -358,7 +358,7 @@
     "icon": "assets/ksm-handie-multi.png",
     "date": "2026-12-01",
     "size": "PWA",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "link": "https://store.ksmservicios.com.ar/ksm-handie-multi/",
     "description": "Versión Web / PWA instalable de KSM Handie Sala. Walkie-Talkie grupal para conectar a varias personas en un mismo canal. Incluye lista de operadores en vivo, indicador TX, Push-to-Talk, Full-Duplex y Roger Beep."
   },
@@ -372,9 +372,9 @@
     "icon": "assets/ksm-handie.png",
     "date": "2026-12-01",
     "size": "4.3 MB",
-    "version": "1.0.3",
-    "releaseTag": "ksm-handie-v1.0.3",
-    "link": "https://github.com/SAULTULA/store/releases/download/ksm-handie-v1.0.3/KSM_Handie_1.0.3.apk",
+    "version": "1.0.4",
+    "releaseTag": "ksm-handie-v1.0.4",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-handie-v1.0.4/KSM_Handie_1.0.4.apk",
     "description": "Walkie-Talkie en tiempo real estilo Zello. Conecta por ID de radio y habla con botón Push-to-Talk (mantener presionado) o modo Full-Duplex (canal abierto), con Roger Beep y medidor de voz."
   },
   {
@@ -387,7 +387,7 @@
     "icon": "assets/ksm-handie.png",
     "date": "2026-12-01",
     "size": "PWA",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "link": "https://store.ksmservicios.com.ar/ksm-handie/",
     "description": "Versión Web / PWA instalable de KSM Handie. Habla en tiempo real con Push-to-Talk o Full-Duplex desde cualquier navegador o teléfono."
   },
