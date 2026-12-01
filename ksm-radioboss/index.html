@@ -22,7 +22,24 @@
         </div>
     </header>
 
-    <main class="container">
+    <main id="licenseView" class="container">
+        <section class="card license-card">
+            <span class="field__label">Activación por Dispositivo</span>
+            <p class="license-card__hint">Este dispositivo requiere una clave única vinculada a su código para evitar uso no autorizado.</p>
+            <div class="license-card__id-box">
+                <span class="field__label">ID de Dispositivo</span>
+                <p id="deviceIdDisplay" class="license-card__id">--------</p>
+            </div>
+            <button id="whatsappLicBtn" class="license-card__wa" type="button">Solicitar clave por WhatsApp</button>
+            <form id="licenseForm" class="license-card__form">
+                <input type="text" id="licenseInput" class="field__input" placeholder="KSM-LIC-XXXXXXXX-XXXXXX" autocapitalize="characters" required>
+                <button type="submit" class="btn-primary">Activar RadioBOSS Remote</button>
+            </form>
+            <p id="licenseStatus" class="license-card__msg"></p>
+        </section>
+    </main>
+
+    <main id="appView" class="container" hidden>
         <section id="connCard" class="card">
             <div class="mode-tabs">
                 <button class="mode-tab mode-tab--active" data-mode="p2p" type="button">Modo Receptor P2P (ID)</button>
