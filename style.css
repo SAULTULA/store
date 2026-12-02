@@ -946,13 +946,19 @@ body {
     justify-content: center;
     align-items: center;
     margin: var(--space-md) auto;
+    width: 100%;
+    max-width: 320px;
     min-height: 50px;
+    max-height: 60px;
     overflow: hidden;
+    contain: layout style;
 }
 
 @media (min-width: 768px) {
     .ad-banner {
+        max-width: 728px;
         min-height: 90px;
+        max-height: 100px;
     }
 }
 
@@ -979,7 +985,9 @@ body {
     border-radius: var(--border-radius-md);
     padding: var(--space-sm);
     min-height: 90px;
+    max-height: 360px;
     overflow: hidden;
+    contain: layout style;
 }
 
 /* --- Footer --- */
