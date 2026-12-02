@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -10,6 +11,7 @@
     <link rel="stylesheet" href="variables.css">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="rb-app">
     <header class="topbar">
         <div class="topbar__brand">
@@ -22,82 +24,93 @@
         </div>
     </header>
 
-    <main id="licenseView" class="container">
-        <section class="card license-card">
-            <span class="field__label">Activación por Dispositivo</span>
-            <p class="license-card__hint">Este dispositivo requiere una clave única vinculada a su código para evitar uso no autorizado.</p>
-            <div class="license-card__id-box">
-                <span class="field__label">ID de Dispositivo</span>
-                <p id="deviceIdDisplay" class="license-card__id">--------</p>
-            </div>
-            <button id="whatsappLicBtn" class="license-card__wa" type="button">Solicitar clave por WhatsApp</button>
-            <form id="licenseForm" class="license-card__form">
-                <input type="text" id="licenseInput" class="field__input" placeholder="KSM-LIC-XXXXXXXX-XXXXXX" autocapitalize="characters" required>
-                <button type="submit" class="btn-primary">Activar RadioBOSS Remote</button>
-            </form>
-            <p id="licenseStatus" class="license-card__msg"></p>
-        </section>
-    </main>
+    <main class="container">
+        <main id="licenseView" class="container">
+            <section class="card license-card">
+                <span class="field__label">Activación por Dispositivo</span>
+                <p class="license-card__hint">Este dispositivo requiere una clave única vinculada a su código para
+                    evitar uso no autorizado.</p>
+                <div class="license-card__id-box">
+                    <span class="field__label">ID de Dispositivo</span>
+                    <p id="deviceIdDisplay" class="license-card__id">--------</p>
+                </div>
+                <button id="whatsappLicBtn" class="license-card__wa" type="button">Solicitar clave por WhatsApp</button>
+                <form id="licenseForm" class="license-card__form">
+                    <input type="text" id="licenseInput" class="field__input" placeholder="KSM-LIC-XXXXXXXX-XXXXXX"
+                        autocapitalize="characters" required>
+                    <button type="submit" class="btn-primary">Activar RadioBOSS Remote</button>
+                </form>
+                <p id="licenseStatus" class="license-card__msg"></p>
+            </section>
+        </main>
 
-    <main id="appView" class="container" hidden>
-        <section id="connCard" class="card">
-            <div class="mode-tabs">
-                <button class="mode-tab mode-tab--active" data-mode="p2p" type="button">Modo Receptor P2P (ID)</button>
-                <button class="mode-tab" data-mode="direct" type="button">Directo (URL / IP)</button>
-            </div>
+        <main id="appView" class="container" hidden>
+            <section id="connCard" class="card">
+                <div class="mode-tabs">
+                    <button class="mode-tab mode-tab--active" data-mode="p2p" type="button">Modo Receptor P2P
+                        (ID)</button>
+                    <button class="mode-tab" data-mode="direct" type="button">Directo (URL / IP)</button>
+                </div>
 
-            <form id="p2pForm" class="conn-form">
-                <input type="text" id="receptorIdInput" class="field__input conn-form__full" placeholder="ID del Receptor PC (ej: KSM-RB-1234)" autocapitalize="characters" required>
-                <button class="btn-primary conn-form__full" type="submit">Conectar al Receptor</button>
-            </form>
+                <form id="p2pForm" class="conn-form">
+                    <input type="text" id="receptorIdInput" class="field__input conn-form__full"
+                        placeholder="ID del Receptor PC (ej: KSM-RB-1234)" autocapitalize="characters" required>
+                    <button class="btn-primary conn-form__full" type="submit">Conectar al Receptor</button>
+                </form>
 
-            <form id="connForm" class="conn-form" hidden>
-                <input type="text" id="hostInput" class="field__input conn-form__full" placeholder="URL o IP:Puerto (ej: https://radio.trycloudflare.com)" value="192.168.1.50:9000" required>
-                <input type="text" id="userInput" class="field__input" placeholder="Usuario (ej: saul)" autocomplete="username">
-                <input type="password" id="passInput" class="field__input" placeholder="Contraseña API" autocomplete="current-password">
-                <button id="connectBtn" class="btn-primary conn-form__full" type="submit">Conectar Directo</button>
-            </form>
-        </section>
+                <form id="connForm" class="conn-form" hidden>
+                    <input type="text" id="hostInput" class="field__input conn-form__full"
+                        placeholder="URL o IP:Puerto (ej: https://radio.trycloudflare.com)" value="192.168.1.50:9000"
+                        required>
+                    <input type="text" id="userInput" class="field__input" placeholder="Usuario (ej: saul)"
+                        autocomplete="username">
+                    <input type="password" id="passInput" class="field__input" placeholder="Contraseña API"
+                        autocomplete="current-password">
+                    <button id="connectBtn" class="btn-primary conn-form__full" type="submit">Conectar Directo</button>
+                </form>
+            </section>
 
-        <section class="card onair-card">
-            <span class="onair-card__label">AL AIRE AHORA</span>
-            <p id="nowPlaying" class="onair-card__track">Sin información de reproducción</p>
-            <div class="onair-card__meta">
-                <span id="trackPos">00:00</span>
-                <span id="autoDjState">Estado: --</span>
-            </div>
-        </section>
+            <section class="card onair-card">
+                <span class="onair-card__label">AL AIRE AHORA</span>
+                <p id="nowPlaying" class="onair-card__track">Sin información de reproducción</p>
+                <div class="onair-card__meta">
+                    <span id="trackPos">00:00</span>
+                    <span id="autoDjState">Estado: --</span>
+                </div>
+            </section>
 
-        <section class="card">
-            <div class="transport-grid">
-                <button class="ctrl-btn ctrl-btn--play" data-cmd="play" type="button">▶ Play</button>
-                <button class="ctrl-btn" data-cmd="pause" type="button">⏸ Pausa</button>
-                <button class="ctrl-btn ctrl-btn--stop" data-cmd="stop" type="button">⏹ Stop</button>
-                <button class="ctrl-btn" data-cmd="prev" type="button">⏮ Ant.</button>
-                <button class="ctrl-btn" data-cmd="next" type="button">⏭ Sig.</button>
-                <button class="ctrl-btn" id="refreshBtn" type="button">🔄 Info</button>
-            </div>
+            <section class="card">
+                <div class="transport-grid">
+                    <button class="ctrl-btn ctrl-btn--play" data-cmd="play" type="button">▶ Play</button>
+                    <button class="ctrl-btn" data-cmd="pause" type="button">⏸ Pausa</button>
+                    <button class="ctrl-btn ctrl-btn--stop" data-cmd="stop" type="button">⏹ Stop</button>
+                    <button class="ctrl-btn" data-cmd="prev" type="button">⏮ Ant.</button>
+                    <button class="ctrl-btn" data-cmd="next" type="button">⏭ Sig.</button>
+                    <button class="ctrl-btn" id="refreshBtn" type="button">🔄 Info</button>
+                </div>
 
-            <div class="vol-row">
-                <label for="volSlider" class="field__label">Volumen Master (<span id="volVal">100%</span>)</label>
-                <input type="range" id="volSlider" class="vol-slider" min="0" max="100" value="100">
-            </div>
-            <p id="rbStatus" class="status-text"></p>
-        </section>
+                <div class="vol-row">
+                    <label for="volSlider" class="field__label">Volumen Master (<span id="volVal">100%</span>)</label>
+                    <input type="range" id="volSlider" class="vol-slider" min="0" max="100" value="100">
+                </div>
+                <p id="rbStatus" class="status-text"></p>
+            </section>
 
-        <section class="card">
-            <div class="playlist-head">
-                <h2 class="playlist-head__title">Lista de Reproducción</h2>
-                <button id="loadPlaylistBtn" class="btn-mini" type="button">Actualizar lista</button>
-            </div>
-            <input type="search" id="playlistSearch" class="field__input" placeholder="Buscar canción en la lista...">
-            <ul id="playlistList" class="playlist-list">
-                <li class="playlist-empty">Conecta para ver la lista de reproducción.</li>
-            </ul>
-        </section>
-    </main>
+            <section class="card">
+                <div class="playlist-head">
+                    <h2 class="playlist-head__title">Lista de Reproducción</h2>
+                    <button id="loadPlaylistBtn" class="btn-mini" type="button">Actualizar lista</button>
+                </div>
+                <input type="search" id="playlistSearch" class="field__input"
+                    placeholder="Buscar canción en la lista...">
+                <ul id="playlistList" class="playlist-list">
+                    <li class="playlist-empty">Conecta para ver la lista de reproducción.</li>
+                </ul>
+            </section>
+        </main>
 
-    <script src="peerjs.min.js"></script>
-    <script src="app.js" defer></script>
+        <script src="peerjs.min.js"></script>
+        <script src="app.js" defer></script>
 </body>
+
 </html>
