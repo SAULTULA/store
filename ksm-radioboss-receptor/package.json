@@ -8,10 +8,19 @@
     "build": "electron-builder --win portable"
   },
   "build": {
-    "compression": "store",
     "directories": {
-      "output": "dist_v106_out"
+      "output": "dist_clean"
     },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "style.css",
+      "peerjs.min.js",
+      "icon.png",
+      "package.json"
+    ],
     "appId": "com.ksm.radioboss.receptor",
     "productName": "KSM RadioBOSS Receptor",
     "win": {
