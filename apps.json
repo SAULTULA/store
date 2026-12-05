@@ -1,5 +1,37 @@
 [
   {
+    "id": 1796480000001,
+    "name": "Asistente KSM Face",
+    "developer": "KSM Labs",
+    "category": "Herramientas",
+    "platform": "windows",
+    "rating": 5,
+    "featured": true,
+    "icon": "assets/logo.png",
+    "date": "2026-12-05",
+    "size": "Portable EXE",
+    "version": "1.0.0",
+    "releaseTag": "asistente-ksm-face-v1.0.0",
+    "link": "https://github.com/SAULTULA/store/releases/download/asistente-ksm-face-v1.0.0/Asistente.KSM.Face.1.0.0.exe",
+    "description": "Asistente comercial con licencia KSM para automatizar publicaciones (texto + imagen) y acciones repetitivas en grupos de Facebook o cualquier sitio web."
+  },
+  {
+    "id": 1796480000002,
+    "name": "KSM Desktop Recorder",
+    "developer": "KSM Labs",
+    "category": "Herramientas",
+    "platform": "windows",
+    "rating": 5,
+    "featured": true,
+    "icon": "assets/logo.png",
+    "date": "2026-12-05",
+    "size": "Instalador EXE",
+    "version": "1.0.0",
+    "releaseTag": "ksm-desktop-recorder-v1.0.0",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-desktop-recorder-v1.0.0/ksm-desktop-recorder.Setup.0.0.0.exe",
+    "description": "Grabador de pantalla de escritorio gratuito y liviano de KSM Labs para capturar tutoriales, demos y flujos de trabajo."
+  },
+  {
     "id": 1796150000001,
     "name": "RadioCelKSM",
     "developer": "KSM Labs",
