@@ -78,25 +78,40 @@ async function initVisitCounter() {
     const countEl = document.getElementById('visitCount');
     if (!countEl) return;
 
-    const endpoint = sessionStorage.getItem('ksm_visit_counted')
-        ? 'https://api.counterapi.dev/v1/ksmstore-saultula/visits'
-        : 'https://api.counterapi.dev/v1/ksmstore-saultula/visits/up';
-
-    try {
-        const res = await fetch(endpoint, { cache: 'no-store' });
-        if (res.ok) {
-            const data = await res.json();
-            if (typeof data.count === 'number') {
-                sessionStorage.setItem('ksm_visit_counted', '1');
-                countEl.textContent = new Intl.NumberFormat('es-AR').format(data.count);
-                return;
-            }
+    const alreadyCounted = Boolean(sessionStorage.getItem('ksm_visit_counted'));
+    const providers = [
+        {
+            url: alreadyCounted
+                ? 'https://abacus.jasoncameron.dev/get/ksmstore-saultula/visits'
+                : 'https://abacus.jasoncameron.dev/hit/ksmstore-saultula/visits',
+            extract: (d) => d && typeof d.value === 'number' ? d.value : null
+        },
+        {
+            url: alreadyCounted
+                ? 'https://countapi.mileshilliard.com/api/v1/get/ksmstore-saultula-visits'
+                : 'https://countapi.mileshilliard.com/api/v1/hit/ksmstore-saultula-visits',
+            extract: (d) => d && (typeof d.value === 'number' ? d.value : Number(d.value))
         }
-    } catch (e) {}
+    ];
+
+    for (const p of providers) {
+        try {
+            const res = await fetch(p.url, { cache: 'no-store' });
+            if (res.ok) {
+                const data = await res.json();
+                const val = p.extract(data);
+                if (typeof val === 'number' && !Number.isNaN(val)) {
+                    sessionStorage.setItem('ksm_visit_counted', '1');
+                    countEl.textContent = new Intl.NumberFormat('es-AR').format(val);
+                    return;
+                }
+            }
+        } catch (e) {}
+    }
 
     // Offline / fallback local counter
     let localVisits = parseInt(localStorage.getItem('ksm_local_visits') || '0', 10);
-    if (!sessionStorage.getItem('ksm_visit_counted')) {
+    if (!alreadyCounted) {
         localVisits += 1;
         localStorage.setItem('ksm_local_visits', String(localVisits));
         sessionStorage.setItem('ksm_visit_counted', '1');
