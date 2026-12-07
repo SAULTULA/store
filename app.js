@@ -104,7 +104,27 @@ async function initVisitCounter() {
     countEl.textContent = new Intl.NumberFormat('es-AR').format(localVisits || 1);
 }
 
+function setupPromoRotator() {
+    const container = document.getElementById('ksmPromoRotator');
+    if (!container) return;
+    const slides = Array.from(container.querySelectorAll('.ksm-promo-banner'));
+    if (slides.length < 2) return;
+
+    let idx = 0;
+    let paused = false;
+    container.addEventListener('mouseenter', () => { paused = true; });
+    container.addEventListener('mouseleave', () => { paused = false; });
+
+    setInterval(() => {
+        if (paused) return;
+        slides[idx].classList.remove('ksm-promo-banner--active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('ksm-promo-banner--active');
+    }, 5000);
+}
+
 async function initApp() {
+    setupPromoRotator();
     APPS_DATA = await loadCatalog();
     setupFilters();
     setupSearch();
