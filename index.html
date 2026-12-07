@@ -114,9 +114,6 @@
                 </div>
             </nav>
 
-            <!-- Display Banner Slot (Responsive 728x90 / 320x50) -->
-            <div class="ad-banner" id="topDisplayAd" aria-label="Publicidad"></div>
-
             <!-- Apps Grid -->
             <section class="app-section">
                 <div class="app-section__header">
@@ -125,15 +122,6 @@
                 </div>
                 <div class="app-grid" id="appsGrid">
                     <!-- Apps loaded via JS -->
-                </div>
-            </section>
-
-            <!-- Native Ad Slot -->
-            <section class="ad-slot" aria-label="Contenido patrocinado">
-                <span class="ad-slot__label">Recomendado</span>
-                <div class="ad-slot__frame">
-                    <script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/da82a13b0d8b073a83fd06d2f860690d"></script>
-                    <div id="container-da82a13b0d8b073a83fd06d2f860690d"></div>
                 </div>
             </section>
         </div>
@@ -213,22 +201,6 @@
     </footer>
 
     <!-- Scripts -->
-    <script>
-        (function () {
-            const slot = document.getElementById('topDisplayAd');
-            if (!slot || !location.protocol.startsWith('http')) return;
-            const isDesktop = window.innerWidth >= 768;
-            window.atOptions = isDesktop
-                ? { key: '7ade65eb77c63182cb63217ebfa4aabc', format: 'iframe', height: 90, width: 728, params: {} }
-                : { key: '60310d5370ae268bb5afd8e544bd272b', format: 'iframe', height: 50, width: 320, params: {} };
-            const s = document.createElement('script');
-            s.dataset.cfasync = 'false';
-            s.src = isDesktop
-                ? 'https://bellnewyork.org/22/7ade65eb77c63182cb63217ebfa4aabc'
-                : 'https://bellnewyork.org/22/60310d5370ae268bb5afd8e544bd272b';
-            slot.appendChild(s);
-        })();
-    </script>
     <script src="app.js" defer></script>
     <script src="https://bot-ksm.vercel.app/widget.js" defer></script>
 </body>

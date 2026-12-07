@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ksm-tuner-v1';
+const CACHE_NAME = 'ksm-tuner-v2';
 const ASSETS = [
   './',
   './index.html',
