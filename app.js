@@ -78,7 +78,23 @@ async function initVisitCounter() {
     const countEl = document.getElementById('visitCount');
     if (!countEl) return;
 
-    const alreadyCounted = Boolean(sessionStorage.getItem('ksm_visit_counted'));
+    if (document.visibilityState === 'prerender') {
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') initVisitCounter();
+        }, { once: true });
+        return;
+    }
+
+    const now = Date.now();
+    const lastVisit = parseInt(localStorage.getItem('ksm_last_visit_at') || '0', 10);
+    const alreadyCounted = Boolean(sessionStorage.getItem('ksm_visit_counted')) || (now - lastVisit < 3600000);
+
+    // Mark synchronously before network request so concurrent/SW reloads never double-count
+    sessionStorage.setItem('ksm_visit_counted', '1');
+    if (!alreadyCounted) {
+        localStorage.setItem('ksm_last_visit_at', String(now));
+    }
+
     const providers = [
         {
             url: alreadyCounted
@@ -101,7 +117,6 @@ async function initVisitCounter() {
                 const data = await res.json();
                 const val = p.extract(data);
                 if (typeof val === 'number' && !Number.isNaN(val)) {
-                    sessionStorage.setItem('ksm_visit_counted', '1');
                     countEl.textContent = new Intl.NumberFormat('es-AR').format(val);
                     return;
                 }
@@ -114,7 +129,6 @@ async function initVisitCounter() {
     if (!alreadyCounted) {
         localVisits += 1;
         localStorage.setItem('ksm_local_visits', String(localVisits));
-        sessionStorage.setItem('ksm_visit_counted', '1');
     }
     countEl.textContent = new Intl.NumberFormat('es-AR').format(localVisits || 1);
 }
