@@ -1,5 +1,21 @@
 [
   {
+    "id": 1796854878206,
+    "name": "KSM YouTube Blocker",
+    "developer": "KSM Labs",
+    "category": "Herramientas",
+    "platform": "desktop",
+    "rating": 5,
+    "featured": true,
+    "icon": "assets/ksm-yt-blocker.png",
+    "date": "2026-12-09",
+    "size": "254.8 MB",
+    "version": "1.0.0",
+    "releaseTag": "ksm-yt-blocker-v1.0.0",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-yt-blocker-v1.0.0/KSM_YouTube_Blocker_1.0.0.exe",
+    "description": "Bloqueador portable de YouTube para Windows. Queda oculto al lado del reloj para habilitar/deshabilitar con un clic, y solo abre su panel de control con Alt + Doble Clic."
+  },
+  {
     "id": 1796834667901,
     "name": "KSM Soberana",
     "developer": "KSM Labs",

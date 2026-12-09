@@ -1,0 +1,38 @@
+{
+  "name": "ksm-yt-blocker",
+  "version": "1.0.0",
+  "description": "Bloqueador portable de YouTube con control en bandeja del sistema (Alt + Doble Clic para abrir panel)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "compression": "store",
+    "directories": {
+      "output": "dist_out"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "variables.css",
+      "style.css",
+      "icon.png",
+      "package.json"
+    ],
+    "appId": "com.ksm.ytblocker",
+    "productName": "KSM YouTube Blocker",
+    "win": {
+      "target": "portable",
+      "icon": "icon.png",
+      "requestedExecutionLevel": "requireAdministrator",
+      "artifactName": "KSM_YouTube_Blocker_1.0.0.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

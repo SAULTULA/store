@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KSM YouTube Blocker</title>
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="yt-blocker">
+  <main class="panel">
+    <header class="panel__header">
+      <div class="panel__brand">
+        <span class="panel__icon">YT</span>
+        <div>
+          <h1 class="panel__title">KSM YouTube Blocker</h1>
+          <p class="panel__sub">Control portable de acceso a YouTube</p>
+        </div>
+      </div>
+      <button id="hideBtn" class="btn-hide" type="button">Ocultar</button>
+    </header>
+
+    <section class="status-card">
+      <span class="status-card__label">Estado actual</span>
+      <div id="statusPill" class="status-pill">VERIFICANDO...</div>
+      <p id="statusHint" class="status-card__hint"></p>
+      <button id="toggleBtn" class="btn-toggle" type="button">Cambiando...</button>
+      <p id="errorMsg" class="status-card__error"></p>
+    </section>
+
+    <section class="domains-card">
+      <h2 class="domains-card__title">Dominios controlados</h2>
+      <ul id="domainsList" class="domains-card__list"></ul>
+    </section>
+
+    <footer class="panel__footer">
+      <p class="panel__tip">Tip: Clic derecho en el reloj para activar/desactivar. Alt + Doble Clic para abrir este panel.</p>
+    </footer>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
