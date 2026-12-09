@@ -1,5 +1,36 @@
 [
   {
+    "id": 1796834667901,
+    "name": "KSM Soberana",
+    "developer": "KSM Labs",
+    "category": "Productividad",
+    "platform": "android",
+    "rating": 5,
+    "featured": true,
+    "icon": "assets/ksm-soberana.png",
+    "date": "2026-12-09",
+    "size": "33.3 MB",
+    "version": "1.1.0",
+    "releaseTag": "ksm-soberana-v1.1.0",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-soberana-v1.1.0/KSM_Soberana_1.1.0.apk",
+    "description": "Sistema integral de administración para negocios y comercios: punto de venta, registro de ventas, inventario y precios, libro diario, clientes, tickets e historial con soporte offline y sincronización."
+  },
+  {
+    "id": 1796834667902,
+    "name": "KSM Soberana Web",
+    "developer": "KSM Labs",
+    "category": "Productividad",
+    "platform": "web",
+    "rating": 5,
+    "featured": true,
+    "icon": "assets/ksm-soberana.png",
+    "date": "2026-12-09",
+    "size": "PWA",
+    "version": "1.1.0",
+    "link": "https://store.ksmservicios.com.ar/ksm-soberana/",
+    "description": "Versión Web / PWA instalable de KSM Soberana. Sistema integral de administración para negocios y comercios: punto de venta, registro de ventas, inventario y precios, libro diario, clientes, tickets e historial con soporte offline y sincronización."
+  },
+  {
     "id": 1796550000001,
     "name": "KSM AirControl",
     "developer": "KSM Labs",
