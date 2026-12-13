@@ -1,5 +1,21 @@
 [
   {
+    "id": 1797124387839,
+    "name": "KSM Recovery",
+    "developer": "KSM Labs",
+    "category": "Herramientas",
+    "platform": "desktop",
+    "rating": 5,
+    "featured": true,
+    "icon": "assets/ksm-recovery.png",
+    "date": "2026-12-13",
+    "size": "254.8 MB",
+    "version": "1.0.0",
+    "releaseTag": "ksm-recovery-v1.0.0",
+    "link": "https://github.com/SAULTULA/store/releases/download/ksm-recovery-v1.0.0/KSM_Recovery_1.0.0.exe",
+    "description": "Herramienta gratuita de escritorio para recuperar archivos borrados en Windows. Incluye Nivel 1 (Escaneo Rápido de Papelera con rutas originales) y Nivel 2 (Escaneo Profundo por sectores crudos para fotos, PDF, audio, video y ZIP en discos y pendrives)."
+  },
+  {
     "id": 1797121983282,
     "name": "KSMDownloader",
     "developer": "KSM Labs",

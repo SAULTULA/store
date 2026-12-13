@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KSM Recovery — Recuperación de Archivos</title>
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="rec-app">
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__icon">KR</span>
+      <div>
+        <h1 class="topbar__title">KSM Recovery</h1>
+        <p class="topbar__sub">Recuperación gratuita de archivos borrados (Nivel Rápido y Profundo)</p>
+      </div>
+    </div>
+    <span class="topbar__badge">100% Gratuita</span>
+  </header>
+
+  <div class="promo-rotator" id="promoRotator">
+    <button type="button" class="promo-banner promo-banner--stream promo-banner--active" data-url="https://stream.ksmservicios.com.ar">
+      <div class="promo-banner__content">
+        <span class="promo-banner__badge">STREAM.KSM</span>
+        <div class="promo-banner__text">
+          <strong class="promo-banner__title">Streaming HD para Radios Online y Apps en store.ksmservicios.com.ar</strong>
+          <span class="promo-banner__desc">Solicita tu servicio de streaming profesional con AutoDJ, Web y App Android</span>
+        </div>
+      </div>
+      <span class="promo-banner__cta">Ver planes →</span>
+    </button>
+
+    <button type="button" class="promo-banner promo-banner--services" data-url="https://ksmservicios.com.ar">
+      <div class="promo-banner__content">
+        <span class="promo-banner__badge">KSM SERVICIOS</span>
+        <div class="promo-banner__text">
+          <strong class="promo-banner__title">Creación de Apps, Webs y Sistemas a Medida</strong>
+          <span class="promo-banner__desc">Solicita presupuestos de desarrollo y soluciones digitales en ksmservicios.com.ar</span>
+        </div>
+      </div>
+      <span class="promo-banner__cta">Visitar web →</span>
+    </button>
+  </div>
+
+  <main class="workspace">
+    <section class="controls-card">
+      <div class="controls-grid">
+        <div class="field">
+          <label for="driveSelect" class="field__label">Unidad a analizar</label>
+          <select id="driveSelect" class="field__input"></select>
+        </div>
+
+        <div class="field">
+          <label class="field__label">Nivel de escaneo</label>
+          <div class="mode-tabs">
+            <button type="button" class="mode-tab mode-tab--active" data-mode="quick">Nivel 1: Rápido (Papelera)</button>
+            <button type="button" class="mode-tab" data-mode="deep">Nivel 2: Profundo (Sectores)</button>
+          </div>
+        </div>
+
+        <div class="field" id="deepLimitWrap" hidden>
+          <label for="deepLimitInput" class="field__label">Límite escaneo profundo (MB)</label>
+          <input type="number" id="deepLimitInput" class="field__input" value="1024" min="64" max="65536">
+        </div>
+
+        <div class="actions-col">
+          <button id="scanBtn" class="btn btn--primary" type="button">Iniciar Escaneo</button>
+          <button id="stopBtn" class="btn btn--danger" type="button" hidden>Detener</button>
+        </div>
+      </div>
+
+      <p id="statusText" class="status-text">Selecciona una unidad y el nivel de escaneo para comenzar.</p>
+    </section>
+
+    <section class="results-card">
+      <div class="results-header">
+        <div class="results-header__left">
+          <h2 class="results-header__title">Archivos encontrados (<span id="foundCount">0</span>)</h2>
+          <button id="selectAllBtn" class="btn btn--ghost" type="button">Seleccionar todos</button>
+        </div>
+        <button id="recoverBtn" class="btn btn--success" type="button" disabled>Recuperar Seleccionados</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="files-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Archivo</th>
+              <th>Tipo</th>
+              <th>Tamaño</th>
+              <th>Ubicación / Offset</th>
+            </tr>
+          </thead>
+          <tbody id="filesBody">
+            <tr>
+              <td colspan="5" class="files-table__empty">Aún no se ha realizado ningún escaneo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

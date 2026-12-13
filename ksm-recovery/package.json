@@ -1,0 +1,38 @@
+{
+  "name": "ksm-recovery",
+  "version": "1.0.0",
+  "description": "Recuperación gratuita de archivos borrados para Windows (Escaneo Rápido de Papelera y Escaneo Profundo por sectores)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "compression": "store",
+    "directories": {
+      "output": "dist_out"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "variables.css",
+      "style.css",
+      "icon.png",
+      "package.json"
+    ],
+    "appId": "com.ksm.recovery",
+    "productName": "KSM Recovery",
+    "win": {
+      "target": "portable",
+      "icon": "icon.png",
+      "requestedExecutionLevel": "requireAdministrator",
+      "artifactName": "KSM_Recovery_1.0.0.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
