@@ -1147,3 +1147,60 @@ body {
     background: linear-gradient(135deg, #f59e0b, #ef4444);
     color: #ffffff;
 }
+
+/* --- Download Key Lock Box --- */
+.detail-lock {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(239, 68, 68, 0.08));
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.detail-lock__title {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-warning);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.detail-lock__text {
+    font-size: var(--text-sm);
+    color: var(--color-text-main);
+    line-height: 1.45;
+}
+
+.detail-lock__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.detail-lock__input {
+    flex: 1;
+    min-width: 210px;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-light);
+    color: var(--color-text-main);
+    font-family: inherit;
+    font-size: var(--text-sm);
+}
+
+.detail-lock__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.detail-lock__status {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-danger, #ef4444);
+}

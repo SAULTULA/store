@@ -198,6 +198,21 @@
                         </div>
                     </div>
 
+                    <section id="detailLockBox" class="detail-lock" hidden>
+                        <div class="detail-lock__info">
+                            <strong class="detail-lock__title">Descarga protegida con clave</strong>
+                            <p id="detailLockNotice" class="detail-lock__text">Debes solicitar la clave de descarga por un valor de USD 12 o $15.000 ARS.</p>
+                        </div>
+                        <form id="detailLockForm" class="detail-lock__form">
+                            <input type="password" id="downloadKeyInput" class="detail-lock__input" placeholder="Ingresa la clave de descarga..." required>
+                            <button type="submit" class="btn btn--primary">Desbloquear descarga</button>
+                        </form>
+                        <div class="detail-lock__footer">
+                            <a id="detailLockWa" href="https://wa.me/5491166508379" target="_blank" rel="noopener noreferrer" class="btn btn--suggest">Solicitar clave por WhatsApp (1166508379)</a>
+                            <span id="detailLockStatus" class="detail-lock__status"></span>
+                        </div>
+                    </section>
+
                     <div class="detail-view__gallery" id="detailGallery"></div>
 
                     <div class="detail-view__description">

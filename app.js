@@ -307,6 +307,15 @@ function setupNavigation() {
     });
 }
 
+const DOWNLOAD_KEY_HASH = '3a29a43ca1598f56389c8f380d71b2109491248ff5e6ba7f21e24c1449342b79';
+const unlockedDownloads = new Set();
+
+async function sha256Hex(str) {
+    const data = new TextEncoder().encode(str);
+    const hashBuf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 function showDetail(appId) {
     const app = APPS_DATA.find(a => a.id === appId);
     if (!app) return;
@@ -362,6 +371,49 @@ function showDetail(appId) {
         });
     }
 
+    const lockBox = document.getElementById('detailLockBox');
+    const lockNotice = document.getElementById('detailLockNotice');
+    const lockForm = document.getElementById('detailLockForm');
+    const lockInput = document.getElementById('downloadKeyInput');
+    const lockWa = document.getElementById('detailLockWa');
+    const lockStatus = document.getElementById('detailLockStatus');
+
+    const isLocked = Boolean(app.requiresKey) && !unlockedDownloads.has(app.id);
+    if (lockBox) {
+        lockBox.hidden = !app.requiresKey;
+        if (app.requiresKey) {
+            const price = app.priceText || 'USD 12 o $15.000 ARS';
+            lockNotice.textContent = `Debes solicitar la clave de descarga por un valor de ${price}.`;
+            lockWa.href = `https://wa.me/5491166508379?text=${encodeURIComponent(`Hola! Quiero solicitar la clave de descarga para ${app.name} (${price})`)}`;
+            lockInput.value = '';
+            lockStatus.textContent = isLocked ? '' : 'Descarga desbloqueada.';
+            lockStatus.style.color = isLocked ? '' : '#10b981';
+
+            const newLockForm = lockForm.cloneNode(true);
+            lockForm.parentNode.replaceChild(newLockForm, lockForm);
+            newLockForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const val = newLockForm.querySelector('#downloadKeyInput').value.trim();
+                const digest = await sha256Hex(val);
+                if (digest === DOWNLOAD_KEY_HASH) {
+                    unlockedDownloads.add(app.id);
+                    lockStatus.textContent = 'Clave correcta. Descarga habilitada.';
+                    lockStatus.style.color = '#10b981';
+                    newInstallBtn.disabled = false;
+                    newInstallBtn.textContent = app.platform === 'desktop' ? 'Descargar EXE' : 'Instalar APK';
+                    status.textContent = 'Descarga desbloqueada.';
+                } else {
+                    lockStatus.textContent = 'Clave incorrecta. Solicítala por WhatsApp.';
+                    lockStatus.style.color = '#ef4444';
+                }
+            });
+        }
+    }
+
+    if (isLocked) {
+        newInstallBtn.textContent = 'Requiere clave de descarga';
+    }
+
     document.getElementById('homeView').hidden = true;
     document.getElementById('detailView').hidden = false;
     window.scrollTo(0, 0);
@@ -371,6 +423,12 @@ function showDetail(appId) {
  * Download Flow (GitHub Releases & Web Apps)
  */
 async function handleDownloadFlow(app, btn, status) {
+    if (app.requiresKey && !unlockedDownloads.has(app.id)) {
+        const input = document.getElementById('downloadKeyInput');
+        if (input) input.focus();
+        status.textContent = `Ingresa la clave de descarga (${app.priceText || 'USD 12 o $15.000 ARS'}).`;
+        return;
+    }
     if (!app.link || app.link === '#') {
         status.textContent = 'Enlace de descarga no disponible todavía.';
         return;

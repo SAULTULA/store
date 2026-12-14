@@ -27,6 +27,8 @@
     "date": "2026-12-13",
     "size": "152.6 MB",
     "version": "1.0.6",
+    "requiresKey": true,
+    "priceText": "USD 12 o $15.000 ARS",
     "releaseTag": "ksmdownloader-v1.0.6",
     "link": "https://github.com/SAULTULA/store/releases/download/ksmdownloader-v1.0.6/KSMDownloader-1.0.6-free-portable.exe",
     "description": "Descarga videos y audio de YouTube, TikTok, Instagram, Facebook y más plataformas en alta calidad. Versión portable para Windows con yt-dlp y ffmpeg integrados."
